@@ -20,7 +20,7 @@ https://github.com/Krim10000/Bacterial-DNA-Annotator/releases.atom
 
 ## 2. Mirar la versión y la release
 
-- El **pie de la GUI** muestra la versión activa: `Anotador v2.22.1`.
+- El **pie de la GUI** muestra la versión activa: `Anotador v2.22.2`.
 - El **badge Release** del README muestra la última versión publicada.
 - La página de releases:
   https://github.com/Krim10000/Bacterial-DNA-Annotator/releases

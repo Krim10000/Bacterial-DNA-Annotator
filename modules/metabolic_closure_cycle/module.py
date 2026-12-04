@@ -801,8 +801,9 @@ def _fold_candidate(candidate: Candidate, sequence: str, data_root: Path,
 
 def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
                 data_root: Path, out_root: Path, genome: str,
-                cfg: Mapping[str, Any]) -> tuple[list[dict[str, Any]],
-                                                 list[str], bool]:
+                cfg: Mapping[str, Any],
+                log: Any = None) -> tuple[list[dict[str, Any]],
+                                          list[str], bool]:
     """Ejecuta 0..N rondas de plegado/characterización de candidatas.
 
     Devuelve (rondas, warnings, ejecutada). Nunca inventa un cierre: solo
@@ -810,6 +811,7 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
     """
     warnings: list[str] = []
     rounds: list[dict[str, Any]] = []
+    log = log or (lambda _message: None)
     if not cfg.get("allow_fold"):
         warnings.append(
             "allow_fold=false: la etapa 2 no se ejecuta. Actívala solo si "
@@ -848,7 +850,9 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
         if not selected:
             break
         results: list[dict[str, Any]] = []
-        for gap, candidate in selected:
+        for index, (gap, candidate) in enumerate(selected, start=1):
+            log(f"🧬 Cierre: pliegue {index}/{len(selected)} "
+                f"({candidate.protein}, {candidate.sequence_length or '?'} aa)")
             fold = _fold_candidate(candidate, sequences[candidate.protein],
                                    data_root, out_root, genome, cfg)
             candidate.folded = bool(fold.get("folded"))
@@ -1155,8 +1159,14 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
     except FileNotFoundError as exc:
         return ModuleResult(module=MODULE_ID, ok=False, error=str(exc))
     fold_available, fold_reason = _fold_available()
+    log = ctx.log or (lambda _message: None)
+    log("🔄 Cierre: etapa 1 (vacíos y candidatas) completada")
+    if cfg.get("allow_fold"):
+        log("🧬 Cierre: etapa 2 (plegado/characterization local)…")
+    else:
+        log("🧬 Cierre: etapa 2 desactivada (allow_fold=false)")
     rounds, fold_warnings, _folded = _fold_stage(
-        gaps, sequences, data_root, out_root, genome, cfg)
+        gaps, sequences, data_root, out_root, genome, cfg, log)
     warnings.extend(fold_warnings)
     autopoiesis = _load_autopoiesis(data_root, out_root, genome) \
         if cfg.get("include_autopoiesis", True) else []
@@ -1177,6 +1187,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         warnings.append(
             "use_reference_lengths=false o sin refs.tsv: no se muestra el "
             "tamaño de referencia de la enzima que falta.")
+    log("📋 Cierre: etapa 3 (recomendaciones)…")
     recommendations = _stage3_recommendations(gaps, cfg)
     out_dir = out_root / MODULE_ID / genome
     report = _report(genome, gaps, counts, rounds, recommendations,

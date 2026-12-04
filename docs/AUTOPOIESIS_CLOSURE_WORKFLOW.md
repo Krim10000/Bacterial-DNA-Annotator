@@ -44,8 +44,9 @@ Etapa 3  recomendaciones
 - Para genomas del catálogo usa `data/annotations/<genoma>.faa.gz` si no hay
   `proteins.faa` de especie, y mapea los `gene_id` por coordenadas GFF o
   `locus_tag` cuando la cabecera del FASTA usa accesiones.
-- La GUI muestra el estado de ESMFold local; el informe separa «desactivado»,
-  «no disponible» y «sin candidatas plegables» para no confundir al usuario.
+- La GUI muestra el estado de ESMFold local y **progreso en vivo**: pasos 1–4
+  y cada pliegue de la etapa 2. El informe separa «desactivado», «no
+  disponible» y «sin candidatas plegables» para no confundir al usuario.
 - `auto_fold=true` por defecto: si ESMFold no está, no falla, solo degrada.
 - `max_folds` (20) y `fold_rounds` (2) evitan ejecuciones eternas.
 - `max_minutes` (30) es un presupuesto orientativo y queda declarado.

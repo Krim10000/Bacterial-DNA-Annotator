@@ -3,6 +3,17 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 Versionado [SemVer](https://semver.org/lang/es/).
 
+## [2.22.2] — 2026-12-04
+
+### Añadido: progreso en vivo del flujo automático en la GUI
+
+- La página **Mi genoma → 🦠 Autopoiesis y cierre** muestra una lista de los
+  cuatro pasos (red metabólica, auditoría, autopoiesis, ciclo de cierre), una
+  barra de avance y el paso actual mientras se ejecuta.
+- Las auditorías reutilizadas u omitidas también actualizan el paso; el cierre
+  registra la etapa 2 y cada pliegue (`pliegue i/n`).
+- Sin cambios en las reglas científicas ni en el formato del informe.
+
 ## [2.22.1] — 2026-12-04
 
 ### Corregido: el flujo automático no dependía de una red precalculada
@@ -23,6 +34,9 @@ Versionado [SemVer](https://semver.org/lang/es/).
 - El informe distingue «plegado desactivado», «ESMFold no disponible» y
   «ESMFold disponible pero sin candidatas plegables»; la GUI muestra el
   estado del backend.
+- La GUI del flujo muestra **progreso en vivo** con los cuatro pasos (red,
+  auditoría, autopoiesis, cierre), barra de avance y cada pliegue de la
+  etapa 2.
 - Corrige el error `'NoneType' object has no attribute 'is_file'` cuando el
   genoma no tiene proteínas locales.
 - Añade fases `metabolic_edges` y pruebas de regresión para la red automática,

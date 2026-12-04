@@ -1,3 +1,3 @@
 """Anotador bacteriano: GUI Streamlit y pipeline CLI."""
 
-__version__ = "2.22.1"
+__version__ = "2.22.2"

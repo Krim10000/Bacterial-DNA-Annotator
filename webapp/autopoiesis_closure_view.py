@@ -7,6 +7,7 @@ recalcular auditorías) viven en opciones avanzadas.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,43 @@ INTRO = (
 RUN_LABEL = "🦠 Analizar autopoiesis y cerrar brechas"
 RESULT_KEY = "autopoiesis_closure_last"
 MODULE_ID = "autopoiesis_closure_workflow"
+
+#: Pasos visibles del flujo (el orquestador los marca en sus logs como [n/4]).
+STEP_LABELS = (
+    "Red metabólica",
+    "Auditoría metabólica",
+    "Autopoiesis",
+    "Ciclo de cierre",
+)
+_STEP_RE = re.compile(r"\[(\d+)/4\]")
+_STAGE2_RE = re.compile(r"etapa 2|pliegue \d+/\d+", re.IGNORECASE)
+
+
+def _step_from_log(message: str, current: int) -> int:
+    """Actualiza el paso actual a partir de un log estructurado."""
+    match = _STEP_RE.search(str(message or ""))
+    if not match:
+        return current
+    try:
+        value = int(match.group(1))
+    except ValueError:
+        return current
+    return max(current, min(4, value))
+
+
+def _steps_markdown(current: int, labels: tuple[str, ...] = STEP_LABELS) -> str:
+    """Checklist de pasos: hechos, actual y pendientes."""
+    lines = ["**Progreso del flujo:**"]
+    for number, label in enumerate(labels, start=1):
+        if number < current:
+            icon = "✅"
+        elif number == current:
+            icon = "🔄"
+        else:
+            icon = "⬜"
+        suffix = " **(en curso)**" if number == current else ""
+        lines.append(f"{icon} {number}. {label}{suffix}")
+    return "\n\n".join(lines)
 
 
 def _module():
@@ -146,24 +184,46 @@ def render(data_root: Path, out_root: Path, genome: str | None = None,
             "resume": True,
         }
         logs: list[str] = []
+        current_step = 0
         progress = st.status(tr("Ejecutando el flujo automático…"),
                              expanded=True)
+        with progress:
+            step_box = st.empty()
+            step_box.markdown(_steps_markdown(0))
+            bar = st.progress(0.0, text=tr("Preparando el flujo…"))
+
+        def on_log(message: str) -> None:
+            nonlocal current_step
+            text = str(message)
+            logs.append(text)
+            step = _step_from_log(text, current_step)
+            if step != current_step:
+                current_step = step
+                label = STEP_LABELS[step - 1]
+                bar.progress(step / 4.0,
+                             text=f"{tr('Paso')} {step}/4: {tr(label)}")
+            step_box.markdown(_steps_markdown(current_step))
+            progress.write(text)
+
         try:
             result = module.run(
                 RunContext(data_root, out_root, module.config(config),
-                           log=lambda message: logs.append(str(message))),
-                genome)
+                           log=on_log), genome)
             st.session_state[RESULT_KEY] = result
         except Exception as exc:  # noqa: BLE001 - la GUI no debe caerse
+            bar.progress(1.0, text=tr("El flujo falló"))
             progress.update(label=tr("El flujo falló"), state="error")
             st.error(f"{type(exc).__name__}: {exc}")
             return
-        progress.update(
-            label=tr("Flujo terminado") if result.ok else tr("Flujo con errores"),
-            state="complete" if result.ok else "error")
+        if result.ok:
+            bar.progress(1.0, text=tr("Flujo completado"))
+            step_box.markdown(_steps_markdown(5))
+            progress.update(label=tr("Flujo terminado"), state="complete")
+        else:
+            progress.update(label=tr("Flujo con errores"), state="error")
         if logs:
             with st.expander(tr("Registro de la ejecución"), expanded=False):
-                st.code("\n".join(logs[-80:]), language="text")
+                st.code("\n".join(logs[-120:]), language="text")
         _render_result(result)
         return
     last = st.session_state.get(RESULT_KEY)

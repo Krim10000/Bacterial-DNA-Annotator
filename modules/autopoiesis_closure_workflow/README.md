@@ -53,6 +53,8 @@ La GUI muestra el resumen y permite descargar el informe y las prioridades.
 - **Estado del plegado**: la GUI muestra si ESMFold local está disponible; el
   informe distingue backend ausente, plegado desactivado y ausencia de
   candidatas plegables.
+- **Progreso en vivo**: la GUI marca los pasos 1–4 (red, auditoría,
+  autopoiesis, cierre) y cada pliegue de la etapa 2, sin esperar al final.
 - **Presupuesto**: `max_minutes` es orientativo; `max_folds`/`fold_rounds`
   limitan el plegado. Si se agota, el resultado es parcial y reanudable.
 - **Estado**: `state.json` guarda fases, opciones y salidas para reanudar.

@@ -287,6 +287,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                              "pathway_completeness.tsv")
     if not auto:
         _finish_phase(phase, "skipped", 0.0, "auto_audit=false")
+        log("⏭️ [2/4] Auditoría metabólica: omitida (auto_audit=false)")
         phases.append(phase)
         if audit_file is None:
             warnings.append(
@@ -295,9 +296,11 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
             return phases, warnings
     elif audit_file is not None and not force:
         _finish_phase(phase, "cached", 0.0, str(audit_file))
+        log("✅ [2/4] Auditoría metabólica: reutilizada")
         phases.append(phase)
     else:
         started = time.time()
+        log("🧩 [2/4] Auditoría de completitud metabólica: ejecutando…")
         try:
             result = _run_module(
                 AUDIT_MODULE, data_root, out_root,
@@ -307,6 +310,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                 raise RuntimeError(result.error or "auditoría falló")
             _finish_phase(phase, "ok", time.time() - started,
                           f"{result.elapsed}s")
+            log("✅ [2/4] Auditoría metabólica terminada")
         except Exception as exc:  # noqa: BLE001
             _finish_phase(phase, "error", time.time() - started, str(exc))
             warnings.append(f"Auditoría metabólica falló: {exc}")
@@ -322,10 +326,13 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                             "autopoiesis_summary.tsv")
     if not auto:
         _finish_phase(phase, "skipped", 0.0, "auto_audit=false")
+        log("⏭️ [3/4] Autopoiesis: omitida (auto_audit=false)")
     elif auto_file is not None and not force:
         _finish_phase(phase, "cached", 0.0, str(auto_file))
+        log("✅ [3/4] Autopoiesis: reutilizada")
     else:
         started = time.time()
+        log("🦠 [3/4] Auditoría de autopoiesis: ejecutando…")
         try:
             result = _run_module(AUTOPOIESIS_MODULE, data_root, out_root, {},
                                  genome, log)
@@ -333,6 +340,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                 raise RuntimeError(result.error or "auditoría falló")
             _finish_phase(phase, "ok", time.time() - started,
                           f"{result.elapsed}s")
+            log("✅ [3/4] Autopoiesis terminada")
         except Exception as exc:  # noqa: BLE001
             _finish_phase(phase, "error", time.time() - started, str(exc))
             warnings.append(f"Auditoría de autopoiesis no disponible: {exc}")
@@ -562,9 +570,10 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    + ", ".join(missing)
                    + ". Descárgalos desde Sistema → Estado o ejecuta "
                      "install.sh --with-data."))
-    log(f"🦠 Flujo automático para {genome}: red metabólica…")
+    log(f"🔗 [1/4] Red metabólica: comprobando o construyendo…")
     network_phase, network_warnings = _ensure_network(
         data_root, out_root, genome, cfg, log)
+    log(f"✅ [1/4] Red metabólica: {network_phase.get('status')}")
     phases: list[dict[str, Any]] = [network_phase]
     warnings.extend(network_warnings)
     if network_phase.get("status") in {"error", "empty"} and _input_path(
@@ -578,7 +587,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                      "funcional del genoma (EC/UniProt) o usa un genoma "
                      "anotado del catálogo."),
             warnings=warnings, metrics={"phases": phases})
-    log(f"🦠 Flujo automático para {genome}: auditorías…")
+    log(f"🧩 [2/4] Auditoría metabólica y autopoiesis…")
     audit_phases, audit_warnings = _run_audits(
         data_root, out_root, genome, cfg, log)
     phases.extend(audit_phases)
@@ -592,7 +601,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    "generar. Revisa datos/regla de red o ejecuta "
                    "metabolic_completeness_audit."),
             warnings=warnings)
-    log("🦠 Flujo automático: cierre metabólico…")
+    log("🔄 [4/4] Ciclo de cierre: vacíos, candidatas y recomendaciones…")
     closure_phase = _phase(CLOSURE_MODULE)
     closure_result, closure_warnings = _run_closure(
         data_root, out_root, genome, cfg, closure_phase, log)
