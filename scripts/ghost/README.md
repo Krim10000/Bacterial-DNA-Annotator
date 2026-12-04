@@ -212,7 +212,7 @@ Sube uno o varios FASTA, marca CDS / tRNA / rRNA / ORFs no anotados / ESM-2 y
 descarga GFF3, proteínas y TSV de candidatos. Incluye un genoma de ejemplo de
 150 kb (`webapp/samples/demo.fna`), Dockerfile y CI. Ver `webapp/README.md`.
 
-![Interfaz](webapp/screenshot_results.png)
+![Interfaz](../../webapp/screenshot_results.png)
 
 ## Uso instalado en el proyecto
 

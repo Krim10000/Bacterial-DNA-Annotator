@@ -31,6 +31,21 @@ jobs:
         run: python tools/audit_script_paths.py
       - name: Compilar todos los módulos
         run: python -m compileall -q scripts webapp modules tools
+      - name: Higiene del repositorio (data/ y archivos >100 MB)
+        run: python tools/check_repo_hygiene.py
+      - name: Contrato, documentación y créditos al día
+        run: |
+          python tools/modules/docgen.py --check --skip-ir
+          python tools/modules/generate_registry.py --check
+          python tools/modules/audit_contract.py --check
+          python tools/docs/stamp_docs.py --check
+          if [ -f docs/CREDITS_MODULES.md ]; then
+            python tools/modules/sync_credits.py --check
+          fi
+      - name: Herramientas de auditoría (sin datos)
+        run: |
+          python -m tools.metabolism.precompute_channel_evidence --help >/dev/null
+          python -m tools.metabolism.benchmark_candidate_recovery --help >/dev/null
       - name: Tests de la aplicación
         run: python -m pytest tests -q
       - name: Descubrimiento y autoprueba de módulos
@@ -102,3 +117,24 @@ jobs:
           name: gui-smoke
           path: .scratch/gui_smoke
           if-no-files-found: ignore
+
+  docker-build:
+    name: Imagen Docker (terceros)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen
+        run: docker build --tag dna-annotator:ci --file webapp/Dockerfile .
+      - name: Diagnóstico dentro del contenedor
+        run: docker run --rm dna-annotator:ci python -m webapp.doctor --brief
+      - name: El contenedor arranca y responde
+        run: |
+          docker run -d --name dna-ci -p 8501:8501 dna-annotator:ci
+          for i in $(seq 1 60); do
+            sleep 2
+            if curl -sf -o /dev/null http://127.0.0.1:8501/_stcore/health; then
+              echo "GUI responde dentro de Docker"; exit 0
+            fi
+          done
+          docker logs dna-ci || true
+          echo "El contenedor no respondió"; exit 1

@@ -147,3 +147,7 @@ es una capa de 400 que se puede añadir al navegador.
   ejecutó.
 - Importar masas documentadas de ComplexPortal. El gold local no trae
   `Molecular weight`, así que hoy se reporta masa observada y estequiometría.
+
+---
+
+_Última modificación: 2026-11-25._

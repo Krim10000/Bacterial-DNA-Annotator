@@ -6,12 +6,16 @@ import tempfile
 from pathlib import Path
 
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root):
     return ModuleStatus(True)
 
 
+@credit("SRC:pyrodigal", role="predicción de ORFs")
+@credit("SRC:diamond", "SRC:uniprot", role="homología y anotación")
+@credit("SRC:esm2", "SRC:pfam", "SRC:hmmer", role="puntuación y dominios")
 def _run(ctx: RunContext, inputs) -> ModuleResult:
     from annotator import annotate
     from ghost.pipeline import build_candidates
@@ -76,6 +80,8 @@ MODULE = Module(
     summary="Busca genes en los huecos que nadie anotó y regiones desiertas.",
     order=60,
     category="anotación",
+    scope="species",
+    modes=('species',),
     options=(
         Option("min_region_len", "Longitud mínima de región (nt)", "int", 150,
                min=30, max=5000, step=10,
@@ -86,9 +92,12 @@ MODULE = Module(
         Option("esm", "Puntuar con ESM-2", "bool", False,
                help="Modelo de lenguaje de proteínas; corre en CPU."),
     ),
-    docs="scripts/ghost/README.md",
+    docs="modules/ghost/README.md",
     input_kind="fasta",
     run_label="Buscar genes fantasma",
+    consumes=("genome",),
+    produces=("ghost_candidates",),
+    deliverable="ghost_candidates",
     run_fn=_run,
     status_fn=_status,
     selftest_fn=_selftest,

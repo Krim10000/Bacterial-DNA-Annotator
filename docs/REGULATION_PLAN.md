@@ -88,3 +88,7 @@ es útil a nivel de pares (F1 0,79), pero **no pasa el gate** para escribir L3.
 1. L3: regulón TF→operón y validación (el otro agente).
 2. Mejorar 7+ y fronteras (F1 0,442 aún bajo).
 3. Mantener la higiene base y no tocar `scripts/regulation/`.
+
+---
+
+_Última modificación: 2026-11-25._

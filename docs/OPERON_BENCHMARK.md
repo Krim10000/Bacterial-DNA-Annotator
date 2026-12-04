@@ -167,3 +167,7 @@ un número inventado.
 
 Un benchmark interno no es una métrica de producción. Reportar F1 sin declarar
 gold, filtros, versión de reglas y si fue ciego es peor que no reportarlo.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -139,3 +139,30 @@ def test_recommendation_uses_guardrail_and_tie_break():
     # La combinación de mayor soporte no pasó el guardarraíl.
     assert rec["n_accepted"] == 3
     assert rec["chosen"]["allowed_by_guardrail"] is True
+
+
+@pytest.mark.skipif(
+    not (DATA / "sigma" / "gold" / "ecoli_k12" / "tss_sigma.tsv").exists(),
+    reason="sin gold de K-12")
+def test_gold_counts_match_current_evaluator():
+    rows = MOD.load_gold(
+        DATA / "sigma" / "gold" / "ecoli_k12" / "tss_sigma.tsv", "gold")
+    assert len(rows) == 3189
+    assert sum(len(r["sigmas"]) for r in rows) == 3314
+    assert sum(1 for r in rows if len(r["sigmas"]) > 1) == 124
+    assert all(r["contig"] == "NC_000913.3" for r in rows)
+    assert all(s in MOD.SIGMA_ORDER for r in rows for s in r["sigmas"])
+
+
+@pytest.mark.skipif(not PWMS.exists(), reason="sin PWMs en esta instalación")
+def test_evaluate_config_smoke_all_backgrounds():
+    kwargs = dict(decoys=20, shuffles=20, limit=5)
+    for background in ("genomic", "shuffle", "flank"):
+        res = MOD.evaluate_config(DATA, "ecoli_k12", 60, 20, background,
+                                  **kwargs)
+        assert res["n_tss_evaluated"] > 0
+        assert res["global_summary"]["n_tss"] == res["n_tss_evaluated"]
+        assert 0.0 <= res["global_summary"]["frac_supported"] <= 1.0
+        assert res["assignment"]["n_evaluable"] == res["n_tss_evaluated"]
+        assert 0.0 <= res["assignment"]["top1_accuracy"] <= 1.0
+        assert set(res["per_sigma"]) == set(MOD.SIGMA_ORDER)

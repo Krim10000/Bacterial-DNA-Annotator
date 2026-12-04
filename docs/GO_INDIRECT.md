@@ -89,3 +89,7 @@ scripts/labels/20_transfer_homology_go.py
 - La homología no es ortología 1:1.
 - No transferir IEA como si fuera experimental.
 - Un hit de dominio no demuestra proceso.
+
+---
+
+_Última modificación: 2026-11-26._

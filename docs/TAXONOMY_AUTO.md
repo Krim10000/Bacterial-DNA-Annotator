@@ -218,3 +218,7 @@ Chlamydia muridarum	species	high	gtdb	taxonomy/full/GCF_000006685.1_ASM668v1.jso
 Cubren: detección de mapas locales, JSON válido y campos exactos, genoma
 ausente, JSON inválido, especie declarada como respaldo y ausencia de
 invención de especie cuando el JSON no la trae.
+
+---
+
+_Última modificación: 2026-11-25._

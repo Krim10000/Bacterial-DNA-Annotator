@@ -14,9 +14,10 @@ biopython>=1.76
 pyrodigal>=3.0
 
 # GUI
-streamlit>=1.30
+streamlit>=1.40
 py3Dmol>=2.4
 stmol>=0.0.9
+ipython-genutils==0.2.0
 
 # estructura de ARN (terminadores, horquillas, ΔG)
 ViennaRNA>=2.6

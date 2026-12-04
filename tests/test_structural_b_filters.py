@@ -70,6 +70,12 @@ def test_evaluate_without_local_db_does_not_call_filters_or_network(
     _forbid(monkeypatch, sf, "run_filters", calls)
     _forbid(monkeypatch, requests, "get", calls)
     _forbid(monkeypatch, requests, "post", calls)
+    monkeypatch.setattr(sb, "_enzymm_local",
+                        lambda *a, **k: (None, "no instalado", 0, ""))
+    monkeypatch.setattr(sb, "_active_site_local",
+                        lambda *a, **k: (None, "sin mapa", []))
+    monkeypatch.setattr(sb, "_p2rank_local",
+                        lambda *a, **k: {"pockets": [], "error": ""})
 
     db = None if db_arg is None else tmp_path / "missing_db"
     result = sb.evaluate(rows, outdir, "g", data, foldseek_db=db, cpu=2,
@@ -77,19 +83,21 @@ def test_evaluate_without_local_db_does_not_call_filters_or_network(
 
     assert calls == []
     assert result["network"] == "not_used"
-    assert result["n_evaluated"] == 0
+    assert result["n_evaluated"] == 1
     assert result["n_no_local_db"] == 1
     assert result["n_no_model"] == 1
 
-    # La fila B con modelo no se evalúa, pero tampoco se marca como negativa.
+    # La fila B con modelo se evalúa localmente aunque no haya Foldseek DB.
     assert rows[0]["structural_status"] == "afdb_model_available"
-    assert rows[0]["filter_status"] == "not_evaluated_no_local_db"
-    for field in sb.BOOL_FILTER_FIELDS:
-        assert rows[0][field] == ""
-    assert rows[0]["filter_verdict"] == "not_evaluated"
-    assert "no se puede afirmar" in rows[0]["filter_limitation"].lower()
-    assert "no se ejecutaron" in rows[0]["filter_note"].lower()
-    assert "no es evidencia negativa" in rows[0]["filter_note"].lower()
+    assert rows[0]["filter_status"] == "evaluated_local_partial"
+    assert rows[0]["filter_f1_foldseek"] == ""
+    assert rows[0]["filter_f2_enzymm"] == ""
+    assert rows[0]["filter_f3_pocket"] is False
+    assert rows[0]["filter_f4_alphafill"] == ""
+    assert rows[0]["filter_f5_active_site"] == ""
+    assert rows[0]["filter_verdict"] == "local_partial"
+    assert "F1 Foldseek" in rows[0]["filter_limitation"]
+    assert "F4 AlphaFill" in rows[0]["filter_limitation"]
 
     # La fila B sin modelo tiene estado propio y tampoco inventa F1-F5.
     assert rows[1]["filter_status"] == "no_afdb_model"
@@ -103,10 +111,10 @@ def test_evaluate_without_local_db_does_not_call_filters_or_network(
     header, records = _read_tsv(Path(result["filters"]))
     assert header == list(sb.FILTER_COLUMNS)
     assert [r["protein_id"] for r in records] == ["p1", "p2"]
-    assert records[0]["filter_status"] == "not_evaluated_no_local_db"
+    assert records[0]["filter_status"] == "evaluated_local_partial"
     assert records[1]["filter_status"] == "no_afdb_model"
     assert records[0]["filter_f1_foldseek"] == ""
-    assert records[0]["filter_verdict"] == "not_evaluated"
+    assert records[0]["filter_verdict"] == "local_partial"
     assert records[0]["filter_note"]
 
 
@@ -212,6 +220,10 @@ def test_evaluate_external_false_uses_only_local_sources(
         sb, "_active_site_local",
         lambda data_root, genome, uniprot: (True, "", [42]),
     )
+    monkeypatch.setattr(
+        sb, "_p2rank_local",
+        lambda pdb, workdir: {"pockets": [], "error": ""},
+    )
     # Ninguna de estas rutas debe ejecutarse en modo external=False.
     _forbid(monkeypatch, sb, "_run_filters", calls)
     _forbid(monkeypatch, sf, "run_filters", calls)
@@ -232,21 +244,21 @@ def test_evaluate_external_false_uses_only_local_sources(
     assert result["n_evaluated_delegated"] == 0
 
     row = rows[0]
-    assert row["filter_status"] == "evaluated_local_no_external"
+    assert row["filter_status"] == "evaluated_local_partial"
     assert row["filter_f1_foldseek"] is True
     assert row["filter_f2_enzymm"] is True
-    assert row["filter_f3_pocket"] == ""
+    assert row["filter_f3_pocket"] is False
     assert row["filter_f4_alphafill"] == ""
     assert row["filter_f5_active_site"] is True
-    assert row["filter_verdict"] == "local_only_partial"
-    assert "sin red" in row["filter_limitation"].lower()
-    assert "P2Rank/AlphaFill/APIs=no_consultados" in row["filter_note"]
+    assert row["filter_verdict"] == "local_partial"
+    assert "F1 Foldseek" in row["filter_limitation"]
+    assert "F4 AlphaFill" in row["filter_limitation"]
     assert "active_positions=42" in row["filter_note"]
 
     header, records = _read_tsv(Path(result["filters"]))
     assert header == list(sb.FILTER_COLUMNS)
-    assert records[0]["filter_status"] == "evaluated_local_no_external"
-    assert records[0]["filter_f3_pocket"] == ""
+    assert records[0]["filter_status"] == "evaluated_local_partial"
+    assert records[0]["filter_f3_pocket"] == "false"
     assert records[0]["filter_f4_alphafill"] == ""
     assert records[0]["filter_f5_active_site"] == "true"
 
@@ -274,6 +286,8 @@ def test_evaluate_external_false_leaves_unavailable_f2_f5_empty(
     _forbid(monkeypatch, sb, "_run_filters", calls)
     _forbid(monkeypatch, sf, "p2rank", calls)
     _forbid(monkeypatch, sf, "alphafill", calls)
+    monkeypatch.setattr(sb, "_p2rank_local",
+                        lambda *a, **k: {"pockets": [], "error": ""})
 
     result = sb.evaluate(rows, tmp_path / "out", "g", tmp_path / "data",
                          foldseek_db=db, external=False)
@@ -281,10 +295,10 @@ def test_evaluate_external_false_leaves_unavailable_f2_f5_empty(
     assert calls == []
     assert result["n_evaluated_local_only"] == 1
     row = rows[0]
-    assert row["filter_status"] == "evaluated_local_no_external"
+    assert row["filter_status"] == "evaluated_local_partial"
     assert row["filter_f1_foldseek"] is False
     assert row["filter_f2_enzymm"] == ""
-    assert row["filter_f3_pocket"] == ""
+    assert row["filter_f3_pocket"] is False
     assert row["filter_f4_alphafill"] == ""
     assert row["filter_f5_active_site"] == ""
     assert "F2 no disponible" in row["filter_limitation"]
@@ -340,11 +354,12 @@ def test_external_false_does_not_import_api_modules(tmp_path: Path):
         fsl.batch_search = batch
         sb._enzymm_local = lambda *a, **k: (False, "", 0, "")
         sb._active_site_local = lambda *a, **k: (False, "", [])
+        sb._p2rank_local = lambda *a, **k: {"pockets": [], "error": ""}
         rows = [{"protein_id": "p1", "path": "B", "uniprot": "P1"}]
         sb.evaluate(rows, root / "out", "g", root / "data",
                     foldseek_db=root / "db", external=False)
-        assert rows[0]["filter_status"] == "evaluated_local_no_external"
-        assert rows[0]["filter_f3_pocket"] == ""
+        assert rows[0]["filter_status"] == "evaluated_local_partial"
+        assert rows[0]["filter_f3_pocket"] is False
         assert rows[0]["filter_f4_alphafill"] == ""
         assert "webapp.structural_filters" not in sys.modules
         assert "structure_evidence" not in sys.modules
@@ -423,3 +438,37 @@ def test_evaluate_foldseek_error_does_not_invent_filter_results(
     for field in sb.BOOL_FILTER_FIELDS:
         assert rows[0][field] == ""
     assert "foldseek no instalado" in rows[0]["filter_note"]
+
+
+def test_resolver_usa_catalogo_consolidado(tmp_path):
+    data = tmp_path / "data"
+    pdb = tmp_path / "catalogo" / "Q1.pdb"
+    pdb.parent.mkdir(parents=True)
+    pdb.write_text("ATOM      1  CA  ALA A   1       0.000   0.000   0.000\n",
+                   encoding="utf-8")
+    catalog = data / "metabolism" / "targets" / "structure_catalog.tsv"
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text(
+        "accession\tsource\tpath\tstatus\n"
+        f"Q1\tAFDB\t{ pdb }\tok\n", encoding="utf-8")
+    assert sb.resolve_model(data, "Q1") == pdb
+    assert sb.available(data)[0] is True
+    out = tmp_path / "out"
+    result = sb.run(_rows("Q1"), out, "g", data)
+    assert result["n_available"] == 1
+    assert "Q1.pdb" in Path(result["manifest"]).read_text(encoding="utf-8")
+
+
+def test_viewer_resuelve_pdb_desde_catalogo(tmp_path, monkeypatch):
+    import webapp.hypotheses_ui as hui
+
+    root = tmp_path / "root"
+    pdb = root / "data" / "metabolism" / "targets" / "afdb25k" / "Q1.pdb"
+    pdb.parent.mkdir(parents=True)
+    pdb.write_text("ATOM      1  CA  ALA A   1       0.000   0.000   0.000\n",
+                   encoding="utf-8")
+    monkeypatch.setattr(hui, "_STRUCTURE_CACHE", {})
+    path = hui._pdb_path("/tmp/ya-no-existe/Q1.pdb", {"uniprot": "Q1"})
+    # La ruta raíz real del proyecto no es tmp_path; el fallback directo por
+    # ruta relativa de la fila no debe inventar nada si no existe.
+    assert path is None or path.is_file()

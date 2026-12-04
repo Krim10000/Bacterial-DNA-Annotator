@@ -108,3 +108,7 @@ confidence = low
 ```
 
 No es GO directo; es contexto conservado.
+
+---
+
+_Última modificación: 2026-11-26._

@@ -62,3 +62,7 @@ full:    557.763
 partial: 107.623
 no_data: 859.532
 ```
+
+---
+
+_Última modificación: 2026-11-26._

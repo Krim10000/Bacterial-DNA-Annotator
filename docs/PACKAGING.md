@@ -15,7 +15,7 @@ ha enviado nada a Bioconda ni al ToolShed de Galaxy.
 
 ## Fuente de verdad
 
-- `pyproject.toml`: nombre `dna-poc-annotator`, versión `1.1.3`, licencia MIT,
+- `pyproject.toml`: nombre `dna-poc-annotator`, versión `1.6.1`, licencia MIT,
   dependencias y entry point `dna-annotate = webapp.pipeline:main`.
 - `requirements-annotator.txt`: se revisó para detectar dependencias de
   ejecución que no están en `pyproject.toml`.
@@ -145,3 +145,7 @@ No se ha publicado ni se ha usado red en ningún paso.
   y `THIRD_PARTY_LICENSES.md` para datos y componentes de terceros.
 - Las pruebas son estáticas (parseo y coherencia) más `--help`; no sustituyen
   una construcción conda ni una ejecución Galaxy de extremo a extremo.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -1,0 +1,24 @@
+digraph G {
+ rankdir=TB; graph [fontname="Helvetica", bgcolor="white", nodesep=0.35, ranksep=0.5];
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+ edge [color="#555555", arrowsize=0.65, fontname="Helvetica", fontsize=8];
+ A [label="Todos los clusters\n1.383 estructurales | 2.006 secuencia", fillcolor="#E8F0FE"];
+ T0 [label="Tier 0\nsecuencia + estructura\ntaxonomía + copias\npLDDT + prioridad", fillcolor="#E6F4EA"];
+ T1 [label="Tier 1\ntop 20–50\nvecindad + GC\nP2Rank + M-CSA", fillcolor="#FFF4E5"];
+ T2 [label="Tier 2\ncandidatos\nDIAMOND 400\nMSA + árbol + HGT", fillcolor="#FDE7E9"];
+ T3 [label="Tier 3\nexperimental\nclonar/expresar\nensayo + mutantes", fillcolor="#FDE7E9"];
+ A -> T0 -> T1 -> T2 -> T3;
+ B1 [label="archivar\nsingleton / pLDDT bajo / sin contexto", fillcolor="#F2F2F2"];
+ T0 -> B1 [label="bajo score"];
+ C1 [label="contaminación\nretirar contig", fillcolor="#F2F2F2"];
+ T2 -> C1 [label="QC falla"];
+ D1 [label="HGT\ndonante/receptor", fillcolor="#FFF4E5"];
+ T2 -> D1 [label="sintenía distinta"];
+ E1 [label="operón/pathway", fillcolor="#FFF4E5"];
+ T2 -> E1 [label="sintenía conservada"];
+ F1 [label="enzima candidata\ncofactor + sustrato", fillcolor="#E6F4EA"];
+ T1 -> F1 [label="pocket conservado"];
+ G1 [label="salidas\nTSV + árbol + figuras + caso", fillcolor="#E8F0FE"];
+ T2 -> G1;
+ T3 -> G1;
+}

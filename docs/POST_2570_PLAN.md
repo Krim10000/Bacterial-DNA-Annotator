@@ -86,3 +86,7 @@ AlphaFold-Multimer/ColabFold:
 ## Límite
 
 Las 169 >600 aa siguen aparte.
+
+---
+
+_Última modificación: 2026-11-23._

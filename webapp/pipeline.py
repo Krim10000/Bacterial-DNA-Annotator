@@ -182,8 +182,15 @@ def write_outputs(res: dict, outdir: Path, metabolic: dict | None) -> None:
     if res.get("structural_hypotheses") is not None:
         cols = ["genome", "protein_id", "uniprot", "pdb", "hypothesis", "ec", "cofactor",
                 "pocket", "template_mcsa", "foldseek_top", "f1_foldseek", "f2_enzymm",
-                "f3_pocket", "f4_alphafill", "f5_active_site", "n_sources", "confidence",
-                "review_decision", "limitation", "evidence_json"]
+                "f3_pocket", "f3_pocket_any", "f3_pocket_score",
+                "f4_alphafill", "f5_active_site", "n_sources", "confidence",
+                "review_decision", "limitation", "evidence_json",
+                "db_evidence_sources", "predicted_evidence_sources", "provenance_class",
+                "structure_origin", "structure_confidence", "annotation_confidence",
+                "overall_confidence", "official_db_status", "experimental_data",
+                "resolution_level", "resolution_warning",
+                "protein_class", "class_confidence", "class_reason", "route",
+                "label_status", "f2_status", "p2rank_score", "branch_confidence"]
         lines = ["\t".join(cols)]
         for row in res["structural_hypotheses"]:
             lines.append("\t".join(str(row.get(c, "")) for c in cols))

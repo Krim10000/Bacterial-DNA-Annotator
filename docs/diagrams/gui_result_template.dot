@@ -1,0 +1,21 @@
+digraph result_template {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.45,
+         label="Plantilla única de resultado: reemplaza las 11 pestañas de Anotar y las 7-8 de otras vistas\nEl perfil decide en qué nivel se abre; nadie pierde acceso al resto", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.07"];
+  edge [color="#8a94a3", arrowsize=0.7];
+
+  header [label="CABECERA DEL RESULTADO\nqué se analizó · contexto (mi genoma / catálogo) · estado de la corrida · confianza global · tiempo",
+          fillcolor="#dfe9f3", color="#3d5a80"];
+  l1 [label="NIVEL 1 · HALLAZGOS (respuesta primero)\n- 3 a 5 hallazgos en lenguaje claro\n- qué significa y qué NO prueba\n- límites y piezas faltantes\n[Estudiante: abierto por defecto]",
+      fillcolor="#e7f3e8", color="#3a7d44"];
+  l2 [label="NIVEL 2 · EVIDENCIA\n- tablas con busqueda/filtros y paginacion\n- procedencia por fila (fuente, claim, estado)\n- explicacion de cada columna\n[Investigación: abierto por defecto]",
+      fillcolor="#fdf3e1", color="#a06a1f"];
+  l3 [label="NIVEL 3 · TECNICO Y REPRODUCIBLE\n- opciónes y versiónes de módulos\n- run_manifest.json y capas omitidas con motivo\n- descargas TSV/GFF/JSON + comando CLI equivalente",
+      fillcolor="#f0ecf7", color="#7a3d8f"];
+  actions [label="ACCIONES\nsiguiente paso · abrir gen/region en navegador · comparar · exportar · enlace compartible",
+           shape=note, style="filled", fillcolor="#fff5d6", color="#a06a1f"];
+
+  header -> l1 -> l2 -> l3;
+  header -> actions;
+  l1 -> actions; l2 -> actions;
+}

@@ -16,10 +16,14 @@ son clicables y abren una ficha con producto, coordenadas, EC y confianza.
 
 La app necesita Swiss-Prot y Rhea (y opcionalmente Pfam). Se descargan una vez:
 
+Ejecuta estos comandos **desde `dna_poc/`** y con el intérprete del proyecto
+(`.venv`); `data` es relativo a esa carpeta:
+
 ```bash
-python -m webapp.setup_data --data-root data            # Swiss-Prot + Rhea (~120 MB)
-python -m webapp.setup_data --data-root data --pfam     # + Pfam (~600 MB)
-python -m webapp.fetch_kegg --data-root data           # catálogo KEGG (~194 rutas)
+cd dna_poc
+.venv/bin/python -m webapp.setup_data --data-root data            # Swiss-Prot + Rhea (~120 MB)
+.venv/bin/python -m webapp.setup_data --data-root data --pfam     # + Pfam (~600 MB)
+.venv/bin/python -m webapp.fetch_kegg --data-root data            # catálogo KEGG (~194 rutas)
 ```
 
 Si faltan, la propia app muestra el comando y un botón de descarga en el modo

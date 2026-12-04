@@ -65,3 +65,7 @@ Es reanudable: salta PDB ya existentes.
 ## Subunidades
 
 La evaluación de complejos queda congelada hasta terminar las 2.570 estructuras. Ver `IMPORTANT_NOTE.md`.
+
+---
+
+_Última modificación: 2026-11-23._

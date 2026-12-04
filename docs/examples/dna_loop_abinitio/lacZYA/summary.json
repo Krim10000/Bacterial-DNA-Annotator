@@ -1,0 +1,52 @@
+{
+  "genome": "ecoli_k12",
+  "source": "data/allostery/work/ecoli_k12.fna",
+  "n_contigs": 1,
+  "n_operons_total": 2544,
+  "n_operons_scanned": 500,
+  "n_motifs": 4,
+  "n_sites": 2844,
+  "n_pairs": 100,
+  "n_pairs_all": 686,
+  "n_operon_top": 347,
+  "n_tier_a_tf_context": 96,
+  "n_tier_b_motif_pair": 4,
+  "params": {
+    "max_operons": 500,
+    "kmer": 7,
+    "flank": 2,
+    "top_motifs": 4,
+    "min_seed_count": 4,
+    "min_enrichment": 3.0,
+    "min_pwm_score": 8.0,
+    "min_pwm_information": 6.0,
+    "min_motif_sites": 4,
+    "scan_radius": 1000,
+    "min_loop_distance": 40,
+    "max_loop_distance": 1000,
+    "max_sites_per_region": 3,
+    "max_pairs_per_operon": 2,
+    "max_total_pairs": 100,
+    "phase_weight": 0.6,
+    "tf_weight": 0.5,
+    "promoter_weight": 0.4
+  },
+  "status": "candidate",
+  "claim_level": "abinitio_motif_pair_hypothesis",
+  "loop_demonstrated": "no",
+  "comparison": {
+    "curated_sites_available": 0,
+    "previous_loop_pairs_available": 0,
+    "pairs_with_curated_site_overlap": 0,
+    "pairs_with_previous_loop_overlap": 0
+  },
+  "warnings": [
+    "sin dna_sites.tsv: no hay comparación con sitios previos",
+    "Los motivos son de novo, no PWM curadas.",
+    "Un par de motivos no es un loop demostrado.",
+    "La fase se reporta como capa blanda; intermediate no se filtra."
+  ],
+  "n_pairs_after_filter": 0,
+  "n_operon_top_after_filter": 1,
+  "example_note": "Corrida K-12 con 500 operones y filtro lacZYA. El top por operón es una candidato, no una validación."
+}

@@ -77,3 +77,7 @@ sin evidencia    → no_data
 ## Cita
 
 Ver `docs/LABELS_CITATIONS.md` y la documentación de GO/ECO.
+
+---
+
+_Última modificación: 2026-11-26._

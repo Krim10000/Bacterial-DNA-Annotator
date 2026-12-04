@@ -98,3 +98,7 @@ El detalle de la línea de represores está en
 El modelo de ADN se publica como **experimental y no evaluado**. Los
 checkpoints no se incluyen en el repositorio: se documenta cómo regenerarlos.
 La anotación y la GUI son el producto estable de esta versión.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -70,3 +70,7 @@ python scripts/structure/12_structural_filters.py \
 
 GUI: **Ejecutar 5 filtros**.
 Pipeline: `--structural-filters`.
+
+---
+
+_Última modificación: 2026-11-25._

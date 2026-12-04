@@ -285,3 +285,7 @@ El epoch 9 no está limitado por épocas: está limitado por **qué ve y cómo s
 optimiza**. Con 76 % de padding, batch 2, LR constante y una máscara densa,
 más épocas solo repiten la misma oscilación. El cambio de tokenizer, el
 empaquetado y las cabezas auxiliares atacan la causa, no el síntoma.
+
+---
+
+_Última modificación: 2026-11-20._

@@ -1,0 +1,14 @@
+digraph flow_investigación {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.35, nodesep=0.4, ranksep=0.5,
+         label="Flujo de INVESTIGACION (doctorado): control fino, evidencia, reproducibilidad y comparación", labelloc=t, fontsize=14];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08", fillcolor="#f0ecf7", color="#7a3d8f"];
+  edge [color="#7a3d8f", arrowsize=0.8];
+  r1 [label="Espacio de trabajo\nmis análisis\n+ continuar"];
+  r2 [label="FASTA / lote /\ngenoma del catálogo"];
+  r3 [label="Preset personalizado\ncapas + parámetros +\nreproducibilidad"];
+  r4 [label="Jobs con log\ny manifiesto\n(en cola / parcial)"];
+  r5 [label="Resultado evidencia\nN2: tablas, filtros,\nprocedencia"];
+  r6 [label="N3 técnico\nexportar · CLI ·\nmanifiesto"];
+  r7 [label="Comparar ·\nbenchmark · citar"];
+  r1 -> r2 -> r3 -> r4 -> r5 -> r6 -> r7;
+}

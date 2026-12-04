@@ -7,6 +7,7 @@ from pathlib import Path
 
 from modules._summary import write_summary
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -18,6 +19,7 @@ def _status(data_root: Path):
     return ModuleStatus(True)
 
 
+@credit("SRC:fastani", "SRC:gtdb", "SRC:ncbi", role="ANI y linaje")
 def _run(ctx: RunContext, genome: str) -> ModuleResult:
     path = ctx.data_root / "taxonomy" / f"{genome}.json"
     if not path.exists():
@@ -46,6 +48,8 @@ MODULE = Module(
             "cercana.",
     order=70,
     category="genómica",
+    scope="reference_species",
+    modes=('species',),
     options=(
         Option("ani", "ANI con fastANI", "bool", True,
                help="Parecido global entre genomas; no es una probabilidad."),
@@ -57,9 +61,12 @@ MODULE = Module(
         Option("top", "Referencias a comparar", "int", 5, min=1, max=20,
                advanced=True),
     ),
-    docs="docs/AGENT_TAXONOMY_BUILDER.md",
+    docs="modules/taxonomy/README.md",
     input_kind="genome",
     run_label="Resumir taxonomía",
+    consumes=("taxonomy",),
+    produces=("taxonomy_summary",),
+    deliverable="taxonomy_summary",
     run_fn=_run,
     status_fn=_status,
     estimate_fn=lambda cfg: "1–5 min por genoma",

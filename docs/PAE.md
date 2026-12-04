@@ -266,3 +266,7 @@ metadatos de cadena inválidos.
 - Abramson et al., *Accurate structure prediction of biomolecular interactions
   with AlphaFold 3*, Nature (2024):
   <https://doi.org/10.1038/s41586-024-07487-w>
+
+---
+
+_Última modificación: 2026-11-25._

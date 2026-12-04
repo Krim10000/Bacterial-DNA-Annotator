@@ -192,3 +192,7 @@ python -m modules --selftest sigma
 python scripts/sigma/10_annotate_sigma.py --selftest
 python -m pytest tests/test_sigma_annotator.py tests/test_modules.py -q
 ```
+
+---
+
+_Última modificación: 2026-11-25._

@@ -1,6 +1,6 @@
 {
   "title": "Bacterial DNA Annotator: modular annotation and metabolic gap exploration for bacterial genomes",
-  "description": "<p><strong>Bacterial DNA Annotator</strong> is an open-source pipeline and web application for annotating bacterial genomes from scratch and exploring their metabolic gaps. It finds CDS, tRNA and rRNA, discovers unannotated ORFs, reconstructs metabolic networks, proposes operons and promoters, and presents the results in a clickable genome browser.</p><p>Every result declares its source, evidence, confidence and status. The graphical interface is available in Spanish, English and Simplified Chinese, runs on CPU, and includes a 150 kb demo genome. The 10 modules expose options, requirements, estimated time, status, self-test and execution; the ghost-gene module runs directly on an uploaded FASTA.</p><p>The public repository does not redistribute RegulonDB, KEGG, DoriC, STRING, DBTBS or BATTER data. The original code is MIT; third-party components keep their licenses.</p><p>Author: Camilo Rojas Bravo, Biotechnology Engineer graduated from Universidad de Santiago de Chile (USACH), currently without institutional affiliation. Development assistance: DeepSeek Harness (DSH) with DeepSeek, November 2026.</p>",
+  "description": "<p><strong>Bacterial DNA Annotator</strong> is an open-source pipeline and web application for annotating bacterial genomes from scratch and exploring their metabolic gaps. It finds CDS, tRNA and rRNA, discovers unannotated ORFs, reconstructs metabolic networks, proposes operons and promoters, and presents the results in a clickable genome browser.</p><p>Every result declares its source, evidence, confidence and status. The graphical interface is available in Spanish, English and Simplified Chinese, runs on CPU, and includes a 150 kb demo genome. Third-party data with academic licenses are never redistributed: the interface shows their terms, records local acceptance and downloads or opens the official portal. The 90 auto-discovered modules expose options, requirements, estimated time, status, self-test and execution, including step-by-step metabolic completeness, autopoiesis by subsystem a three-stage metabolic closure cycle and a one-click autopoiesis/closure workflow. The ghost-gene module runs directly on an uploaded FASTA.</p><p>The public repository does not redistribute RegulonDB, KEGG, DoriC, STRING, DBTBS or BATTER data. The original code is MIT; third-party components keep their licenses.</p><p>Author: Camilo Rojas Bravo, Biotechnology Engineer graduated from Universidad de Santiago de Chile (USACH), currently without institutional affiliation. Development assistance: DeepSeek Harness (DSH) with DeepSeek, November 2026.</p>",
   "creators": [
     {
       "name": "Rojas Bravo, Camilo",
@@ -14,7 +14,10 @@
     "metabolic gap filling",
     "operon prediction",
     "reproducible research",
-    "Streamlit"
+    "Streamlit",
+    "metabolic completeness",
+    "autopoiesis",
+    "metabolic closure"
   ],
   "license": "MIT",
   "upload_type": "software",
@@ -27,5 +30,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Development assistance: DeepSeek Harness (DSH) with DeepSeek, November 2026, for code review, interface translation, documentation, GUI testing and packaging. Scientific decisions, data and validation remain the author's responsibility."
+  "notes": "Development assistance: DeepSeek Harness (DSH) with DeepSeek, November–December 2026, for code review, interface translation, documentation, GUI testing and packaging. Scientific decisions, data and validation remain the author's responsibility."
 }

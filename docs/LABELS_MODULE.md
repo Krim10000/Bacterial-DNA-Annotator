@@ -293,3 +293,7 @@ Si no hay sigmulón B. subtilis:
 ```text
 bsu_sigmulon = not_available
 ```
+
+---
+
+_Última modificación: 2026-11-26._

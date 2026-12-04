@@ -134,3 +134,7 @@ python scripts/structure/11_enzymm_scan.py \
 - `2055`: `no_template`.
 - `P77161` AFDB: `no_template`.
 - `no_template` no se interpreta como ausencia de función.
+
+---
+
+_Última modificación: 2026-11-25._

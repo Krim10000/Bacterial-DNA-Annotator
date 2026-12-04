@@ -1,0 +1,23 @@
+case_id	species	genome	matched_region	rank	hit	candidate_status	tier	score	direction	tokens	reason
+gyrAB_Ec_relaxation	E. coli K-12	ecoli_k12		7	yes	candidate	A_gene_context	7.892000	up	gyra;gyrb	
+topA_Ec_P1	E. coli K-12	ecoli_k12		3	yes	candidate	A_gene_context	8.358000	down	topa	
+ilvPG_Ec	E. coli K-12	ecoli_k12			no				up	ilvgmeda;ilvg	
+leu500_Ec	E. coli K-12 (leu-500 from S. typhimurium)	ecoli_k12		148	no	candidate	A_twin_domain	3.918000	up	leu-500;leuo;ilvih;leuabcd	
+fis_Ec	E. coli K-12	ecoli_k12		14	yes	candidate	A_gene_context	7.150000	up	fis	
+fimS_Ec	E. coli K-12	ecoli_k12		20	yes	candidate	A_gene_context	5.900000	mixed	fims;fima;fimb;fime	
+fimA_Ec_negative	E. coli K-12	ecoli_k12		1567	no	no_evidence	B_context	2.862000	no_change	fima	
+proU_Ec_negative	E. coli K-12	ecoli_k12		2420	no	no_evidence	B_context	1.806000	no_change	prov	
+ompF_Ec	E. coli K-12	ecoli_k12		753	no	candidate	A_twin_domain	3.268000	down	ompf;ompc	
+proU_Styphimurium	S. typhimurium	styphimurium		2036	no	no_evidence	B_context	2.008000	up	prov	
+rRNA_Bsub	B. subtilis	subtilis		7	yes	candidate	B_context	4.800000	down	rrn;rrna;promoters	
+Pveg_Bsub_control	B. subtilis	subtilis			no				no_change_or_less_affected	pveg	
+gyrB_Spn	S. pneumoniae	spneumoniae		22	yes	candidate	A_gene_context	4.468000	up	gyrb	
+topA_Spn	S. pneumoniae	spneumoniae		7	yes	candidate	A_gene_context	6.132000	down	topa	
+gyrA_parEC_Spn_negative	S. pneumoniae	spneumoniae		1	yes	candidate	A_gene_context	8.070000	no_change	gyra;parec	
+gyr_Mtb	M. tuberculosis	mtb_h37rv		5	yes	candidate	A_gene_context	6.050000	up	gyrb;gyra	
+topoI_Mtb	M. tuberculosis	mtb_h37rv		4	yes	candidate	A_gene_context	6.504000	down	topa	
+recA_Sa	S. aureus	saureus		1894	no	no_evidence	B_context	1.128000	down	reca	
+recF_gyrB_gyrA_Sa	S. aureus	saureus		1291	no	no_evidence	B_context	1.578000	up	recf;gyrb;gyra	
+arlRS_Sa	S. aureus	saureus			no				down	arlrs	
+SHC_Sc	S. coelicolor	scoelicolor		5094	no	no_evidence	B_context	1.032000	mixed	shc;supercoiling-hypersensitive;cluster;satkr;sitkr	
+acfA_acfD_Vc	V. cholerae	vcholerae			no				down	acfa;acfd	

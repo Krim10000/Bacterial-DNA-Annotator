@@ -3,9 +3,26 @@ import gzip, json, logging, hashlib
 from pathlib import Path
 import yaml
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
 def read_config(path="config.yaml"):
-    with open(path) as f:
-        return yaml.safe_load(f)
+    """Lee ``config.yaml`` y resuelve ``project_root`` de forma portable.
+
+    En un clon de terceros ``project_root: .`` se resuelve a la raíz del repo;
+    si un ``config.yaml`` antiguo trae la ruta absoluta del autor y esa ruta no
+    existe en esta máquina, también se cae a la raíz del repo.
+    """
+    target = Path(path)
+    if not target.is_absolute() and not target.exists():
+        target = PROJECT_ROOT / path
+    with open(target) as f:
+        cfg = yaml.safe_load(f) or {}
+    root = Path(str(cfg.get("project_root") or "."))
+    if not root.is_absolute() or not root.is_dir():
+        root = PROJECT_ROOT
+    cfg["project_root"] = str(root.resolve())
+    return cfg
 
 def read_fasta(path):
     """Generador: yield (name, seq). Streaming, no carga todo en RAM."""

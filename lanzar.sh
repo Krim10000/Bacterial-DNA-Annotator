@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # lanzar.sh — abre la interfaz web del proyecto con doble clic.
 #
+# Supone que el entorno ya está instalado con `bash install.sh` (o --full).
 # Resuelve los tropiezos habituales de un primer arranque:
-#   · si no hay entorno virtual, lo crea e instala requirements.txt
+#   · si no hay entorno virtual, explica cómo crearlo y NO lo inventa
+#   · si Streamlit no importa, intenta instalar las dependencias y si falla
+#     muestra el comando exacto para arreglarlo
 #   · si el puerto 8501 está ocupado, busca el siguiente libre
 #   · si la app ya está corriendo, solo abre el navegador
 #   · si algo falla, muestra el motivo y NO cierra la ventana
+#
+# No instala herramientas del sistema (apt): eso lo hace
+# `bash install.sh --with-tools`.
 #
 # Uso:  doble clic, o `bash lanzar.sh`
 set -uo pipefail
@@ -31,21 +37,37 @@ echo "Proyecto: $ROOT"
 PY="$ROOT/.venv/bin/python"
 REQ="$ROOT/requirements-annotator.txt"
 [ -f "$REQ" ] || REQ="$ROOT/requirements.txt"
+
 if [ ! -x "$PY" ]; then
-  echo "No hay entorno virtual; creándolo (solo la primera vez)…"
-  if ! command -v python3 >/dev/null 2>&1; then
-    echo "ERROR: no hay python3 instalado."; pause; exit 1
-  fi
-  python3 -m venv .venv || { echo "ERROR al crear el entorno virtual."; pause; exit 1; }
-  PY="$ROOT/.venv/bin/python"
-  "$PY" -m pip install --quiet --upgrade pip || true
-  "$PY" -m pip install --quiet -r "$REQ" || {
-    echo "ERROR instalando dependencias (¿sin red?)."; pause; exit 1; }
+  echo "No hay entorno virtual (.venv). Instálalo primero con:"
+  echo
+  echo "    bash install.sh                 # entorno + lanzador del menú"
+  echo "    bash install.sh --full          # + herramientas, datos y paneles"
+  echo
+  echo "o, manualmente:"
+  echo "    python3 -m venv .venv && .venv/bin/pip install -r \"$REQ\""
+  pause
+  exit 1
 fi
 
 if ! "$PY" -c "import streamlit" 2>/dev/null; then
-  echo "Falta Streamlit; instalando dependencias…"
-  "$PY" -m pip install --quiet -r "$REQ" || { echo "ERROR instalando."; pause; exit 1; }
+  echo "Falta Streamlit; intentando instalar las dependencias…"
+  if ! "$PY" -m pip install --quiet -r "$REQ"; then
+    say "No se pudieron instalar las dependencias (¿sin red o falta pip?)."
+    echo "Arréglalo con:"
+    echo
+    echo "    bash install.sh                 # rehace el entorno virtual"
+    echo "    \"$PY\" -m pip install -r \"$REQ\""
+    pause
+    exit 1
+  fi
+  if ! "$PY" -c "import streamlit" 2>/dev/null; then
+    say "Streamlit sigue sin importar."
+    echo "Prueba a rehacer el entorno con 'bash install.sh' o instala a mano:"
+    echo "    \"$PY\" -m pip install -r \"$REQ\""
+    pause
+    exit 1
+  fi
 fi
 
 # -------------------------------------------------------------- puerto libre
@@ -83,6 +105,8 @@ done
 
 echo "ERROR: la interfaz no respondió. Últimas líneas del registro:"
 tail -20 "$LOG" 2>/dev/null
+echo
+echo "Si es la primera vez, ejecuta 'bash install.sh' para comprobar el entorno."
 pause
 kill "$GUI_PID" 2>/dev/null
 exit 1

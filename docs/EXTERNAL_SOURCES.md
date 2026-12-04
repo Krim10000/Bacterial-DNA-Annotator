@@ -233,3 +233,35 @@ Mapeo a coordenadas contra el GFF de BSGatlas (misma cepa, `basu168`):
   que se resuelve con un servicio externo.
 - El conector antiguo por API pública (`scripts/structure/26_esmfold_connect.py`,
   api.esmatlas.com) sigue como referencia; neurosnap es la vía vigente.
+
+---
+
+_Última modificación: 2026-11-25._
+
+---
+
+## Flujo de aceptación en la GUI (v2.8.0)
+
+Sistema → Estado → **Bases externas con licencia o registro** muestra una
+ventana por fuente con: licencia, resumen, enlace a los términos oficiales,
+casilla «he leído y acepto» y botón **Acepto y descargar**. La aceptación se
+guarda en `out/licenses/acceptances.json` con fecha, URL y hash del texto
+aceptado; si el texto cambia, se pide de nuevo. Después:
+
+| Fuente | Uso en el proyecto | Acción |
+|---|---|---|
+| RegulonDB | gold/validación K-12 | `regulondb_gt.py --fetch` (GraphQL) |
+| KEGG | catálogo: rutas/labels | `webapp.fetch_kegg` |
+| BSGatlas | B. subtilis: validación | `fetch_bsgatlas.py` |
+| STRING | modelo de operones (K-12) | `fetch_string.py` |
+| PRODORIC | catálogo: matrices TF | `01_fetch_prodoric.py` |
+| DBTBS | B. subtilis: gold | tablas públicas (`fetch_dbtbs_tables.py`); el formulario oficial sigue siendo manual |
+| BATTER | terminadores alternativos (K-12) | `fetch_batter.py` |
+| DoriC | oriC GT del catálogo | botón al portal (sin fetcher) |
+| RegPrecise | efectores curados | botón al portal (sin fetcher) |
+
+No se redistribuye nada; el registro/credenciales son del usuario.
+
+---
+
+_Última modificación: 2026-11-27._

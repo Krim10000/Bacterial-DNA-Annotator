@@ -86,3 +86,7 @@ evaluado ni presentes una brecha como prueba de ausencia.
 - [ ] Enlace a `docs/INSTALL.md` y a la demo.
 - [ ] Frase explícita sobre datos no redistribuibles y modelo experimental.
 - [ ] Créditos y licencias visibles.
+
+---
+
+_Última modificación: 2026-11-25._

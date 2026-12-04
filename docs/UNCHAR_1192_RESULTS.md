@@ -67,3 +67,7 @@
 - `UNCHAR_AFDB_PRESENT_filters.json`
 - `UNCHAR_25K_RESULTS.tsv`
 - `UNCHAR_UNIQUE_3931.tsv`
+
+---
+
+_Última modificación: 2026-11-22._

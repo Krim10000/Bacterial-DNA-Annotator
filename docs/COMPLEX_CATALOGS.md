@@ -59,3 +59,7 @@ Sí, pero no es descargar un TSV y ya:
 
 Mientras no exista ese mapeo, la transferencia desde K-12 es la mejor
 aproximación disponible, y siempre es una sospecha.
+
+---
+
+_Última modificación: 2026-11-25._

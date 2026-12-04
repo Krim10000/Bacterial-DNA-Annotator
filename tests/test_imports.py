@@ -19,6 +19,7 @@ MODULES = [
     "metabolism",
     "structural_filters",
     "structure_evidence",
+    "protein_cost_view",
 ]
 
 

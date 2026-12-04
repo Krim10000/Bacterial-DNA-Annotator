@@ -2,6 +2,29 @@
 
 Este directorio está **vacío en la versión publicada** a propósito.
 
+## Solo este README se versiona
+
+El repo publica **código, documentación y demos pequeños**, no el catálogo.
+`data/` está en `.gitignore` y el guard `tools/check_repo_hygiene.py` falla si
+vuelve a entrar un archivo de datos o uno >100 MB. El inventario y la política
+están en [`docs/DATA_TRACKING_AUDIT.md`](../docs/DATA_TRACKING_AUDIT.md).
+
+Los datos se obtienen de tres formas, y ninguna consiste en commitearlos:
+
+- **Bases con licencia** (RegulonDB, KEGG, DoriC, STRING, DBTBS, PRODORIC,
+  RegPrecise…): la GUI muestra sus términos, registra la aceptación local en
+  `out/licenses/acceptances.json` y luego descarga o abre el portal. Ver
+  [`webapp/licenses.py`](../webapp/licenses.py), **Sistema → Estado → 🔗 Bases
+  externas con licencia o registro** y [`docs/FULL_CAPACITY.md`](../docs/FULL_CAPACITY.md).
+- **Bases públicas** (Swiss-Prot, Rhea, NCBI, Rfam, ORCA…): `setup_data` y los
+  botones del doctor.
+- **Derivados** (metabolismo, membrana, regulación, etc.): se regeneran con
+  `scripts/` y `run_pipeline.sh`.
+
+Si eres colaborador: **no hagas `git add` de `data/`**. Para revisar qué
+contiene tu copia local usa `python -m tools.audit_data_tracking`.
+
+
 Los resultados del proyecto (400 genomas anotados, redes metabólicas, tablas de
 regulación y estructura) pesan más de 20 GB y, sobre todo, **incluyen datos de
 terceros que no se pueden redistribuir**:
@@ -13,14 +36,37 @@ terceros que no se pueden redistribuir**:
 
 Ver [`../DATA_NOTICE.md`](../DATA_NOTICE.md).
 
-## Qué se puede hacer sin datos
+## Lo que ya viene incluido (no se descarga)
 
-- **Anotar FASTA**: funciona con los ejemplos de `webapp/samples/` o con tus
-  propios genomas.
-- **Navegador**: el genoma `demo` viene incluido en `webapp/demo/` (150 kb
-  anotados desde cero). Es ilustrativo, no evidencia experimental.
-- **Descargar** GFF3, proteínas, candidatos y desiertos.
-- Instalar y probar la interfaz, el navegador y los créditos.
+El repositorio sí incluye, en `webapp/panels/` (~6 MB, CC0), los paneles
+pequeños que necesitan las capas de anotación: dominios del camino C, membrana/
+transporte y ncRNA/rRNA. Se instalan en `data/` con un comando offline:
+
+```bash
+python -m webapp.setup_data --data-root data --panels
+# o todo de una vez:
+bash install.sh --full
+```
+
+## Qué se puede hacer sin datos del catálogo
+
+Con el instalador (`--full`) y un FASTA subido, la app recupera de forma
+autónoma:
+
+- **Control de calidad**: contigs, tamaño, GC, cobertura anotada, regiones sin
+  anotar y desiertos ≥3 kb.
+- **CDS y proteínas** (pyrodigal), **tRNA/rRNA** si están tRNAscan-SE/barrnap.
+- **ORFs no anotados** en regiones sin genes y su ranking.
+- **Operones y promotores putativos por reglas** (hipótesis, no experimentales).
+- **Función A/B/C y dominios** cuando están Swiss-Prot/DIAMOND y los paneles.
+- **Membrana, ncRNA/Rfam y oriC** (GC skew siempre; ORCA si está el modelo).
+- **Informe Markdown + GFF3/TSV/JSON descargables**.
+
+No se puede concluir regulación fina, metabolismo ni catálogo sin las bases del
+proyecto; la GUI lo dice capa por capa y explica cómo activarlas.
+
+El **navegador** incluye el genoma `demo` (`webapp/demo/`, 150 kb anotados
+desde cero): es ilustrativo, no evidencia experimental.
 
 ## Qué necesita datos
 
@@ -29,15 +75,21 @@ Ver [`../DATA_NOTICE.md`](../DATA_NOTICE.md).
 | Rutas metabólicas | tablas en `data/metabolism/`, `data/regulation/`, etc. |
 | Navegador de genoma | `data/regulation/<genoma>/genes.tsv` y pistas asociadas |
 | Móviles, membrana, taxonomía, cadenas | sus carpetas en `data/` |
+| Sigma, TF, GO/etiquetas, circuitos | PWMs, GO/lexicón y paneles del proyecto |
 
-Si faltan, la app lo dice y muestra el comando. No inventa resultados.
+Si faltan, la app lo dice y ofrece un botón en **Sistema → Estado** para
+descargarlos (o un enlace al portal si la licencia lo exige). Los comandos de
+abajo son el equivalente manual. No inventa resultados.
 
 ## Cómo generarlos
 
 ```bash
-# 1. Descargar las bases una vez
-python -m webapp.setup_data --data-root data          # Swiss-Prot + Rhea
-python -m webapp.setup_data --data-root data --pfam   # + Pfam (~600 MB)
+# 1. Herramientas del sistema (apt, pide sudo) y bases públicas
+bash install.sh --full          # herramientas + Swiss-Prot/Rhea/ORCA + paneles
+# equivalente por partes:
+bash install.sh --with-tools    # tRNAscan-SE, Infernal, HMMER, DIAMOND, barrnap…
+bash install.sh --with-data     # Swiss-Prot (~90 MB), Rhea, modelo ORCA (~37 MB)
+bash install.sh --with-panels   # paneles incluidos (sin red)
 
 # 2. Anotar los genomas del proyecto
 python scripts/00_data_prep/00_download_catalog.py
@@ -53,6 +105,15 @@ bash run_pipeline.sh closure
 
 Cada etapa escribe su propia carpeta y es idempotente. Los tiempos y las
 dependencias están en [`../scripts/README.md`](../scripts/README.md).
+
+## Pfam completo (opcional)
+
+Los paneles pequeños ya vienen incluidos. Si necesitas dominios Pfam fuera del
+panel curado:
+
+```bash
+python -m webapp.setup_data --data-root data --pfam   # Pfam-A completo (~600 MB)
+```
 
 ## Regenerar los datos de RegulonDB
 

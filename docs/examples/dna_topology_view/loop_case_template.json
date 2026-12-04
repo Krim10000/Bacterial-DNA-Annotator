@@ -1,0 +1,52 @@
+{
+  "_schema": "loop-case-v1",
+  "_instructions": "Reemplazar genes/elements/loops/states con datos verificados. Las posiciones son relativas 0..1 solo para el dibujo; no son coordenadas genómicas. Si un sitio es derivado o aproximado, marcarlo en el nombre (p. ej. O2*) y en notes.",
+  "case_id": "nuevo_loop",
+  "kicker": "MOTOR GENÉRICO · NUEVO CASO",
+  "title": "Regulación por loop de ADN: nuevo caso",
+  "subtitle": "Completar con organismo, sistema y fuente; no inventar datos.",
+  "organism": "organismo",
+  "system": "operón/sistema",
+  "contig": "contig",
+  "genes": [
+    {"name": "gen1", "start": 0.02, "end": 0.25, "color": "url(#laci-gene-a)"},
+    {"name": "gen2", "start": 0.55, "end": 0.78, "color": "url(#laci-gene-z)"}
+  ],
+  "elements": [
+    {"name": "P", "kind": "promoter", "pos": 0.44, "width": 0.06},
+    {"name": "O1", "kind": "operator", "pos": 0.36, "width": 0.024},
+    {"name": "TSS", "kind": "tss", "pos": 0.47},
+    {"name": "O2", "kind": "operator", "pos": 0.52, "width": 0.024}
+  ],
+  "loops": [
+    {
+      "site_a": "O1",
+      "site_b": "O2",
+      "distance_bp": 150.0,
+      "status": "not_checked",
+      "evidence_kind": "sin_evidencia"
+    }
+  ],
+  "states": [
+    {
+      "key": "repressed",
+      "badge": "A · REPRIMIDO",
+      "subtitle": "sin transcripción",
+      "active": false,
+      "title": "Represor unido: loop",
+      "caption": "Completar con la interpretación y la evidencia."
+    },
+    {
+      "key": "active",
+      "badge": "B · ACTIVO",
+      "subtitle": "transcripción",
+      "active": true,
+      "title": "Inductor: liberación",
+      "caption": "Completar con la interpretación y la evidencia."
+    }
+  ],
+  "notes": [
+    "Plantilla: reemplazar por datos del caso. No es una simulación 3D.",
+    "Declarar fuente, método y límites; si falta evidencia, usar not_checked."
+  ]
+}

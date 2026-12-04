@@ -1,0 +1,93 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f0f2f6;color:#262730;height:100vh;display:flex;overflow:hidden}
+.side{width:250px;background:#fff;border-right:1px solid #e6e9ef;padding:16px 14px}
+.brand{font-size:17px;font-weight:700;margin-bottom:12px}
+.item{padding:7px 9px;border-radius:8px;font-size:13px;color:#31333f;margin-bottom:2px}
+.item.on{background:#ffe8e8;color:#b30000;font-weight:600}
+.main{flex:1;padding:18px 22px;overflow:hidden}
+h1{font-size:20px;margin-bottom:2px}
+.cap{font-size:12px;color:#6b7080;margin-bottom:12px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:12px;color:#5a5d6b}
+.pill{background:#fff;border:1px solid #dfe3ea;border-radius:7px;padding:5px 11px}
+.row{display:flex;gap:16px}
+.panel{flex:1;background:#fff;border:1px solid #e6e9ef;border-radius:10px;padding:10px 12px}
+.track{display:flex;height:44px;align-items:center;border-bottom:1px dashed #eef1f6}
+.track:last-child{border:none}
+.lab{width:96px;font-size:11px;color:#808495;font-weight:600;letter-spacing:.3px}
+.side2{width:270px;background:#fff;border:1px solid #e6e9ef;border-radius:10px;padding:14px}
+.side2 h3{font-size:13px;margin-bottom:8px}
+.chk{font-size:11.5px;color:#3b3f4a;margin:5px 0;line-height:1.4}
+.tag{display:inline-block;font-size:9.5px;padding:1px 6px;border-radius:9px;margin-left:4px}
+.ok{background:#eafaf1;color:#177245}.warn{background:#fff4e5;color:#9a5b00}
+input,textarea{width:100%;font-size:11.5px;padding:6px;border:1px solid #dfe3ea;border-radius:6px;font-family:inherit;margin-top:4px}
+button{width:100%;margin-top:9px;background:#ff4b4b;color:#fff;border:0;border-radius:8px;padding:8px;font-size:12px;font-weight:600}
+.hint{font-size:10.5px;color:#808495;margin-top:7px;line-height:1.4}
+</style></head><body>
+<div class="side">
+ <div class="brand">🧬 Anotador de ADN</div>
+ <div class="item">⚙️ Configuración</div>
+ <div class="item">Explorar los 400</div>
+ <div class="item on">🧬 Navegador de genoma</div>
+ <div class="item">Operones</div>
+ <div class="item">Créditos y herramientas</div>
+</div>
+<div class="main">
+ <h1>Navegador de genoma</h1>
+ <div class="cap">E. coli K-12 · NC_000913.3 · 1.000.000 – 1.050.000 pb (50 kb)</div>
+ <div class="bar"><span class="pill">Contig NC_000913.3 ▾</span><span class="pill">Posición 1.000.000</span><span class="pill">Zoom 50 kb ▾</span><span>← → mover · rueda zoom</span></div>
+ <div class="row">
+  <div class="panel">
+   <svg width="100%" height="196" viewBox="0 0 700 196">
+    <line x1="100" y1="18" x2="680" y2="18" stroke="#c9cfda"/>
+    <g font-size="9" fill="#8b90a0" font-family="sans-serif">
+     <text x="100" y="14">1,000,000</text><text x="240" y="14">1,012,000</text>
+     <text x="380" y="14">1,025,000</text><text x="520" y="14">1,037,000</text><text x="650" y="14">1,050,000</text>
+    </g>
+    <!-- genes -->
+    <g>
+     <polygon points="100,44 168,44 176,56 168,68 100,68" fill="#4a7ebb"/>
+     <rect x="180" y="44" width="56" height="24" fill="#4a7ebb"/><polygon points="236,44 236,68 246,56" fill="#4a7ebb"/>
+     <rect x="258" y="44" width="70" height="24" fill="#4a7ebb"/><polygon points="328,44 328,68 338,56" fill="#4a7ebb"/>
+     <rect x="380" y="44" width="64" height="24" fill="#b07a3a"/><polygon points="380,44 380,68 370,56" fill="#b07a3a"/>
+     <rect x="452" y="44" width="90" height="24" fill="#b07a3a"/><polygon points="452,44 452,68 442,56" fill="#b07a3a"/>
+     <rect x="560" y="44" width="60" height="24" fill="#4a7ebb"/><polygon points="620,44 620,68 630,56" fill="#4a7ebb"/>
+    </g>
+    <g font-size="9" fill="#3b3f4a" font-family="sans-serif">
+     <text x="110" y="84">thrA</text><text x="188" y="84">thrB</text><text x="266" y="84">thrC</text>
+     <text x="390" y="84">yabK</text><text x="462" y="84">yabL</text><text x="570" y="84">yabM</text>
+    </g>
+    <!-- operones -->
+    <rect x="98" y="96" width="242" height="14" rx="7" fill="#eef3fb" stroke="#4a7ebb"/>
+    <text x="106" y="107" font-size="9" fill="#2f5e94" font-family="sans-serif">operón thrABC (3 genes)</text>
+    <rect x="368" y="96" width="176" height="14" rx="7" fill="#fbf1e6" stroke="#b07a3a"/>
+    <text x="376" y="107" font-size="9" fill="#8a5a22" font-family="sans-serif">operón yabKL (2 genes)</text>
+    <!-- promotores -->
+    <rect x="96" y="122" width="3" height="16" fill="#177245"/><circle cx="97" cy="120" r="2.5" fill="#177245"/>
+    <rect x="366" y="122" width="3" height="16" fill="#177245"/><circle cx="367" cy="120" r="2.5" fill="#177245"/>
+    <rect x="556" y="122" width="3" height="16" fill="#177245"/><circle cx="557" cy="120" r="2.5" fill="#177245"/>
+    <!-- horquillas -->
+    <line x1="336" y1="152" x2="336" y2="170" stroke="#b30000"/><circle cx="336" cy="150" r="6" fill="none" stroke="#b30000" stroke-width="2"/>
+    <line x1="632" y1="152" x2="632" y2="170" stroke="#b30000"/><circle cx="632" cy="150" r="6" fill="none" stroke="#b30000" stroke-width="2"/>
+    <line x1="540" y1="152" x2="540" y2="170" stroke="#c58a00"/><circle cx="540" cy="150" r="5" fill="none" stroke="#c58a00" stroke-width="2"/>
+    <text x="342" y="166" font-size="9" fill="#b30000" font-family="sans-serif">horquilla A (ΔG −16,3)</text>
+    <!-- seleccion -->
+    <rect x="98" y="38" width="242" height="52" fill="#ff4b4b" opacity="0.12" stroke="#ff4b4b" stroke-dasharray="4 3"/>
+   </svg>
+  </div>
+  <div class="side2">
+   <h3>Proponer un operón</h3>
+   <div class="chk">Genes seleccionados: <b>thrA · thrB · thrC</b></div>
+   <div class="chk">Distancia media entre genes: 12 pb <span class="tag ok">compatible</span></div>
+   <div class="chk">Horquilla clase A al final: sí, ΔG −16,3 <span class="tag ok">fuerte</span></div>
+   <div class="chk">Asociación funcional (STRING): 0,99 <span class="tag ok">alta</span></div>
+   <div class="chk">Coincide con RegulonDB: sí <span class="tag warn">ya existe</span></div>
+   <div style="font-size:11px;color:#5a5d6b;margin-top:8px">Nombre</div>
+   <input value="thrABC (propuesta)">
+   <div style="font-size:11px;color:#5a5d6b;margin-top:6px">Por qué lo propones</div>
+   <textarea rows="2">Tres genes consecutivos con horquilla fuerte al final y funciones acopladas.</textarea>
+   <button>Guardar propuesta</button>
+   <div class="hint">Se guarda como <b>user_proposed</b>, con la evidencia congelada. Nunca pasa a <b>validated</b> sin segunda fuente independiente.</div>
+  </div>
+ </div>
+</div></body></html>

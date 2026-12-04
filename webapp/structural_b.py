@@ -1,8 +1,9 @@
 """Estado estructural del camino B.
 
-No pliega ni filtra por defecto: busca modelos AFDB locales y deja un
-manifiesto. Un modelo disponible no es evidencia de función ni de complejo;
-solo habilita el siguiente paso (filtros/estructura).
+No pliega: busca estructuras locales (AFDB/catálogo) y, si existen, puede
+evaluar filtros locales aunque no haya base Foldseek. F1 Foldseek requiere base
+local; F4 AlphaFill requiere API. Un modelo disponible no es evidencia de
+función ni de complejo.
 
 ``run`` conserva el contrato histórico (manifiesto + ``structural_status``).
 ``evaluate`` es el paso explícito de filtros: solo evalúa filas B con modelo
@@ -37,6 +38,8 @@ FILTER_COLUMNS = (
     "uniprot",
     "pdb",
     *FILTER_FIELDS,
+    "p2rank_pockets",
+    "p2rank_max_score",
 )
 
 NO_LOCAL_DB_NOTE = (
@@ -70,11 +73,54 @@ def _model_dir(data_root: Path) -> Path:
     return Path(data_root) / "metabolism" / "targets" / "afdb25k"
 
 
+def _catalog_models(data_root: Path) -> dict[str, Path]:
+    """Accesión -> PDB del catálogo consolidado (AFDB/ESMFold/Kaggle)."""
+    path = Path(data_root) / "metabolism" / "targets" / "structure_catalog.tsv"
+    if not path.is_file():
+        return {}
+    out: dict[str, Path] = {}
+    with path.open(encoding="utf-8", errors="replace", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            acc = str(row.get("accession") or "").strip()
+            raw = str(row.get("path") or "").strip()
+            if not acc or not raw or row.get("status") != "ok":
+                continue
+            p = Path(raw)
+            if not p.is_absolute():
+                p = Path(data_root).parent / p
+            if p.is_file():
+                out.setdefault(acc, p)
+    return out
+
+
+def resolve_model(data_root: Path, accession: str) -> Path | None:
+    """Busca una estructura local ya catalogada para una accesión.
+
+    Orden: AFDB local → catálogo AFDB/ESMFold-Kaggle → PDB específico del
+    proyecto. No descarga nada.
+    """
+    acc = str(accession or "").split("|")[-1].strip()
+    if not acc:
+        return None
+    candidates = [
+        _model_dir(data_root) / f"{acc}.pdb",
+        Path(data_root) / "metabolism" / "targets" / "esmfold_kaggle" / f"{acc}.pdb",
+        Path(data_root) / "sigma" / "structures" / "pdb" / f"{acc}.pdb",
+        Path(data_root) / "structures" / "afdb" / f"{acc}.pdb",
+    ]
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return _catalog_models(data_root).get(acc)
+
+
 def available(data_root: Path) -> tuple[bool, str]:
     d = _model_dir(data_root)
     if d.exists() and any(d.glob("*.pdb")):
         return True, ""
-    return False, f"sin modelos AFDB en {d}"
+    if _catalog_models(data_root):
+        return True, ""
+    return False, f"sin modelos AFDB ni catálogo para {d}"
 
 
 def run(rows: list[dict], outdir: Path, genome: str,
@@ -86,8 +132,8 @@ def run(rows: list[dict], outdir: Path, genome: str,
         if r.get("path") != "B":
             continue
         acc = str(r.get("uniprot") or "").split("|")[-1]
-        pdb = models / f"{acc}.pdb"
-        if acc and pdb.exists():
+        pdb = resolve_model(data_root, acc)
+        if pdb is not None:
             r["structural_status"] = "afdb_model_available"
             r["structural_evidence"] = "local_afdb_model"
             r["structural_note"] = ("Modelo AFDB disponible; no evaluado con "
@@ -143,6 +189,8 @@ def _set_not_evaluated(row: dict, status: str, note: str,
     row["filter_status"] = status
     for field in BOOL_FILTER_FIELDS:
         row[field] = ""
+    row["p2rank_pockets"] = ""
+    row["p2rank_max_score"] = ""
     row["filter_verdict"] = "not_evaluated"
     row["filter_limitation"] = limitation
     row["filter_note"] = note
@@ -165,6 +213,8 @@ def _record(genome: str, row: dict, uniprot: str, pdb: str) -> dict[str, str]:
     }
     for field in FILTER_FIELDS:
         rec[field] = _tsv_value(row.get(field, ""))
+    rec["p2rank_pockets"] = _tsv_value(row.get("p2rank_pockets", ""))
+    rec["p2rank_max_score"] = _tsv_value(row.get("p2rank_max_score", ""))
     return rec
 
 
@@ -265,22 +315,50 @@ def _active_site_local(data_root: Path, genome: str,
     return bool(positions), "", positions
 
 
+def _p2rank_local(pdb: Path, workdir: Path) -> dict:
+    """P2Rank local (sin API); devuelve pockets/error."""
+    try:
+        try:
+            from .structural_filters import p2rank as _p2rank
+        except ImportError:
+            from structural_filters import p2rank as _p2rank
+        return _p2rank(pdb)
+    except Exception as exc:  # noqa: BLE001
+        return {"pockets": [], "error": f"{type(exc).__name__}: {exc}"}
+
+
 def _apply_local_only_result(row: dict, pdb: Path, genome: str, uniprot: str,
-                             hits: list[dict], data_root: Path, cpu: int,
+                             hits: list[dict] | None, data_root: Path, cpu: int,
                              workdir: Path) -> None:
-    """F1/F2/F5 locales; F3/F4 quedan vacíos y no se toca ninguna API."""
+    """F1/F2/F3/F5 locales; F4 AlphaFill no se consulta (API)."""
     _clear_filter_fields(row)
     top = (hits or [{}])[0]
     f2, f2_note, enz_hits, templates = _enzymm_local(pdb, workdir, cpu)
+    pk = _p2rank_local(pdb, workdir)
+    pockets = pk.get("pockets") or []
+    try:
+        from structural_filters import _max_pocket_score
+    except Exception:
+        try:
+            from .structural_filters import _max_pocket_score
+        except Exception:
+            _max_pocket_score = lambda p: None
+    max_score = _max_pocket_score(pockets)
     f5, f5_note, positions = _active_site_local(data_root, genome, uniprot)
-    row["filter_status"] = "evaluated_local_no_external"
-    row["filter_f1_foldseek"] = bool(hits)
+    row["filter_status"] = "evaluated_local_partial"
+    row["filter_f1_foldseek"] = "" if hits is None else bool(hits)
     row["filter_f2_enzymm"] = "" if f2 is None else f2
-    row["filter_f3_pocket"] = ""
+    row["filter_f3_pocket"] = bool(pockets) if not pk.get("error") else ""
     row["filter_f4_alphafill"] = ""
     row["filter_f5_active_site"] = "" if f5 is None else f5
-    row["filter_verdict"] = "local_only_partial"
-    limitation = LOCAL_ONLY_LIMITATION
+    row["p2rank_pockets"] = len(pockets)
+    row["p2rank_max_score"] = "" if max_score is None else max_score
+    row["filter_verdict"] = "local_partial"
+    limitation = (
+        "Modo local: F2 EnzyMM, F3 P2Rank y F5 sitios activos se evalúan si "
+        "las herramientas están disponibles; F1 Foldseek no se evalúa sin base "
+        "local; F4 AlphaFill no se consulta (API). No confirma función."
+    )
     if f2 is None or f5 is None:
         missing = []
         if f2 is None:
@@ -288,12 +366,16 @@ def _apply_local_only_result(row: dict, pdb: Path, genome: str, uniprot: str,
         if f5 is None:
             missing.append("F5 no disponible")
         limitation += " " + " ".join(missing) + "."
+    if pk.get("error"):
+        limitation += f" F3: {pk['error']}."
     row["filter_limitation"] = limitation
     note_parts = [
         "modo=local_sin_red",
         f"foldseek_hits={top.get('pdb_id', '')}",
         f"foldseek_bits={top.get('bits', '')}",
-        "P2Rank/AlphaFill/APIs=no_consultados",
+        "F1=no_evaluado_sin_base_foldseek",
+        "F4=no_consultado_api",
+        f"p2rank_max_score={max_score}",
     ]
     if f2 is None:
         note_parts.append(f"f2_no_evaluado={f2_note}")
@@ -335,6 +417,8 @@ def _apply_filter_result(row: dict, result: dict) -> None:
     if error:
         note_parts.append(f"error={error}")
     row["filter_note"] = "; ".join(note_parts)
+    row["p2rank_pockets"] = result.get("p2rank_pockets", "")
+    row["p2rank_max_score"] = result.get("p2rank_max_score", "")
 
 
 def evaluate(rows: list[dict], outdir: Path, genome: str, data_root: Path,
@@ -343,12 +427,13 @@ def evaluate(rows: list[dict], outdir: Path, genome: str, data_root: Path,
     """Evalúa filtros estructurales solo para filas B con modelo AFDB local.
 
     Contrato:
-    - Sin ``foldseek_db`` local no se ejecuta ningún filtro ni API externa:
-      las filas quedan con ``filter_status="not_evaluated_no_local_db"``.
-    - Con base local y ``external=False`` (por defecto) solo se usan fuentes
-      locales: F1 Foldseek local, F2 EnzyMM y F5 sitios activos locales si
-      están disponibles. F3/F4 quedan vacíos y no se consultan P2Rank,
-      AlphaFill ni APIs externas.
+    - Sin ``foldseek_db`` local se ejecutan igualmente F2 EnzyMM, F3 P2Rank y
+      F5 sitios activos locales cuando están disponibles; F1 Foldseek queda sin
+      evaluar y F4 AlphaFill no se consulta (API). Estado:
+      ``evaluated_local_partial``.
+    - Con base local y ``external=False`` (por defecto) se usan fuentes
+      locales: F1 Foldseek local, F2 EnzyMM, F3 P2Rank y F5 sitios activos.
+      F4 AlphaFill no se consulta.
     - Con ``external=True`` se conserva el comportamiento delegado:
       ``structural_filters.run_filters(foldseek_hits=...)`` (puede usar
       P2Rank/AlphaFill).
@@ -371,15 +456,15 @@ def evaluate(rows: list[dict], outdir: Path, genome: str, data_root: Path,
         if row.get("path") != "B":
             continue
         acc = _uniprot(row)
-        pdb = models / f"{acc}.pdb"
+        pdb = resolve_model(data_root, acc)
         b_rows.append((row, acc, pdb))
-        if acc and pdb.is_file():
+        if acc and pdb is not None and pdb.is_file():
             with_model.append((row, acc, pdb))
         else:
             n_no_model += 1
             _set_not_evaluated(
                 row, "no_afdb_model",
-                f"sin modelo AFDB local en {pdb}; filtros no ejecutados",
+                f"sin estructura local para {acc or '—'}; filtros no ejecutados",
                 NO_MODEL_LIMITATION,
             )
 
@@ -392,11 +477,33 @@ def evaluate(rows: list[dict], outdir: Path, genome: str, data_root: Path,
 
     if db is None:
         n_no_local_db = len(with_model)
-        note = (NO_LOCAL_DB_NOTE
-                + (f" (ruta solicitada: {foldseek_db})" if foldseek_db else ""))
-        for row, acc, pdb in with_model:
-            _set_not_evaluated(row, "not_evaluated_no_local_db", note,
-                               NO_LOCAL_DB_LIMITATION)
+        selected = with_model[:limit] if limit > 0 else with_model
+        overflow = with_model[limit:] if limit > 0 else []
+        for row, acc, pdb in selected:
+            workdir = (outdir / f"{genome}.structure_b_local_work" / pdb.stem)
+            enz_workdir = outdir / f"{genome}.structure_b_enzymm_work" / pdb.stem
+            try:
+                _apply_local_only_result(
+                    row, pdb, genome, acc, None, data_root, cpu, enz_workdir)
+            except Exception as exc:  # noqa: BLE001
+                n_errors += 1
+                _set_not_evaluated(
+                    row, "filter_error",
+                    f"filtros locales fallaron: {type(exc).__name__}: {exc}",
+                    FILTER_ERROR_LIMITATION)
+            else:
+                n_evaluated += 1
+                n_evaluated_local_only += 1
+        if limit == 0:
+            for row, acc, pdb in with_model:
+                _set_not_evaluated(row, "not_evaluated_max_models",
+                                   "no evaluado: max_models=0",
+                                   MAX_MODELS_LIMITATION)
+        for row, acc, pdb in overflow:
+            _set_not_evaluated(
+                row, "not_evaluated_max_models",
+                f"no evaluado: max_models={limit}",
+                MAX_MODELS_LIMITATION)
     elif limit == 0:
         n_max_models = len(with_model)
         for row, acc, pdb in with_model:

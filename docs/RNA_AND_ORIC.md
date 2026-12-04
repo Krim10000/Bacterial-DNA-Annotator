@@ -111,3 +111,7 @@ Pruebas:
 ```bash
 python -m pytest tests/test_oric_regions.py -q
 ```
+
+---
+
+_Última modificación: 2026-11-25._

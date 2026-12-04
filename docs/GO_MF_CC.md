@@ -145,3 +145,7 @@ En la pestaña **Etiquetas**:
 GO: `go-basic.obo` releases/2026-07-26, GO Consortium, CC BY 4.0.
 GOA/UniProt: UniProt Consortium, CC BY 4.0.
 Ver `docs/LABELS_CITATIONS.md`.
+
+---
+
+_Última modificación: 2026-11-26._

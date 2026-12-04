@@ -5,6 +5,7 @@ una brecha; el visor muestra PDB ya generados o aportados por el usuario.
 """
 from __future__ import annotations
 
+import functools
 import gzip
 import html as _html
 import json
@@ -23,6 +24,8 @@ except ImportError:  # importación como paquete: webapp.structure_viewer
         def tr(text: Any) -> Any:  # type: ignore
             return text
 
+VENDOR_JS = Path(__file__).resolve().parent / "vendor" / "3Dmol-min.js"
+
 try:
     import py3Dmol
     import stmol
@@ -31,6 +34,28 @@ try:
 except Exception as exc:  # pragma: no cover - depende del entorno
     _AVAILABLE = False
     _WHY = f"{type(exc).__name__}: {exc}"
+
+
+@functools.lru_cache(maxsize=1)
+def _local_js() -> str:
+    """3Dmol.js empaquetado: el visor funciona sin CDN externo."""
+    try:
+        return VENDOR_JS.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def _inline_3dmol(raw: str) -> str:
+    """Inyecta 3Dmol.js local antes del HTML de py3Dmol.
+
+    py3Dmol genera un cargador asíncrono desde jsdelivr; si el navegador no
+    tiene red, el iframe queda negro. Al definir ``$3Dmol`` antes del script,
+    py3Dmol usa la copia local y no intenta el CDN.
+    """
+    js = _local_js()
+    if not js:
+        return raw
+    return f"<script>{js}</script>\n" + raw
 
 
 def available() -> tuple[bool, str]:
@@ -70,7 +95,7 @@ def _structure_format(pdb: str | Path, text: str = "") -> str:
 
 def _interactive_html(view: Any, height: int, sites: list[int] | None = None) -> str:
     """Envuelve el HTML de py3Dmol con controles de zoom y pantalla completa."""
-    raw = view._make_html()
+    raw = _inline_3dmol(view._make_html())
     vid = f"viewer_{view.uniqueid}"
     buttons = (
         '<div style="display:flex;gap:8px;align-items:center;'
@@ -99,6 +124,15 @@ def _interactive_html(view: Any, height: int, sites: list[int] | None = None) ->
     return buttons + raw
 
 
+def _plain_html(view: Any, height: int) -> str:
+    raw = _inline_3dmol(view._make_html())
+    return re.sub(
+        r'style="position: relative; width: \d+px; height: \d+px;"',
+        f'style="position: relative; width:100%; height:{height}px;"',
+        raw, count=1,
+    )
+
+
 def render(pdb: str | Path, key: str = "pdb_viewer", height: int = 440,
            caption: str = "", bfactor: bool = False,
            interactive: bool = False, width: int = 1100,
@@ -123,14 +157,16 @@ def render(pdb: str | Path, key: str = "pdb_viewer", height: int = 440,
     view.addStyle({"hetflag": True}, {"stick": {"radius": 0.18}})
     view.setBackgroundColor("white")
     view.zoomTo()
-    if interactive:
-        try:
-            import streamlit.components.v1 as components
+    try:
+        import streamlit.components.v1 as components
+        if interactive:
             components.html(_interactive_html(view, height, sites),
                             height=height + 48, scrolling=False)
-        except Exception:
-            stmol.showmol(view, height=height, width=width)
-    else:
+        else:
+            components.html(_plain_html(view, height), height=height,
+                            scrolling=False)
+    except Exception:
+        # Fallback histórico; puede depender del CDN si falta vendor/.
         stmol.showmol(view, height=height, width=width)
     if caption:
         st.caption(caption)

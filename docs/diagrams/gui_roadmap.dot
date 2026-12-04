@@ -1,0 +1,12 @@
+digraph roadmap {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.35, nodesep=0.3, ranksep=0.35,
+         label="Plan incremental: cada fase deja la GUI funcionando y probada (AppTest)\nNo se reescribe ciencia y los enlaces/modos históricos siguen funcionando", labelloc=t, fontsize=14];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.16,0.09", width=9.2];
+  edge [color="#8a94a3", arrowsize=0.8];
+  f0 [label="FASE 0 · Shell y navegación (2-3 dias)\nHeader con contexto + perfil + idioma · nav de 7 secciones · Inicio · redirección de ?modo= · tests", fillcolor="#e7f3e8", color="#3a7d44"];
+  f1 [label="FASE 1 · Empezar + Resultados (1 semana)\nWizard FASTA de 3 pasos con preset por perfil · plantilla N1/N2/N3 · Mis análisis · la subida pasa a ser contexto", fillcolor="#e7f3e8", color="#3a7d44"];
+  f2 [label="FASE 2 · Consolidar dominios (1-2 semanas)\nRegulación = sigma + etiquetas + regulación + ciclos · Estructura = pockets + metales + 3D · Metabolismo = red + brechas + rutas", fillcolor="#fdf3e1", color="#a06a1f"];
+  f3 [label="FASE 3 · Descubrir y avanzado (1 semana)\nCatálogo con \"abrir como mi genoma\" · comparar + árbol · Avanzado: módulos/ramas, benchmarks, hipótesis · descargas unificadas", fillcolor="#f0ecf7", color="#7a3d8f"];
+  f4 [label="FASE 4 · Calidad (continuo)\nRendimiento del navegador · accesibilidad + i18n 100% · metas de éxito por perfil · pruebas de usabilidad", fillcolor="#eef3fa", color="#3d5a80"];
+  f0 -> f1 -> f2 -> f3 -> f4;
+}

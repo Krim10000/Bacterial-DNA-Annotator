@@ -74,3 +74,7 @@
 - EnzyMM devolvió 5 matches con M-CSA 203, RMSD 0.45–0.65 Å.
 - `2055` y `P77161` AFDB: **sin match** (`no_template`).
 - Eso confirma que el motor funciona y que “sin match” es un resultado válido, no un fallo.
+
+---
+
+_Última modificación: 2026-11-22._

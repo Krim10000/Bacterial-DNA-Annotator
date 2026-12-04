@@ -154,3 +154,7 @@ Para completar etiquetas de proceso:
 5. **Negativos/ausencia**, para no confundir cobertura con enriquecimiento.
 
 Sin eso, el cruce actual es EC/Rhea/KEGG y un léxico; no una ontología completa.
+
+---
+
+_Última modificación: 2026-11-26._

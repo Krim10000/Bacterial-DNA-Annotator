@@ -125,3 +125,7 @@ piloto de 10 genomas.
 4. Integrar membrana/taxonomía full 400 en el pipeline nuevo y ampliar
    móviles/defensa a los 400.
 5. Estructura selectiva y GPU.
+
+---
+
+_Última modificación: 2026-11-25._

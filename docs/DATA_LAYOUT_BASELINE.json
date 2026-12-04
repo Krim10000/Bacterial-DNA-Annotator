@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01",
+  "description": "Deuda de layout conocida y tolerada por tools/audit_data_layout.py. known = errores que --check no debe romper (se reportan como baseline); tool_outputs = salidas documentadas de tools/ que son categoría permitida out-herramienta. Regenerar con: python tools/audit_data_layout.py --write-baseline. Un hallazgo nuevo que no esté aquí sí rompe --check.",
+  "known": {
+    "out-ajeno": [
+      "out/dna_interface_dictionary_expanded",
+      "out/new_species_benchmark"
+    ],
+    "readme-sin-salidas": [
+      "modules/case_template_transfer/README.md"
+    ]
+  },
+  "tool_outputs": {
+    "dna_interface_data_recovery": {
+      "producer": "tools/structures/fetch_dna_complexes.py",
+      "docs": "docs/DNA_INTERFACE_DATA_RECOVERY.md"
+    },
+    "hypothesis_benchmark": {
+      "producer": "tools/regulation/compare_hypotheses_to_benchmark.py",
+      "docs": "docs/GLOBAL_STATE_AND_MODULE_AUDIT.md"
+    },
+    "loop_hypothesis_catalog": {
+      "producer": "tools/regulation/loop_hypothesis_catalog.py",
+      "docs": "docs/LOOP_HYPOTHESIS_CATALOG.md"
+    },
+    "motif_autoreg_cycles": {
+      "producer": "tools/regulation/motif_autoreg_closure.py",
+      "docs": "docs/MOTIF_AUTOREG_CLOSURE.md"
+    },
+    "new_species_loop_benchmark": {
+      "producer": "tools/regulation/benchmark_new_species.py",
+      "docs": "docs/NEW_SPECIES_LOOP_BENCHMARK.md"
+    },
+    "ortholog_annotation": {
+      "producer": "tools/regulation/transfer_tf_annotation.py",
+      "docs": "docs/ORTHOLOG_ANNOTATION_TRANSFER.md"
+    }
+  }
+}

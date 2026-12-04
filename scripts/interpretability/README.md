@@ -275,7 +275,7 @@ Clasificación LOGO (20 genomas): balanced accuracy 0,407 vs 0,25 de azar;
 AUC tRNA 0,748, rRNA 0,785, CDS 0,605, intergénico 0,474.
 
 El dictamen de diseño del próximo modelo está en
-[`reports/NEW_MODEL_DESIGN.md`](../docs/NEW_MODEL_DESIGN.md).
+[`reports/NEW_MODEL_DESIGN.md`](../../docs/NEW_MODEL_DESIGN.md).
 
 
 ## Tokenizer v3 (para el próximo modelo)
@@ -298,8 +298,8 @@ protegidos.
   El próximo modelo necesita una prioridad de solapamiento o un pretokenizador
   por límites de codón.
 
-Ver [TOKENIZER_V3_REPORT.md](../docs/TOKENIZER_V3_REPORT.md) y
-[NEW_MODEL_DESIGN.md](../docs/NEW_MODEL_DESIGN.md).
+Ver [TOKENIZER_V3_REPORT.md](../../docs/TOKENIZER_V3_REPORT.md) y
+[NEW_MODEL_DESIGN.md](../../docs/NEW_MODEL_DESIGN.md).
 
 ```bash
 python scripts/06_train_tokenizer_v3.py --vocab-size 256 --max-piece 4     --out data/tokenizer_v3_256
@@ -321,7 +321,7 @@ LOGO, ajuste GC+genoma):
 | 3-mer | 0,502 | 0,719 | 0,732 | 0,842 | 0,638 | 0,850* |
 
 \* conteo de TATAAT. Detalle, capacidad del equipo y caveats en
-[`docs/PRETRAINED_BENCHMARK.md`](../../docs/PRETRAINED_BENCHMARK.md).
+[`docs/PRETRAINED_BENCHMARK.md`](../../../docs/PRETRAINED_BENCHMARK.md).
 
 ```bash
 export HF_HOME=$PWD/.cache/huggingface

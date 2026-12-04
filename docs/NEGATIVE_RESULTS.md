@@ -151,3 +151,7 @@ transcripción por transferencia desde K-12. Opciones reales:
 2. TSS experimentales propios de cada genoma (no los hay).
 3. Transferir desde un **pariente cercano** con TSS medidos (misma especie o
    género). No probado, pero es donde la sintenia y la ortología sí funcionan.
+
+---
+
+_Última modificación: 2026-11-21._

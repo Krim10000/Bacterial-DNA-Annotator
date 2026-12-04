@@ -78,3 +78,7 @@ No se debe correr sobre 647.588 C ni sobre todos los pares. Priorizar:
 - `domain`: hipótesis de dominio; no función.
 - `complex_suspected`: sospecha; no cierre.
 - `complex_incomplete`: falta subunidad; no cierre.
+
+---
+
+_Última modificación: 2026-11-25._

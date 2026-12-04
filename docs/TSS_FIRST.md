@@ -110,3 +110,7 @@ presente, aporta ruido más que cobertura.
 
 El hallazgo de K-12 se mantiene, pero con su condición explícita: **unir fuentes
 independientes**, no "unir todo".
+
+---
+
+_Última modificación: 2026-11-25._

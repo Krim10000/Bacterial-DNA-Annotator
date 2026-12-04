@@ -67,3 +67,7 @@ Es un prior estructural para el clasificador/sigma, no una prueba.
 - integrar como feature;
 - validar contra sitios conocidos;
 - no usarlo como gold.
+
+---
+
+_Última modificación: 2026-11-26._

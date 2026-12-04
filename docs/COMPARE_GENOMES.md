@@ -21,3 +21,7 @@ Módulo: `webapp/compare_ui.py`.
 
 Una coincidencia por ID/coordenadas es solo de anotación: puede ser un contador
 local, un fragmento o una diferencia real. No es homología.
+
+---
+
+_Última modificación: 2026-11-25._

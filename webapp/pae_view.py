@@ -29,7 +29,12 @@ def heatmap_svg(matrix: Sequence[Sequence[float]], *, max_cells: int = 64,
     """
     n = len(matrix or [])
     if n == 0:
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60"><text x="8" y="28" font-family="sans-serif" font-size="12">PAE no disponible</text></svg>'
+        return (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60" '
+            'role="img" aria-label="Matriz PAE no disponible">'
+            '<title>Matriz PAE no disponible</title>'
+            '<text x="8" y="28" font-family="sans-serif" font-size="12">'
+            'PAE no disponible</text></svg>')
     k = min(int(max_cells), n)
     idx = sorted({round(i * (n - 1) / max(1, k - 1)) for i in range(k)})
     m = len(idx)
@@ -37,8 +42,11 @@ def heatmap_svg(matrix: Sequence[Sequence[float]], *, max_cells: int = 64,
     cell = min((width - pad_l - pad_r) / m, (height - pad_t - pad_b) / m)
     vals = [float(matrix[i][j]) for i in idx for j in idx]
     vmax = max(vals) if vals else 1.0
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-           f'viewBox="0 0 {width} {height}" font-family="sans-serif">',
+    _aria = f"Matriz PAE de error relativo predicho, {n}×{n} residuos"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+           f'height="{height}" viewBox="0 0 {width} {height}" '
+           f'font-family="sans-serif" role="img" '
+           f'aria-label="{_aria}"><title>{_aria}</title>',
            f'<text x="8" y="12" font-size="10" fill="#475569">PAE (Å) · {n}×{n} residuos</text>']
     for a, i in enumerate(idx):
         for b, j in enumerate(idx):

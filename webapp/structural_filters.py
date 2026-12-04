@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 import tempfile
@@ -25,6 +26,12 @@ from structural_annotation import scan_pdbs, summarize as summarize_enzymm
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "metabolism" / "targets"
 CACHE = DATA / "structures" / "filter_cache"
+
+# Umbral piloto de score P2Rank para ``f3_pocket_score``. 2.0 es provisional y
+# NO está validado globalmente: solo separa cavidades ruidosas (<2) de
+# plausibles en la calibración inicial. No altera ``f3_pocket``, ``n_pass`` ni
+# ``priority``; la integración del umbral se hará en una tarea posterior.
+P2RANK_MIN_SCORE = 2.0
 
 
 def _hash(p: Path) -> str:
@@ -93,6 +100,33 @@ def _active_positions(genome: str, uniprot: str = "", sites_file: Path | None = 
     return sorted(set(out))
 
 
+def _max_pocket_score(pockets: Any) -> float | None:
+    """Mayor ``score`` de P2Rank en ``pockets``; ``None`` si no hay válido.
+
+    P2Rank escribe el score como texto en su CSV y la caché conserva esa
+    representación, así que se aceptan strings numéricos. Entradas corruptas
+    (vacías, no numéricas, NaN/infinito, pockets que no son dict) se ignoran.
+    """
+    if not isinstance(pockets, (list, tuple)):
+        return None
+    best: float | None = None
+    for pocket in pockets:
+        if not isinstance(pocket, dict):
+            continue
+        raw = pocket.get("score")
+        if raw is None or isinstance(raw, bool):
+            continue
+        try:
+            value = float(str(raw).strip())
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(value):
+            continue
+        if best is None or value > best:
+            best = value
+    return best
+
+
 def _pocket_hits(pockets: list[dict], positions: list[int]) -> list[str]:
     if not positions:
         return []
@@ -131,7 +165,9 @@ def run_filters(pdb: Path | str, genome: str = "", uniprot: str = "",
                 sites_file: Path | None = None, foldseek_hits: list[dict] | None = None,
                 plddt: float | None = None, ptm: float | None = None) -> dict:
     pdb = Path(pdb)
-    key = ("filters_v6_" + _hash(pdb) + "_" + genome + "_" + uniprot + "_"
+    # v7: añade los campos de score P2Rank. Se invalida la caché v6 para no
+    # devolver filas antiguas sin ``p2rank_max_score``/``f3_pocket_score``.
+    key = ("filters_v7_" + _hash(pdb) + "_" + genome + "_" + uniprot + "_"
            + (str(sites_file) if sites_file else "auto") + "_"
            + ("local" if foldseek_hits is not None else "api") + "_"
            + f"{plddt}-{ptm}")
@@ -162,6 +198,7 @@ def run_filters(pdb: Path | str, genome: str = "", uniprot: str = "",
         af = alphafill(uniprot) if uniprot else {"hits": [], "error": "sin UniProt"}
     act = _active_positions(genome, uniprot, sites_file=sites_file)
     ph = _pocket_hits(pk.get("pockets", []), act)
+    max_pocket_score = _max_pocket_score(pk.get("pockets", []))
     f = {
         "f1_foldseek": bool(fs.get("hits")),
         "f2_enzymm": bool(enz),
@@ -185,6 +222,11 @@ def run_filters(pdb: Path | str, genome: str = "", uniprot: str = "",
         "enzymm_templates": ";".join(x.get("template_pdb_id", "") for x in enz[:5]),
         "enzymm_ecs": ";".join(sorted({str(x.get("template_ec", "")) for x in enz if x.get("template_ec")})),
         "f3_pocket": f["f3_pocket"], "p2rank_pockets": len(pk.get("pockets", [])),
+        "f3_pocket_any": f["f3_pocket"],
+        "f3_pocket_score": (max_pocket_score is not None
+                            and max_pocket_score >= P2RANK_MIN_SCORE),
+        "p2rank_max_score": max_pocket_score,
+        "p2rank_threshold": P2RANK_MIN_SCORE,
         "pocket_active_hits": ";".join(ph),
         "f4_alphafill": f["f4_alphafill"],
         "alphafill_ligands": ";".join(f"{x.get('ligand')}({x.get('pdb_id')})" for x in (af.get("hits") or [])[:5]),

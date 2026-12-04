@@ -1,0 +1,37 @@
+digraph current_duplication {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.8,
+         label="El mismo concepto aparece en varios sitios (evidencia de mezcla)\nconteo sobre webapp/: 115 tablas · 74 expanders · 78 botones de descarga · 35 referencias al selector de genoma", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#8a3b3b", fillcolor="#fbecec"];
+  edge [color="#b45353", style=dashed, arrowsize=0.7];
+
+  subgraph cluster_conceptos {
+    label="Conceptos duplicados"; fontname="DejaVu Sans"; color="#b45353"; style="rounded";
+    c_regul [label="REGULACION\n5 sitios"];
+    c_estruc [label="ESTRUCTURA Y BOLSILLOS\n4 sitios"];
+    c_metab [label="METABOLISMO\n3 sitios"];
+    c_ctx [label="CONTEXTO DE GENOMA\n35 referencias"];
+    c_desc [label="DESCARGAS / INFORMES\n78 botones"];
+    c_mods [label="MODULOS Y RAMAS\n2 sitios"];
+  }
+  subgraph cluster_paginas {
+    label="Paginas donde aparece"; fontname="DejaVu Sans"; color="#3d5a80"; style="rounded";
+    p_anotar [label="Anotar (11 pestañas)", fillcolor="#eef3fa", color="#3d5a80"];
+    p_sigma [label="Sigma", fillcolor="#eef3fa", color="#3d5a80"];
+    p_labels [label="Etiquetas", fillcolor="#eef3fa", color="#3d5a80"];
+    p_regul [label="Regulación", fillcolor="#eef3fa", color="#3d5a80"];
+    p_control [label="Ciclos regulatorios", fillcolor="#eef3fa", color="#3d5a80"];
+    p_estructura [label="Estructura", fillcolor="#eef3fa", color="#3d5a80"];
+    p_hipótesis [label="Hipótesis", fillcolor="#eef3fa", color="#3d5a80"];
+    p_metabol [label="Metabolismo", fillcolor="#eef3fa", color="#3d5a80"];
+    p_rutas [label="Rutas metabolicas", fillcolor="#eef3fa", color="#3d5a80"];
+    p_navegador [label="Navegador", fillcolor="#eef3fa", color="#3d5a80"];
+    p_módulos [label="Módulos", fillcolor="#eef3fa", color="#3d5a80"];
+  }
+
+  p_anotar -> c_regul; p_sigma -> c_regul; p_labels -> c_regul; p_control -> c_regul;
+  p_estructura -> c_estruc; p_anotar -> c_estruc; p_hipótesis -> c_estruc; p_sigma -> c_estruc;
+  p_anotar -> c_metab; p_metabol -> c_metab; p_rutas -> c_metab;
+  p_navegador -> c_ctx; p_anotar -> c_ctx; p_sigma -> c_ctx;
+  p_anotar -> c_desc; p_navegador -> c_desc; p_control -> c_desc; p_estructura -> c_desc;
+  p_módulos -> c_mods; p_anotar -> c_mods;
+}

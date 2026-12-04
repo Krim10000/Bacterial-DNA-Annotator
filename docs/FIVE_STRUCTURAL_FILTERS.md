@@ -111,3 +111,7 @@ Detalle: `docs/STRUCTURAL_HYPOTHESES_INTEGRATION.md`.
 ## Estrategia de ejecución
 
 Ver `docs/FILTER_STRATEGY.md`: agrupar antes de calcular, filtros baratos antes de caros y control pLDDT/pTM.
+
+---
+
+_Última modificación: 2026-11-23._

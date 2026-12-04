@@ -5,6 +5,7 @@ from pathlib import Path
 
 from modules._summary import read_tsv, write_summary
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -13,6 +14,7 @@ def _status(data_root: Path):
     return ModuleStatus(False, ("Faltan datos de metabolismo/targets.",))
 
 
+@credit("SRC:kegg", "SRC:rhea", "SRC:uniprot", role="targets y rutas")
 def _run(ctx: RunContext, _inputs=None) -> ModuleResult:
     base = ctx.data_root / "metabolism" / "targets"
     if not base.exists():
@@ -36,6 +38,8 @@ MODULE = Module(
             "proteínas.",
     order=90,
     category="metabolismo",
+    scope="catalog",
+    modes=('catalog',),
     options=(
         Option("priority", "Prioridad", "select", "P1",
                choices=("P1", "P2", "P3"),
@@ -45,8 +49,11 @@ MODULE = Module(
         Option("include_exceptions", "Incluir excepciones documentadas", "bool", True,
                help="Una excepción no es una exención automática."),
     ),
-    docs="docs/AGENT_CHAIN_BUILDER.md",
+    docs="modules/targets/README.md",
     run_label="Resumir targets",
+    consumes=("target_catalog",),
+    produces=("targets_summary",),
+    deliverable="targets_summary",
     run_fn=_run,
     status_fn=_status,
     estimate_fn=lambda cfg: "depende del número de targets",

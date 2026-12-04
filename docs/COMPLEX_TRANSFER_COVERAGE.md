@@ -139,3 +139,7 @@ Tests: `tests/test_transfer_coverage_audit.py`, con TSV sintéticos. No leen los
 400 genomas ni descargan ComplexPortal. Comprueban catálogo independiente
 `not_available`, transferencia como inferencia, conteos, firmas, TSV/Markdown,
 taxid y ausencia de modificación de los insumos.
+
+---
+
+_Última modificación: 2026-11-25._

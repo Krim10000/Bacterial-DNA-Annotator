@@ -70,3 +70,7 @@ El pipeline:
 4. escribe `*.structural_hypotheses.tsv/.json`.
 
 No consulta la API.
+
+---
+
+_Última modificación: 2026-11-22._

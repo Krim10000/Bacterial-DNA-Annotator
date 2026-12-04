@@ -20,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from status_i18n import status_label, translate_status_columns
 from browser import (
     format_sigma_json,
     load_sigma_promoters,
@@ -189,7 +190,9 @@ def table_view(df: pd.DataFrame | None) -> pd.DataFrame:
     if "Nivel" in view.columns:
         view["Nivel"] = df.apply(sigma_confidence, axis=1).map(
             lambda v: CONFIDENCE_ES.get(v, v))
-    return view.reset_index(drop=True)
+    # Solo la copia visible: los estados técnicos siguen crudos en el TSV.
+    return translate_status_columns(view.reset_index(drop=True),
+                                    ["Estado σ", "Estado"])
 
 
 def _safe_slug(value: str) -> str:
@@ -225,7 +228,8 @@ def _detail(row: pd.Series) -> None:
               f"{row.get('confidence_label') or '—'} ({tier})")
     c2.metric("Score", str(row.get("score") or "—"))
     c3.metric("p-valor", str(row.get("pvalue") or "—"))
-    c4.metric("Estado σ", str(row.get("sigma_status") or "—"))
+    c4.metric("Estado σ",
+              str(status_label(row.get("sigma_status") or "—")))
     st.markdown(
         f"**Tipo:** {row.get('sigma_class') or '—'} · "
         f"**Arquitectura:** {row.get('sigma_arch') or '—'} · "
@@ -293,7 +297,8 @@ def render(data_root: Path, genome: str) -> None:
     st.caption(
         "Promotores dependientes de factor σ anotados por el módulo `sigma`. "
         "La tabla muestra el **tipo**, la **confianza** y la **evidencia** de "
-        "cada operón; no se recalcula nada aquí."
+        "cada operón; no se recalcula nada aquí. Para ver el **3D del factor σ "
+        "y sus bolsillos**, cambia a la vista **Sigma: 3D y bolsillos**."
     )
     df = load_sigma_promoters(Path(data_root), genome)
     if df.empty:

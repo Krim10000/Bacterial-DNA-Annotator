@@ -1,18 +1,21 @@
-"""Prueba de humo de la GUI con Playwright (manual, no CI).
+"""Prueba de humo de la GUI con Playwright (manual y CI).
 
 Uso:
     pip install playwright
     playwright install chromium
     python tools/gui_smoke.py http://127.0.0.1:8501
 
-Comprueba:
-- que la app carga y muestra el título,
-- que el selector de idioma cambia a inglés y chino,
-- que el navegador de demostración dibuja genes,
-- que al hacer clic en un gen aparece la ficha.
+Comprueba la GUI rediseñada (Fase 0/1):
 
-Guarda capturas en `.scratch/gui_smoke/`. Si Playwright no está instalado,
-termina con un mensaje claro en vez de fallar.
+- que la app carga y muestra la cabecera y el menú de 7 secciones,
+- que el idioma cambia a inglés y chino,
+- que Inicio muestra las tarjetas de tarea,
+- que el wizard de Anotar renderiza,
+- que la página de Estado carga,
+- que la vista de Módulos (Avanzado) y el navegador demo siguen funcionando.
+
+Guarda capturas en ``.scratch/gui_smoke/``. Si Playwright no está instalado,
+termina con un mensaje claro (no es un fallo del producto).
 """
 from __future__ import annotations
 
@@ -31,6 +34,10 @@ OUT = Path(__file__).resolve().parents[1] / ".scratch" / "gui_smoke"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+def _wait(page, text: str, timeout: int = 120_000) -> None:
+    page.wait_for_selector(f"text={text}", timeout=timeout)
+
+
 def main() -> int:
     errors: list[str] = []
     with sync_playwright() as p:
@@ -38,30 +45,61 @@ def main() -> int:
         page = browser.new_page(viewport={"width": 1500, "height": 1100})
         page.on("pageerror", lambda exc: errors.append(str(exc)))
 
+        # 1) Inicio en español: cabecera, menú de secciones y tarjetas.
         page.goto(f"{URL}/?lang=es", wait_until="domcontentloaded")
-        page.wait_for_selector("text=Anotador de ADN bacteriano", timeout=120_000)
-        page.wait_for_selector("text=Genomas", timeout=120_000)
+        _wait(page, "Anotador de ADN bacteriano")
+        _wait(page, "Navegación")
+        for section in ("Inicio", "Empezar", "Mi genoma", "Descubrir",
+                        "Resultados", "Sistema"):
+            _wait(page, section, timeout=60_000)
+        _wait(page, "Anotar FASTA")
         time.sleep(3)
-        page.screenshot(path=str(OUT / "01_es.png"))
+        page.screenshot(path=str(OUT / "01_es_inicio.png"), full_page=True)
 
+        # 2) Idioma: inglés y chino (la etiqueta del selector se traduce).
         page.goto(f"{URL}/?lang=en", wait_until="domcontentloaded")
-        page.wait_for_selector("text=Bacterial DNA annotator", timeout=120_000)
+        _wait(page, "Language")
         time.sleep(2)
         page.screenshot(path=str(OUT / "02_en.png"))
-
         page.goto(f"{URL}/?lang=zh", wait_until="domcontentloaded")
-        page.wait_for_selector("text=细菌 DNA 注释器", timeout=120_000)
+        _wait(page, "语言")
         time.sleep(2)
         page.screenshot(path=str(OUT / "03_zh.png"))
 
-        # Vista modular: opciones generadas desde modules/
-        page.goto(f"{URL}/?modo=modulos&lang=es", wait_until="domcontentloaded")
-        page.wait_for_selector("text=Estado de todos los módulos", timeout=120_000)
-        page.wait_for_selector("text=CDS con pyrodigal", timeout=120_000)
-        page.screenshot(path=str(OUT / "05_modules.png"))
+        # 3) Wizard de anotación (paso 1).
+        page.goto(f"{URL}/?lang=es&modo=anotar", wait_until="domcontentloaded")
+        _wait(page, "Origen del FASTA")
+        _wait(page, "Continuar")
+        page.screenshot(path=str(OUT / "04_wizard.png"), full_page=True)
 
-        # Navegador con la demo incluida
-        page.goto(f"{URL}/?modo=navegador&genoma=demo", wait_until="domcontentloaded")
+        # 4) Estado de la instalación.
+        page.goto(f"{URL}/?lang=es&modo=estado", wait_until="domcontentloaded")
+        _wait(page, "Estado del sistema")
+        _wait(page, "Diagnóstico por categoría")
+        page.screenshot(path=str(OUT / "05_estado.png"), full_page=True)
+
+        # 4b) Fase 3: catálogo, comparación y descargas unificadas.
+        page.goto(f"{URL}/?lang=es&modo=catalogo", wait_until="domcontentloaded")
+        _wait(page, "Explorar el catálogo")
+        _wait(page, "Comparar genomas")
+        page.screenshot(path=str(OUT / "08_catalogo.png"), full_page=True)
+        page.goto(f"{URL}/?lang=es&modo=descargas", wait_until="domcontentloaded")
+        _wait(page, "Resultados del proyecto")
+        page.screenshot(path=str(OUT / "09_descargas.png"), full_page=True)
+        # Los modos antiguos se redirigen a las páginas consolidadas.
+        page.goto(f"{URL}/?lang=es&modo=referencias", wait_until="domcontentloaded")
+        _wait(page, "Genomas de referencia")
+        page.goto(f"{URL}/?lang=es&modo=reportes", wait_until="domcontentloaded")
+        _wait(page, "Resultados del proyecto")
+
+        # 5) Avanzado → Módulos (sigue existiendo, redirigido).
+        page.goto(f"{URL}/?lang=es&modo=modulos", wait_until="domcontentloaded")
+        _wait(page, "Estado de todos los módulos")
+        page.screenshot(path=str(OUT / "06_modules.png"))
+
+        # 6) Navegador con la demo incluida (enlace histórico ?genoma=demo).
+        page.goto(f"{URL}/?modo=navegador&genoma=demo",
+                  wait_until="domcontentloaded")
         page.wait_for_selector("iframe", timeout=120_000)
         time.sleep(4)
         frames = [f for f in page.frames if f.locator("[data-kind=gene]").count()]
@@ -71,7 +109,7 @@ def main() -> int:
             frame.locator("[data-kind=gene] rect").first.click(force=True)
             time.sleep(5)
             body = page.inner_text("body")
-            page.screenshot(path=str(OUT / "04_demo_click.png"))
+            page.screenshot(path=str(OUT / "07_demo_click.png"))
             print(f"demo: {n} genes; ficha={'Has hecho clic' in body}")
         else:
             errors.append("el navegador demo no dibujó genes")

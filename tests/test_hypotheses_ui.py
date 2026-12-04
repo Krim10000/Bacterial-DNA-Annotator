@@ -485,7 +485,8 @@ def test_render_plain_text_evidence_does_not_pass_string_to_json(fake_ui):
     fake, viewer = fake_ui
     ui.render_hypotheses({
         "genome": "G1",
-        "structural_hypotheses": [_row(evidence_json="q9plu2", pdb="")],
+        "structural_hypotheses": [_row(evidence_json="q9plu2", pdb="",
+                                         uniprot="")],
     })
     assert "q9plu2" in fake.texts()
     assert fake.json_payloads() == []
@@ -572,3 +573,23 @@ def test_render_non_list_hypotheses_does_not_raise(fake_ui):
     ui.render_hypotheses({"genome": "G7", "structural_hypotheses": "texto"})
     assert viewer.calls == []
     assert any(name == "info" for name, _args, _kwargs in fake.calls)
+
+
+def test_viewer_resuelve_pdb_stale_a_catalogo_local():
+    import csv
+    from pathlib import Path
+    import webapp.hypotheses_ui as hui
+
+    root = Path(__file__).resolve().parents[1]
+    manifest = root / "data/metabolism/targets/UNCHAR_AFDB_PRESENT_filters.tsv"
+    if not manifest.is_file():
+        import pytest
+        pytest.skip("manifest no disponible")
+    rows = list(csv.DictReader(open(manifest, encoding="utf-8"), delimiter="\t"))
+    row = next((r for r in rows if "/tmp/" in str(r.get("pdb", ""))), None)
+    if row is None:
+        import pytest
+        pytest.skip("sin rutas /tmp")
+    path = hui._pdb_path(row.get("pdb"), row)
+    assert path is not None and path.is_file()
+    assert "afdb" in str(path).lower() or "kaggle" in str(path).lower()

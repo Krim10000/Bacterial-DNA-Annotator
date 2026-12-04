@@ -20,7 +20,7 @@ https://github.com/Krim10000/Bacterial-DNA-Annotator/releases.atom
 
 ## 2. Mirar la versión y la release
 
-- El **pie de la GUI** muestra la versión activa: `Anotador v1.1.3`.
+- El **pie de la GUI** muestra la versión activa: `Anotador v2.22.0`.
 - El **badge Release** del README muestra la última versión publicada.
 - La página de releases:
   https://github.com/Krim10000/Bacterial-DNA-Annotator/releases
@@ -32,8 +32,8 @@ una actualización.
 
 ```bash
 cd /ruta/al/repositorio
-git pull origin v1.0
-bash install.sh
+git pull
+bash install.sh --full
 ```
 
 `install.sh` reutiliza el entorno virtual, actualiza dependencias y vuelve a
@@ -45,7 +45,7 @@ Para una instalación desde ZIP:
 1. Descarga el ZIP de la última release.
 2. Descomprímelo en otra carpeta.
 3. Copia `data/` y `out_fl/` si los necesitas.
-4. Ejecuta `bash install.sh`.
+4. Ejecuta `bash install.sh --full` (o `bash install.sh` si no quieres descargar datos).
 
 ## 4. Zenodo
 
@@ -53,7 +53,7 @@ Cada versión archivada tiene DOI propio. El **DOI de concepto** siempre apunta 
 la última versión:
 
 - Concepto: https://doi.org/10.5281/zenodo.24469731
-- Versión 1.1.3: https://doi.org/10.5281/zenodo.24469732
+- Versión actual (ver badge del README): https://doi.org/10.5281/zenodo.24469732
 
 ## Lo que no hace la app
 
@@ -64,3 +64,7 @@ la última versión:
 Una comprobación manual desde la GUI sería posible, pero enviaría una petición a
 `api.github.com`; por ahora se prefiere que sea una decisión explícita del
 usuario mediante el botón de GitHub o el feed RSS.
+
+---
+
+_Última modificación: 2026-11-25._

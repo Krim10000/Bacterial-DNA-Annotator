@@ -29,6 +29,9 @@ def ann(g):
     return m
 rows=[]
 genomes=sorted({r["genome"] for r in csv.DictReader(open(O/"target_genomes.tsv"),delimiter="\t")})
+only={g.strip() for g in os.environ.get("TARGET_GENOMES","").split(",") if g.strip()}
+if only:
+    genomes=[g for g in genomes if g in only]
 for gi,g in enumerate(genomes,1):
     anns=ann(g); gl=genes(g); cords={x["pid"]:(x["contig"],x["start"],x["end"],x["strand"]) for x in gl}; local=defaultdict(lambda:{"hom":None,"dom":None})
     for line in open(S/f"{g}.diamond.tsv",errors="ignore"):

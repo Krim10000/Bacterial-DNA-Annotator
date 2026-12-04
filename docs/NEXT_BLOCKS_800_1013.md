@@ -63,3 +63,7 @@ OUT = Path("/kaggle/working/esmfold_1013")
 800 en una sola celda son ~6 h.  
 Si la sesión muere, pierdes todo.  
 Descarga el ZIP al terminar; si puedes, parte el bloque en 2–3 subtandas.
+
+---
+
+_Última modificación: 2026-11-23._

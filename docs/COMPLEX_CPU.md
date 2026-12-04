@@ -225,3 +225,7 @@ status  evidence  template_pdb  template_identity  confidence  limitation
 La primera fase debe ser **CPU y conservadora**: solo complejos con firma
 conocida y genes cercanos. Es mejor un `complex_incomplete` honesto que un
 complejo inventado.
+
+---
+
+_Última modificación: 2026-11-25._

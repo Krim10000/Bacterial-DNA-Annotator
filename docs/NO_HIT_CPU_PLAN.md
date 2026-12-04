@@ -138,3 +138,7 @@ Algunas quedarán `unknown`.
 ## Caminos
 
 Ver `docs/THREE_PROTEIN_PATHS.md`: A función nombrada, B uncharacterized/DUF, C sin hit Swiss-Prot.
+
+---
+
+_Última modificación: 2026-11-23._

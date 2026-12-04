@@ -33,3 +33,7 @@ No estima precisión: mide solapamiento y prioriza revisión.
 
 `complex_candidate` = hipótesis. No demuestra interacción, estequiometría ni
 función. No cierra brechas.
+
+---
+
+_Última modificación: 2026-11-25._

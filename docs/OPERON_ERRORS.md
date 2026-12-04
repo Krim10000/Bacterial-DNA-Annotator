@@ -63,3 +63,7 @@ Analiza 2897 decisiones de frontera contra RegulonDB.
 - `R1_atenuador` · b4803 → b0694: gen previo 34 aa (péptido líder); horquilla B_media detrás = atenuador
 - `R1_atenuador` · b4737 → b1015: gen previo 8 aa (péptido líder); horquilla B_media detrás = atenuador
 - `R1_atenuador` · b4665 → b2913: gen previo 19 aa (péptido líder); horquilla B_media detrás = atenuador
+
+---
+
+_Última modificación: 2026-11-21._

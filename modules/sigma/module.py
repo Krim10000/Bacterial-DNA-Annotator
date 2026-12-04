@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path) -> ModuleStatus:
@@ -25,6 +26,8 @@ def _status(data_root: Path) -> ModuleStatus:
     return ModuleStatus(True, detail={"pwms": str(pwm), "genomes": str(reg)})
 
 
+@credit("SRC:regulondb", "SRC:dbtbs", role="PWMs y operones curados")
+@credit("SRC:pfam", "SRC:hmmer", "SRC:diamond", role="dominios y homología")
 def _run(ctx: RunContext, genome: str) -> ModuleResult:
     from scripts.sigma.sigma_annotator import annotate_genome
 
@@ -94,11 +97,13 @@ def _estimate(cfg) -> str:
 
 MODULE = Module(
     id="sigma",
-    name="Sigmas y promotores",
+    name="Factores sigma y promotores",
     summary="Anota factores sigma y promotores sigma-dependientes con evidencia, "
             "tipo y confianza; cruza función del operón y expresión opcional.",
     order=35,
     category="regulación",
+    scope="reference_species",
+    modes=('species',),
     version="1.0.0",
     experimental=True,
     options=(
@@ -131,9 +136,13 @@ MODULE = Module(
         Option("label_bonus", "Bonus por etiqueta contextual", "float", 0.0,
                help="Suma a z si el operón tiene la etiqueta esperada; 0 lo desactiva."),
     ),
-    docs="docs/SIGMA_MODULE.md",
+    docs="modules/sigma/README.md",
     input_kind="genome",
     run_label="Anotar sigmas",
+    consumes=("genes", "operons", "promoters", "labels", "regulondb_pwms",
+             "expression", "dbtbs_pwms",),
+    produces=("sigma_promoters", "sigma_factors"),
+    deliverable="sigma_promoters",
     run_fn=_run,
     selftest_fn=_selftest,
     status_fn=_status,

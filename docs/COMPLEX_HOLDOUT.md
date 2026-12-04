@@ -207,3 +207,7 @@ El script no usa red y solo escribe los reportes indicados.
 - `docs/COMPLEX_TRANSFER.md`
 - `docs/COMPLEX_MODEL_400.md`
 - `docs/COMPLEX_COVERAGE.md`
+
+---
+
+_Última modificación: 2026-11-25._

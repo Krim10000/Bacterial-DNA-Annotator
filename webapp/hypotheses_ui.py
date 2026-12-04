@@ -20,14 +20,56 @@ import streamlit as st
 
 import credits
 import structure_viewer
+from status_i18n import status_label, translate_status_columns
 
 DECISIONS = ["pending", "reviewed_orientative", "reviewed_supported",
              "conflict", "rejected", "needs_validation"]
 
+#: Columnas con estados técnicos: se traducen solo en la copia visible.
+STATUS_COLUMNS = ("label_status", "f2_status", "review_decision",
+                  "structure_confidence", "annotation_confidence",
+                  "overall_confidence", "official_db_status",
+                  "structure_origin", "provenance_class",
+                  "experimental_data")
+
 #: Columnas visibles de la tabla y del TSV descargable.
 COLUMNS = ["protein_id", "hypothesis", "ec", "cofactor", "pocket",
            "template_mcsa", "foldseek_top", "n_sources", "confidence",
-           "review_decision"]
+           "db_evidence_sources", "predicted_evidence_sources",
+           "provenance_class", "structure_origin", "structure_confidence",
+           "annotation_confidence", "overall_confidence", "experimental_data",
+           "protein_class", "route", "branch_confidence", "p2rank_score",
+           "label_status", "f2_status", "review_decision"]
+
+#: Columnas de procedencia que se muestran juntas en la ficha.
+PROVENANCE_COLUMNS = [
+    "db_evidence_sources", "predicted_evidence_sources",
+    "provenance_class", "structure_origin", "structure_confidence",
+    "annotation_confidence", "overall_confidence",
+    "official_db_status", "experimental_data", "resolution_level",
+    "protein_class", "route", "branch_confidence", "p2rank_score",
+    "label_status", "f2_status",
+]
+
+#: Explicación in situ de procedencia y confianza.
+PROVENANCE_INFO = {
+    "db_evidence_sources": "Fuentes de bases de datos oficiales o curadas (UniProt, RefSeq, PDB, Pfam, M-CSA).",
+    "predicted_evidence_sources": "Herramientas computacionales (ESMFold, Foldseek, P2Rank, EnzyMM/M-CSA, AlphaFill, docking).",
+    "provenance_class": "database = solo base de datos; prediction = solo predicción; mixed = ambas.",
+    "structure_origin": "AFDB, ESMFold o PDB_experimental; vacío/unknown si no consta.",
+    "structure_confidence": "high: pLDDT ≥0,80 y pTM ≥0,70; medium: pLDDT ≥0,70 y pTM ≥0,50; low: por debajo.",
+    "annotation_confidence": "high: función curada/experimental; medium: homología fuerte; low: uncharacterized; unknown: sin dato.",
+    "overall_confidence": "Confianza global conservadora; no es validación experimental.",
+    "official_db_status": "uncharacterized, annotated_homolog, no_hit o unknown.",
+    "experimental_data": "none, available o unknown.",
+    "resolution_level": "R0–R3; R3 es el máximo computacional, no una validación experimental.",
+    "protein_class": "Clase biológica tentativa: enzima, sigma/regulador, transportador, ribosomal, estructural o desconocida.",
+    "route": "Rama de análisis aplicada; sigma/regulador no debe interpretarse como enzima.",
+    "branch_confidence": "Confianza específica de la rama; no es una confianza global.",
+    "p2rank_score": "Score máximo de P2Rank; el umbral provisional es 2,0.",
+    "label_status": "Calidad de la etiqueta de calibración: curada, ambigua, constructo incorrecto, etc.",
+    "f2_status": "hit, no_template o unknown; no_template no es negativo.",
+}
 
 _FLAG_FIELDS = ("f1_foldseek", "f2_enzymm", "f3_pocket", "f4_alphafill",
                 "f5_active_site")
@@ -462,16 +504,60 @@ def _option_label(row: Mapping[str, Any]) -> str:
     return f"{pid} · {hypothesis} · {label}"
 
 
-def _pdb_path(value: Any) -> Path | None:
+_STRUCTURE_CACHE: dict[str, Path] | None = None
+
+
+def _structure_catalog() -> dict[str, Path]:
+    """Accesión -> PDB del catálogo consolidado (AFDB/ESMFold-Kaggle)."""
+    global _STRUCTURE_CACHE
+    if _STRUCTURE_CACHE is not None:
+        return _STRUCTURE_CACHE
+    import csv
+    root = Path(__file__).resolve().parents[1]
+    path = root / "data" / "metabolism" / "targets" / "structure_catalog.tsv"
+    out: dict[str, Path] = {}
+    if path.is_file():
+        with path.open(encoding="utf-8", errors="replace", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                acc = str(row.get("accession") or "").strip()
+                raw = str(row.get("path") or "").strip()
+                if not acc or not raw or row.get("status") != "ok":
+                    continue
+                p = Path(raw)
+                if not p.is_absolute():
+                    p = root / p
+                if p.is_file():
+                    out.setdefault(acc, p)
+    _STRUCTURE_CACHE = out
+    return out
+
+
+def _pdb_path(value: Any, row: Mapping[str, Any] | None = None) -> Path | None:
+    """Resuelve el PDB aunque la ruta original (/tmp) ya no exista.
+
+    Orden: ruta de la fila → AFDB local → catálogo consolidado → Kaggle/PDB
+    específico. Nunca inventa coordenadas.
+    """
     text = _text(value)
-    if not text:
-        return None
-    path = Path(text)
-    try:
-        if path.is_file():
-            return path
-    except OSError:
-        return None
+    candidates: list[Path] = []
+    if text:
+        candidates.append(Path(text))
+    if isinstance(row, Mapping):
+        acc = _text(row.get("uniprot") or row.get("accession"))
+        root = Path(__file__).resolve().parents[1]
+        if acc:
+            candidates += [
+                root / "data" / "metabolism" / "targets" / "afdb25k" / f"{acc}.pdb",
+                root / "data" / "metabolism" / "targets" / "esmfold_kaggle" / f"{acc}.pdb",
+                root / "data" / "sigma" / "structures" / "pdb" / f"{acc}.pdb",
+                _structure_catalog().get(acc, Path("")),
+            ]
+    for candidate in candidates:
+        try:
+            if candidate and candidate.is_file():
+                return candidate
+        except OSError:
+            continue
     return None
 
 
@@ -570,6 +656,25 @@ def render_hypotheses(res: dict) -> None:
             "categoría de apoyo."
         )
 
+    with st.expander("🧾 Procedencia: base de datos vs predicción"):
+        st.caption(
+            "Cada fila distingue qué viene de bases de datos oficiales "
+            "(UniProt/RefSeq/PDB/Pfam/M-CSA) y qué viene de herramientas "
+            "computacionales (ESMFold, Foldseek, P2Rank, EnzyMM/M-CSA, "
+            "AlphaFill)."
+        )
+        st.dataframe(
+            pd.DataFrame([
+                {"Campo": k, "Qué significa": v}
+                for k, v in PROVENANCE_INFO.items()
+            ]),
+            width="stretch", hide_index=True,
+        )
+        st.caption(
+            "structure_confidence no es una estructura experimental. "
+            "annotation_confidence low significa anotación no validada."
+        )
+
     st.markdown("##### Tabla priorizada")
     st.caption(
         "Orden: hipótesis apoyadas, conflictos, alta prioridad, orientativas, "
@@ -577,7 +682,10 @@ def render_hypotheses(res: dict) -> None:
         "primero."
     )
     show_cols = [col for col in COLUMNS if col in df.columns]
-    st.dataframe(df[show_cols], width="stretch", hide_index=True)
+    # Solo la copia visible: el TSV descargado conserva los valores técnicos.
+    view = translate_status_columns(
+        df[show_cols], [c for c in STATUS_COLUMNS if c in show_cols])
+    st.dataframe(view, width="stretch", hide_index=True)
 
     tsv = df[show_cols].to_csv(sep="\t", index=False)
     st.download_button(
@@ -637,6 +745,34 @@ def render_hypotheses(res: dict) -> None:
     st.write(info["meaning"])
     st.caption(f"Regla: {info['rule']}")
     st.caption(f"Límite: {info['caveat']}")
+
+    if _text(row.get("experimental_data")).lower() == "none":
+        st.warning(
+            "Sin datos experimentales asociados. La ficha es una "
+            "caracterización computacional, no una validación de función."
+        )
+    if _text(row.get("route")).lower() in {"sigma_regulator", "regulator"}:
+        st.warning(
+            "Ruta regulador: F2 M-CSA y F3 P2Rank no deben interpretarse "
+            "como evidencia de enzima. Usar la rama de regulador."
+        )
+    label_status = _text(row.get("label_status")).lower()
+    if label_status in {"ambiguous", "construct_mismatch"}:
+        st.warning(
+            f"Etiqueta de calibración {label_status}: no usar esta fila "
+            "para calibrar sin revisión."
+        )
+
+    with st.expander("🧾 Procedencia y confianza de esta proteína", expanded=True):
+        for field in PROVENANCE_COLUMNS:
+            value = _text(row.get(field)) or "unknown"
+            st.write(f"**{field}:** `{value}`")
+            if field in PROVENANCE_INFO:
+                st.caption(PROVENANCE_INFO[field])
+        st.caption(
+            "Las fuentes de base de datos y las predicciones se muestran "
+            "separadas; la confianza estructural no equivale a función."
+        )
 
     detail = safe_foldseek_detail(row)
     ev_row = detail["detail"]
@@ -714,12 +850,13 @@ def render_hypotheses(res: dict) -> None:
     new = st.selectbox(
         "Decisión de revisión", DECISIONS,
         index=DECISIONS.index(dec) if dec in DECISIONS else 0,
+        format_func=status_label,
         key=f"dec_{genome}_{pid}",
         help="Se guarda solo en la sesión; no modifica la anotación base.",
     )
     if new != dec:
         _decisions(genome)[pid] = new
-        st.success(f"Decisión guardada en la sesión: {new}")
+        st.success(f"Decisión guardada en la sesión: {status_label(new)}")
     dec_rows = [{"genome": genome, "protein_id": k, "decision": v}
                 for k, v in _decisions(genome).items()]
     if dec_rows:
@@ -736,17 +873,21 @@ def render_hypotheses(res: dict) -> None:
         "Una estructura predicha o experimental no confirma la hipótesis; "
         "solo permite inspeccionar la geometría."
     )
-    pdb_path = _pdb_path(row.get("pdb"))
+    pdb_path = _pdb_path(row.get("pdb"), row)
     if pdb_path is None:
         st.info(
-            "No hay PDB asociado a esta hipótesis; no se inventa una "
+            "No hay PDB local asociado a esta hipótesis. Puedes plegar la "
+            "proteína en **Avanzado → Plegado local**; no se inventa una "
             "estructura."
         )
         return
+    source = "AFDB" if "afdb" in str(pdb_path).lower() else (
+        "ESMFold/Kaggle" if "kaggle" in str(pdb_path).lower() else
+        (_text(row.get("structure_origin")) or "catálogo local"))
     try:
         structure_viewer.render(
             pdb_path, key=f"hyp_pdb_{genome}_{pid}",
-            caption=f"PDB: {pdb_path.name}",
+            caption=f"PDB: {pdb_path.name} · origen: {source}",
         )
     except Exception as exc:  # pragma: no cover - depende del entorno 3D
         st.warning(

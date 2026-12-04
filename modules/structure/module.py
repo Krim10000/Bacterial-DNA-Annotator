@@ -6,6 +6,7 @@ from pathlib import Path
 
 from modules._summary import read_tsv, write_summary
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -16,6 +17,8 @@ def _status(data_root: Path):
     return ModuleStatus(True, detail={"tools": tools})
 
 
+@credit("SRC:foldseek", "SRC:enzymm", "SRC:m-csa", "SRC:p2rank", "SRC:alphafill", role="estructura y catálisis")
+@credit("SRC:uniprot", "SRC:pdb", "SRC:afdb", "SRC:esmfold", role="anotación y estructuras")
 def _run(ctx: RunContext, _inputs=None) -> ModuleResult:
     base = ctx.data_root / "metabolism" / "targets"
     files = {
@@ -51,6 +54,8 @@ MODULE = Module(
             "candidatos.",
     order=40,
     category="estructura",
+    scope="catalog",
+    modes=('catalog',),
     options=(
         Option("foldseek", "F1 · Foldseek", "bool", True,
                help="Busca parecidos estructurales 3D."),
@@ -65,8 +70,11 @@ MODULE = Module(
         Option("esmfold", "ESMFold (GPU o API)", "bool", False,
                help="Predice la estructura del ORF exacto; opcional y de pago."),
     ),
-    docs="docs/FIVE_STRUCTURAL_FILTERS.md",
+    docs="modules/structure/README.md",
     run_label="Resumir estructura",
+    consumes=("target_map", "structure_filters"),
+    produces=("structure_summary",),
+    deliverable="structure_summary",
     run_fn=_run,
     selftest_fn=_selftest,
     status_fn=_status,

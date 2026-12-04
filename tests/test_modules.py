@@ -29,6 +29,13 @@ def test_every_module_declares_unique_options_and_defaults():
         assert isinstance(mod.summary, str) and mod.summary
 
 
+def test_input_kinds_are_declared():
+    valid = {None, "fasta", "structure", "proteins", "genome"}
+    for mod in discover():
+        assert mod.input_kind in valid, mod.id
+    assert get("pockets").input_kind == "structure"
+
+
 def test_option_validation_rejects_out_of_range():
     ann = get("annotation")
     assert ann is not None
@@ -39,6 +46,7 @@ def test_option_validation_rejects_out_of_range():
 
 
 def test_annotation_module_runs_on_demo(tmp_path: Path):
+    pytest.importorskip("pyrodigal")
     mod = get("annotation")
     assert mod is not None
     demo = Path(__file__).resolve().parents[1] / "webapp" / "samples" / "demo.fna"
@@ -54,6 +62,7 @@ def test_annotation_module_runs_on_demo(tmp_path: Path):
 
 
 def test_selftest_is_fast_and_informative():
+    pytest.importorskip("pyrodigal")
     ann = get("annotation")
     assert ann is not None
     msg = ann.selftest()

@@ -1,5 +1,16 @@
 # Buscador de complejos proteicos (subunidades)
 
+> **Última modificación:** 2026-11-27
+> **Tipo:** componente de pipeline (sin `module.py`; la GUI lo usa en
+> *Complejos*) · **Categoría:** estructura/complejos
+> **Entrada:** genoma anotado + gold de K-12/ComplexPortal · **Salida:**
+> pares y clusters candidatos a complejo, con evidencia
+>
+> **Qué hace:** ordena hipótesis de qué proteínas forman el mismo complejo
+> combinando contexto genómico, operón, STRING y homología estructural.
+> **Qué no hace:** no predice interfaz, estequiometría ni confirma interacción
+> física; la prueba sigue siendo experimental o estructural.
+
 Responde una pregunta que el código genético **no** responde: dado un genoma
 anotado, ¿qué proteínas son candidatas a formar parte del mismo complejo, con
 qué se combinan y con qué evidencia?
@@ -206,3 +217,16 @@ python -m pytest tests/test_complexes_k12.py -q
 Cubren el parser de GenBank (la continuación de `/product` que empieza con
 dígito no debe contaminar la location), el mapeo de ComplexPortal (ignora
 ligandos ChEBI), las features y el filtro top-k mutuo.
+
+## Herramientas y bases de datos
+
+| Recurso | Uso | Licencia | Crédito |
+|---|---|---|---|
+| **ComplexPortal** | complejos curados (gold) | CC BY 4.0 | [ComplexPortal](https://www.ebi.ac.uk/complexportal/) |
+| **STRING** | evidencia de interacción | acuerdo académico | [Szklarczyk et al. 2023](https://doi.org/10.1093/nar/gkac1000) |
+| **Foldseek** | homología estructural de complejos | GPL-3.0 | [van Kempen et al. 2024](https://doi.org/10.1038/s41587-023-01773-8) |
+| **PDB / wwPDB** | estructuras de complejos | CC0 | [wwPDB](https://www.wwpdb.org/) |
+| **UniProt** | identifiers y anotación | CC BY 4.0 | [UniProt 2025](https://doi.org/10.1093/nar/gkae1010) |
+| **scikit-learn** | ajuste y validación del modelo | BSD-3-Clause | [Pedregosa et al. 2011](https://jmlr.org/papers/v12/pedregosa11a.html) |
+
+Detalle legal: [`CREDITOS.md`](../../CREDITOS.md).

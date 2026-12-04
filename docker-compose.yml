@@ -1,12 +1,36 @@
+# Docker Compose del Anotador de ADN bacteriano.
+#
+#   docker compose up --build          # construye y arranca (http://localhost:8501)
+#   docker compose down                # detiene
+#   docker compose run --rm annotator python -m webapp.doctor
+#
+# El contexto de build es la raíz del repositorio; el Dockerfile vive en
+# webapp/Dockerfile y copia webapp/, modules/ y scripts/ completos.
 services:
   annotator:
     build:
       context: .
       dockerfile: webapp/Dockerfile
-    image: bacterial-dna-annotator:1.1.3
+    image: bacterial-dna-annotator:2.22.0
     ports:
       - "8501:8501"
     volumes:
+      # Datos del proyecto y resultados: persisten en el host entre arranques.
       - ./data:/app/data
       - ./out_fl:/app/out_fl
+    environment:
+      DNA_DATA_ROOT: /app/data
+      DNA_OUT_ROOT: /app/out_fl
+      # 0 = no descargar nada al arrancar (la imagen instala los paneles
+      #     incluidos, que son offline).
+      # 1 = descargar Swiss-Prot + Rhea + ORCA (~160 MB) al arrancar; necesita
+      #     red y retrasa la primera apertura de la GUI varios minutos.
+      #     Ejemplo: DNA_AUTO_SETUP=1 docker compose up
+      DNA_AUTO_SETUP: "0"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     restart: unless-stopped

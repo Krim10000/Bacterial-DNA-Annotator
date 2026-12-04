@@ -83,3 +83,7 @@ docs/AGENT_BUS.md
 ```
 
 Cada mensaje debe firmarse con el nombre del agente, no con `lead`.
+
+---
+
+_Última modificación: 2026-11-26._

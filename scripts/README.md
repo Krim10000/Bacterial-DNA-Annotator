@@ -88,3 +88,45 @@ de la versión publicada. Se conservan solo en el respaldo local del autor
 3. `metabolism/04_network_trace.py` — núcleo de brechas.
 4. `evidence/07_build_evidence.py` — contrato de evidencia.
 5. `webapp/annotator.py` — lo que ve el usuario al subir un FASTA.
+
+## Política de scripts legados (cuarentena)
+
+`scripts/` es el **histórico** del proyecto: campañas numeradas por dominio que
+se conservan para reproducir resultados, no un lugar donde añadir código nuevo.
+La política completa está en [`docs/REPO_LAYOUT.md`](../docs/REPO_LAYOUT.md) §3.
+
+1. **No se añaden scripts nuevos.** Si un análisis es reutilizable, con
+   entradas y salidas declaradas, va a `modules/<module_id>/` con su contrato
+   y su README (sección `## Salidas`); si es una CLI o una auditoría, va a
+   `tools/`. Las notas de un experimento van a `docs/`.
+2. **Un script histórico no es una API.** `modules/` y `webapp/` no deben
+   importar de `scripts/`: si un script empieza a usarse de forma recurrente,
+   se migra a módulo (y el script queda como referencia histórica).
+3. **No se renombran carpetas ni se cambia la profundidad.** 130 scripts
+   calculan la raíz con `parents[2]`; mover un nivel rompe rutas silenciosas.
+4. **El legado se marca, no se borra.** Los scripts de `07_ml/`, `08_eval/` y
+   los `scripts/*.py` de la raíz del árbol (`06_train_tokenizer_*`,
+   `09_train_model*`, `12_eval_probe*`, …) son entrenamiento/experimental y no
+   forman parte del pipeline del anotador; se quedan como están.
+5. **Un script que se promociona** deja de ejecutarse desde `scripts/`; la
+   lógica se traslada al módulo y en el README del script se anota el destino
+   histórico. No se mantienen dos versiones de la misma lógica.
+6. **Todo cambio de rutas se valida** con `python tools/audit_script_paths.py`
+   y, si toca salidas, con `python tools/audit_data_layout.py --check`.
+
+El punto de entrada histórico `orchestrator.py` de la raíz de `dna_poc/` queda
+como shim deprecado: delega en `python -m modules` /
+`python -m modules.executor` y ya no lanza los flujos de `scripts/03_oric`, etc.
+Los nombres de flujo antiguos (`--workflow oric`) no se ejecutan: se avisa de la
+deprecación y se indica el comando nuevo.
+
+Validación del estado actual:
+
+```bash
+python tools/audit_script_paths.py
+python -m compileall -q scripts webapp modules tools
+```
+
+---
+
+_Última modificación: 2026-12-01._

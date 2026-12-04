@@ -186,3 +186,7 @@ python scripts/interpretability/06_promoter_probe.py \
    separar “natural vs barajado” de gramática de promotor.
 4. **Decidir**: stack ProkBERT + NT-v2, destilación, o V3 desde cero solo si
    los dos primeros fallan.
+
+---
+
+_Última modificación: 2026-11-25._

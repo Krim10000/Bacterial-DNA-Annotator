@@ -1,0 +1,13 @@
+digraph flow_estudiante {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.35, nodesep=0.4, ranksep=0.5,
+         label="Flujo del ESTUDIANTE (enseñanza media): una elección, sin parámetros, resultado explicado", labelloc=t, fontsize=14];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08", fillcolor="#e7f3e8", color="#3a7d44"];
+  edge [color="#3a7d44", arrowsize=0.8];
+  e1 [label="Inicio\n¿Qué quieres\ndescubrir?"];
+  e2 [label="Demo incluida\no subir un FASTA"];
+  e3 [label="Preset\n\"Análisis guiado\"\n1 elección"];
+  e4 [label="Progreso simple\n\"anotando genes…\"\n(sin logs)"];
+  e5 [label="Resultado explicado\nN1: hallazgos +\nqué NO prueba"];
+  e6 [label="¿Qué puedo\nconcluir?\n+ siguiente paso"];
+  e1 -> e2 -> e3 -> e4 -> e5 -> e6;
+}

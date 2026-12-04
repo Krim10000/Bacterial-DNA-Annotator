@@ -110,3 +110,7 @@ candidato priorizado. Es un extra de investigación, no una promesa de función.
 - trayectoria MD;
 - visor Molstar o ChimeraX/VMD; el visor 3D actual puede ser el punto de
   partida para B-factor/multimodelo.
+
+---
+
+_Última modificación: 2026-11-25._

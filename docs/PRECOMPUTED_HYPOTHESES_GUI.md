@@ -54,3 +54,7 @@ Casos con tres fuentes:
 - P37443: posible enzima Zn/Mn.
 - P71353: posible ATPasa/ligasa (`2om2`, ATP/VGL).
 - P9WIY6: posible nucleótido-enzima (`1d4e`, CMP/K).
+
+---
+
+_Última modificación: 2026-11-22._

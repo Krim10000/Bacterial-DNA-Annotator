@@ -53,3 +53,7 @@ python -m webapp.pipeline genoma.fna --outdir results/ --no-ncrna
 - Un `no_hit` no prueba ausencia: el panel es parcial.
 - No sustituye Rfam completo, Infernal completo ni anotación experimental.
 - No cierra brechas.
+
+---
+
+_Última modificación: 2026-11-25._

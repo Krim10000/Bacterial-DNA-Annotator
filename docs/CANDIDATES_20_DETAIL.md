@@ -30,3 +30,7 @@ Archivo: `data/metabolism/CANDIDATES_20_DETAIL.tsv`
 1. KARI: revisar contexto y reacción.
 2. L-cys: revisar si la acilasa puede hidrolizar L-cysteinylglycine.
 3. No marcar `confirmed`.
+
+---
+
+_Última modificación: 2026-11-22._

@@ -1,0 +1,21 @@
+digraph state_model {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.35, nodesep=0.4, ranksep=0.7,
+         label="Un estado de aplicacion y URLs estables (hoy hay 35 referencias sueltas al genoma)", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.12,0.07"];
+  edge [color="#8a94a3", arrowsize=0.7];
+
+  estado [label="AppState (única fuente)\n- perfil: estudiante | investigación\n- idioma: es | en | zh\n- contexto: {tipo: mi_genoma|demo|catálogo, id, origen}\n- ruta: seccion / tarea / vista\n- run_id activo\n- filtros de catálogo",
+          fillcolor="#dfe9f3", color="#3d5a80", fontsize=10.5];
+  url [label="URL estable\n?contexto=mi_genoma:abc\n&tarea=regulación&vista=evidencia&run=...\n(?modo= historicos redirigen)",
+       shape=note, style="filled", fillcolor="#fff5d6", color="#a06a1f"];
+  shell [label="Shell (header + nav)\nlee estado y renderiza"];
+  pagina [label="Pagina de tarea\n(contexto + perfil + run)"];
+  resultado [label="Plantilla de resultado\nNivel 1 / 2 / 3"];
+  runs [label="Registro de corridas (runs/)\nid · estado · manifiesto · opciónes · salidas\ndisco + sesion, reanudable", fillcolor="#e7f3e8", color="#3a7d44"];
+  catálogo [label="Catálogo (solo lectura)\nno cambia el contexto;\n\"abrir como mi genoma\" es explicito", fillcolor="#fdf3e1", color="#a06a1f"];
+
+  estado -> shell; shell -> pagina; pagina -> resultado;
+  estado -> runs; runs -> resultado;
+  estado -> url; url -> estado;
+  estado -> catálogo; catálogo -> estado;
+}

@@ -65,3 +65,7 @@
 6. Colaboración experimental.
 7. Publicar recurso + preprint.
 ```
+
+---
+
+_Última modificación: 2026-11-24._

@@ -84,3 +84,7 @@ Cada brecha de un FASTA nuevo recibe `review_class`:
 - `unknown`: falta evidencia.
 
 Aparece en `gaps.tsv`, en la GUI y en el informe.
+
+---
+
+_Última modificación: 2026-11-22._

@@ -146,3 +146,7 @@ Categorías de los 458:
 - Muchos hits siguen siendo “uncharacterized”.
 - Identidad alta apoya familia, no función exacta.
 - No hay cierres confirmados.
+
+---
+
+_Última modificación: 2026-11-24._

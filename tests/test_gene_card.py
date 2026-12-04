@@ -25,6 +25,7 @@ class FakeSt:
         self.codes: list[str] = []
         self.downloads: list[dict] = []
         self.buttons: list[str] = []
+        self.dataframes: list[object] = []
         self.click = False
 
     def markdown(self, body, **kwargs) -> None:
@@ -48,6 +49,9 @@ class FakeSt:
             "label": str(label), "data": data, "file_name": str(file_name),
             "mime": mime, "key": key,
         })
+
+    def dataframe(self, data=None, **kwargs) -> None:
+        self.dataframes.append(data)
 
     def button(self, label, key=None, **kwargs) -> bool:
         self.buttons.append(str(label))
@@ -196,6 +200,42 @@ def test_render_with_pdb_offers_download_and_viewer(run_card, tmp_path: Path):
     assert len(pdb_downloads) == 1
     assert pdb_downloads[0]["data"] == pdb.read_bytes()
     assert viewer and viewer[0][0] == str(pdb)
+
+
+def test_render_with_pdb_is_lazy_until_requested(run_card, tmp_path: Path):
+    pdb = tmp_path / "model.pdb"
+    pdb.write_text(
+        "ATOM      1  N   MET A   1       0.000   0.000   0.000  1.00  0.00           N\n"
+        "END\n",
+        encoding="utf-8",
+    )
+    fake, viewer = run_card(
+        _gene(pdb=str(pdb)), sequences={"c1": "ATGAAATAA"}, click=False,
+    )
+    assert viewer == []
+    assert any("Ver estructura 3D" in b for b in fake.buttons)
+    assert any("Ver bolsillos" in b for b in fake.buttons)
+
+
+def test_sigma_gene_shows_3d_and_pockets_automatically(run_card, tmp_path: Path):
+    pdb = tmp_path / "sigma.pdb"
+    pdb.write_text(
+        "ATOM      1  N   MET A   1       0.000   0.000   0.000  1.00  0.00           N\n"
+        "END\n",
+        encoding="utf-8",
+    )
+    gene = _gene(
+        pdb=str(pdb), sigma_type="sigma28", sigma_accession="P0AEM8",
+        sigma_pockets=[{"pocket_rank": "1", "score": "5.8",
+                        "probability": "0.2", "local_class": "medium",
+                        "residues": "A_10 A_20"}],
+    )
+    fake, viewer = run_card(gene, sequences={"c1": "ATGAAATAA"}, click=False)
+    assert viewer and viewer[0][0] == str(pdb)
+    assert fake.dataframes
+    text = _all_text(fake)
+    assert "Factor sigma" in text
+    assert "Bolsillos del factor sigma" in text
 
 
 # ----------------------------------------- metadatos declarados vs inventados

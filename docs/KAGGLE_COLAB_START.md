@@ -39,3 +39,7 @@ batch_10
 - Kaggle ~30 h/semana.
 - Descargar resultados.
 - No pagar nada.
+
+---
+
+_Última modificación: 2026-11-23._

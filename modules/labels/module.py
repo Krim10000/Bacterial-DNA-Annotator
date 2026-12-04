@@ -2,6 +2,7 @@
 from __future__ import annotations
 from pathlib import Path
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path) -> ModuleStatus:
@@ -11,6 +12,9 @@ def _status(data_root: Path) -> ModuleStatus:
     return ModuleStatus(True, detail={"external":str(data_root/"labels"/"external")})
 
 
+@credit("SRC:go", "SRC:goa", "SRC:kegg", role="términos y rutas")
+@credit("SRC:uniprot", role="anotación")
+@credit("SRC:rhea", role="reacciones")
 def _run(ctx: RunContext, genome: str) -> ModuleResult:
     from webapp.labels_engine import build
     if not genome:
@@ -42,6 +46,8 @@ MODULE=Module(
     summary="Cruce gen/operón con GO, KEGG, EC y léxico; insumo para sigma.",
     order=32,
     category="anotación",
+    scope="reference_species",
+    modes=('species',),
     options=(
         Option("use_lexicon","Léxico de procesos","bool",True),
         Option("use_go","Usar GO/GOA","bool",True),
@@ -49,9 +55,12 @@ MODULE=Module(
         Option("allow_iea","Incluir evidencia GO IEA","bool",False,
                help="Más cobertura, más ruido; se declara en el resumen."),
     ),
-    docs="docs/LABELS_MODULE.md",
+    docs="modules/labels/README.md",
     input_kind="genome",
     run_label="Construir etiquetas",
+    consumes=("genes", "operons", "labels_external"),
+    produces=("labels",),
+    deliverable="labels",
     run_fn=_run, selftest_fn=_selftest, status_fn=_status,
     estimate_fn=lambda cfg:"~5–20 s por genoma (según catálogos)",
 )

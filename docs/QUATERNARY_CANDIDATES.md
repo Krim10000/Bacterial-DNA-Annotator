@@ -65,3 +65,7 @@ Son subunidades ribosomales probables, pero varias tienen baja confianza.
 4. Medir ipTM/PAE.
 5. Comparar con PDB biological assembly.
 6. No confundir pTM monomérico con confianza de complejo.
+
+---
+
+_Última modificación: 2026-11-23._

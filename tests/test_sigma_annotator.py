@@ -52,6 +52,7 @@ def test_module_contract():
 @pytest.mark.skipif(not (DATA / "annotations" / "GCF_000006685.1_ASM668v1_genomic.gbff.gz").exists(),
                     reason="sin GBFF de respaldo")
 def test_sequence_fallback_for_genome_without_seq_source():
+    pytest.importorskip("Bio")
     seqs = S.load_sequence(DATA, "GCF_000006685.1_ASM668v1")
     assert seqs
     assert any(len(v) > 1000 for v in seqs.values())

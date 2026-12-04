@@ -42,3 +42,7 @@ está en la procedencia, no en la imagen.
 - no muestra density maps;
 - no sustituye PyMOL/ChimeraX;
 - no prueba interacción.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -83,3 +83,7 @@ subunidad real. Añadir `subunit_hint` **no cambió** A/B/C.
 Los 88 cubiertos por el modelo son sobre todo A; los 17 sin cobertura pueden ser
 A, B o C. Para cubrirlos hay que usar dominio/contexto/estructura, no renombrar
 A/B/C.
+
+---
+
+_Última modificación: 2026-11-25._

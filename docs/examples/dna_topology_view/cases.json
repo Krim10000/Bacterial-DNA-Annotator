@@ -1,0 +1,275 @@
+[
+  {
+    "case_id": "synthetic_demo",
+    "label": "Caso sintético controlado",
+    "note": "Datos inventados para mostrar el visor; no son una medición biológica.",
+    "genome": "demo_genome",
+    "contig": "chr_demo",
+    "contig_len": 5000,
+    "view_start": 1900,
+    "view_end": 2300,
+    "region_id": "region_demo",
+    "region_start": 2000,
+    "region_end": 2200,
+    "architecture": {
+      "status": "candidate",
+      "thresholds_met": "a_tract_phase_coherence,inverted_repeat_pairs",
+      "a_tract_count_ext": 3,
+      "g4_motif_count": 2,
+      "curvature_proxy": 0.82,
+      "bendability_proxy": 0.41,
+      "note": "proxy de secuencia, no medición"
+    },
+    "naps": [
+      {
+        "factor": "H-NS",
+        "presence": "candidate",
+        "occupancy": "candidate",
+        "binding": "no_evidence",
+        "evidence": "ChIP sintético; no es unión sitio-específica"
+      },
+      {
+        "factor": "Fis",
+        "presence": "candidate",
+        "occupancy": "not_checked",
+        "binding": "not_checked",
+        "evidence": "presencia candidata; sin ocupación"
+      },
+      {
+        "factor": "HU",
+        "presence": "no_evidence",
+        "occupancy": "not_checked",
+        "binding": "not_checked",
+        "evidence": "no aparece en la tabla sintética"
+      }
+    ],
+    "torsion": {
+      "status": "candidate",
+      "metric_value": -6.0,
+      "metric_kind": "delta_lk_measured",
+      "method": "synthetic_demo",
+      "evidence": "ΔLk=-6 (dato sintético, no real)"
+    },
+    "occupancy": [
+      {
+        "factor": "RNAP",
+        "status": "no_evidence",
+        "evidence": "ocupación ChIP sintética; roadblock no demostrado"
+      }
+    ],
+    "genes": [
+      {
+        "gene_id": "g1",
+        "name": "genA",
+        "start": 1850,
+        "end": 1980,
+        "strand": "+"
+      },
+      {
+        "gene_id": "g2",
+        "name": "genB",
+        "start": 2220,
+        "end": 2380,
+        "strand": "-"
+      }
+    ],
+    "sites": {
+      "s1": {
+        "start": 2040,
+        "end": 2060,
+        "strand": "-"
+      },
+      "s2": {
+        "start": 2061,
+        "end": 2081,
+        "strand": "+"
+      }
+    },
+    "loops": [
+      {
+        "site_a": "s1",
+        "site_b": "s2",
+        "status": "candidate",
+        "distance_bp": 21.0,
+        "phase_deg": 0.0,
+        "turns": 2.0,
+        "claim_level": "geometry_only",
+        "evidence": "21 pb = 2 giros; geometría compatible"
+      }
+    ],
+    "missing_sites": [],
+    "sources": [
+      "Caso sintético generado por view2d.demo_case()",
+      "Estados y límites de dna_topology/dna_architectural/dna_loop"
+    ]
+  },
+  {
+    "case_id": "laci_documented",
+    "label": "Caso documentado LacI O1/O2/O3",
+    "note": "O1 tiene coordenada verificada; O2/O3 no están localizados en este repositorio. No se inventan.",
+    "genome": "ecoli_k12",
+    "contig": "NC_000913.3",
+    "contig_len": 4641652,
+    "view_start": 366150,
+    "view_end": 366550,
+    "region_id": "lacZYA",
+    "region_start": 366250,
+    "region_end": 366450,
+    "architecture": {
+      "status": "not_checked",
+      "thresholds_met": "",
+      "note": "sin ventana de secuencia en este ejemplo"
+    },
+    "naps": [],
+    "torsion": {
+      "status": "not_checked",
+      "metric_value": null,
+      "metric_kind": "none",
+      "method": "",
+      "evidence": "sin medición de ΔLk"
+    },
+    "occupancy": [],
+    "genes": [
+      {
+        "gene_id": "lacZ",
+        "name": "lacZ",
+        "start": 366305,
+        "end": 366400,
+        "strand": "-"
+      }
+    ],
+    "sites": {
+      "lacO1": {
+        "start": 366323,
+        "end": 366343,
+        "strand": "-"
+      }
+    },
+    "loops": [],
+    "missing_sites": [
+      {
+        "site_id": "lacO2",
+        "reason": "coordenada no verificada"
+      },
+      {
+        "site_id": "lacO3",
+        "reason": "coordenada no verificada"
+      }
+    ],
+    "sources": [
+      "modules/dna_loop/case_laci.json",
+      "docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL)"
+    ]
+  },
+  {
+    "case_id": "laci_documented_loop",
+    "label": "LacI O1–O2/O1–O3: loop documentado",
+    "note": "O1 verificado; O2/O3 derivados de offsets documentados (O1–O2 ~401 pb; O1–O3 ~92 pb). La geometría simple da no_evidence; el loop es evidencia de literatura, no del modelo geométrico.",
+    "genome": "ecoli_k12",
+    "contig": "NC_000913.3",
+    "contig_len": 4641652,
+    "view_start": 365800,
+    "view_end": 366550,
+    "region_id": "lacZYA",
+    "region_start": 366250,
+    "region_end": 366450,
+    "architecture": {
+      "status": "not_checked",
+      "thresholds_met": "",
+      "note": "sin ventana de secuencia en este ejemplo"
+    },
+    "naps": [],
+    "torsion": {
+      "status": "not_checked",
+      "metric_value": null,
+      "metric_kind": "none",
+      "method": "",
+      "evidence": "sin medición de ΔLk"
+    },
+    "promoter": {
+      "start": 366334,
+      "end": 366394,
+      "label": "RNAP / P_lac",
+      "strand": "-",
+      "tss": 366344,
+      "evidence": "approx_from_O1_plus11",
+      "note": "promotor aproximado derivado de O1 +11; no verificado base a base"
+    },
+    "repressor": {
+      "name": "LacI",
+      "sites": [
+        "lacO1",
+        "lacO2",
+        "lacO3"
+      ]
+    },
+    "occupancy": [],
+    "genes": [
+      {
+        "gene_id": "lacZ",
+        "name": "lacZ",
+        "start": 361249,
+        "end": 366305,
+        "strand": "-"
+      },
+      {
+        "gene_id": "lacI",
+        "name": "lacI",
+        "start": 366428,
+        "end": 368420,
+        "strand": "-"
+      }
+    ],
+    "sites": {
+      "lacO1": {
+        "start": 366323,
+        "end": 366343,
+        "strand": "-",
+        "evidence": "curated_coordinate"
+      },
+      "lacO2": {
+        "start": 365922,
+        "end": 365942,
+        "strand": "",
+        "evidence": "derived_from_documented_offsets"
+      },
+      "lacO3": {
+        "start": 366415,
+        "end": 366435,
+        "strand": "",
+        "evidence": "derived_from_documented_offsets"
+      }
+    },
+    "loops": [
+      {
+        "site_a": "lacO1",
+        "site_b": "lacO2",
+        "status": "no_evidence",
+        "distance_bp": 401.0,
+        "phase_deg": 68.57142857142833,
+        "turns": 38.19047619047619,
+        "claim_level": "literature_documented_geometry_not_evidence",
+        "evidence_kind": "literature_documented",
+        "evidence": "Loop documentado en la literatura (LacI lacO1-lacO2, ~401 pb); la geometría simple con período 10.5 pb y tolerancia 1.5 pb da fase intermedia, no compatible. La geometría no refuta el loop."
+      },
+      {
+        "site_a": "lacO1",
+        "site_b": "lacO3",
+        "status": "no_evidence",
+        "distance_bp": 92.0,
+        "phase_deg": 274.28571428571456,
+        "turns": 8.761904761904763,
+        "claim_level": "literature_documented_geometry_not_evidence",
+        "evidence_kind": "literature_documented",
+        "evidence": "Loop documentado en la literatura (LacI lacO1-lacO3, ~92 pb); la geometría simple con período 10.5 pb y tolerancia 1.5 pb da fase intermedia, no compatible. La geometría no refuta el loop."
+      }
+    ],
+    "missing_sites": [],
+    "sources": [
+      "O1: docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL), 366323–366343",
+      "O2/O3: derivados de O1 con offsets documentados O1–O2 ~401 pb y O1–O3 ~92 pb; no verificados base a base",
+      "Promotor/RNAP: aproximado a partir de O1 +11 (TSS ~366344); no verificado base a base",
+      "Literatura: Oehler et al. 1990; Schleif 1992"
+    ]
+  }
+]

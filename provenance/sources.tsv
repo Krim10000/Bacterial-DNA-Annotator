@@ -1,0 +1,62 @@
+source_id	name	source_type	url	doi_or_pmid	license	version	retrieved_at	module	notes
+SRC:regulondb	RegulonDB	curated_db	https://regulondb.ccg.unam.mx/	10.1093/nar/gkab1050	academic_noncommercial	14.5.1	2026-11-27	regulation,sigma,validation	No redistribuir; descarga GraphQL
+SRC:dbtbs	DBTBS	curated_db	http://dbtbs.hgc.jp/	10.1093/nar/gkm945	academic_registration	2026-11-27	2026-11-27	regulation,sigma,validation	Registro previo; B. subtilis
+SRC:bsgatlas	BSGatlas	curated_derived	https://bsgatlas.raikowski.com/	10.1093/nar/gkae1092	unknown	2026-11-27	2026-11-27	regulation,sigma,validation	Derivado de DBTBS/RegulonDB; no gold independiente
+SRC:metalpdb	MetalPDB	curated_db	https://metalpdb.cerm.unifi.it/	10.1093/nar/gkx922	paper_cc_by_nc_site_unknown	2026-11-27	2026-11-27	pocket_metals	Sitios metálicos curados; descarga 40+32 MB
+SRC:biolip3	BioLiP3	curated_db	https://zhanggroup.org/BioLiP/	10.1093/nar/gkag1141	freely_available_no_text	2026-11-08	2026-11-27	pocket_metals	Ligandos e iones a nivel de residuo
+SRC:m-csa	M-CSA	curated_db	https://www.ebi.ac.uk/thornton-srv/m-csa/	10.1093/nar/gkx1012	cc_by_4.0	2026-11	2026-11-27	structure,pocket_metals	Residuos catalíticos curados
+SRC:uniprot	UniProt / Swiss-Prot	public_db	https://www.uniprot.org/	10.1093/nar/gkae1010	cc_by_4.0	2026_04	2026-11-27	annotation,metabolism,structure,evidence	Secuencias y features de sitio
+SRC:pdb	PDB / wwPDB	public_db	https://www.wwpdb.org/	10.1093/nar/gky949	cc0	2026-11-27	2026-11-27	structure,pockets,complexes	Estructuras experimentales
+SRC:afdb	AlphaFold DB	public_db	https://alphafold.ebi.ac.uk/	10.1093/nar/gkad1011	cc_by_4.0	2026-11-27	2026-11-27	structure	pLDDT/PAE no son función
+SRC:pfam	Pfam / InterPro	public_db	https://www.ebi.ac.uk/interpro/	10.1093/nar/gkaa913	cc0_members_vary	2026-11	2026-11-27	mobile,membrane,evidence,labels	Pfam integrado en InterPro
+SRC:rfam	Rfam	public_db	https://rfam.org/	10.1093/nar/gkad1078	cc0	15.0	2026-11-27	annotation,rrna,ncrna_go	Modelos de ARN
+SRC:go	Gene Ontology	public_db	https://geneontology.org/	10.1093/nar/gkac1009	cc_by_4.0	2026-11-27	2026-11-27	go_mf_cc,go_bp,labels	MF/CC/BP; propagación solo MF→BP
+SRC:goa	GOA / UniProt-GOA	public_db	https://www.ebi.ac.uk/GOA/	10.1093/nar/gkae1010	cc_by_4.0	2026-11-27	2026-11-27	go_mf_cc,go_bp,labels	Anotaciones por código ECO
+SRC:rhea	Rhea	public_db	https://www.rhea-db.org/	10.1093/nar/gkab1016	cc_by_4.0	2026-11-27	2026-11-27	metabolism,evidence,regulation	Reacciones y transporte
+SRC:chebi	ChEBI	public_db	https://www.ebi.ac.uk/chebi/	10.1093/nar/gkae1010	cc_by_4.0	2026-11-27	2026-11-27	metabolism	Identificadores de metabolitos
+SRC:kegg	KEGG	curated_db	https://www.kegg.jp/	10.1093/nar/gkac963	subscription	2026-11-27	2026-11-27	labels,targets	Sin redistribución
+SRC:doric	DoriC	curated_db	https://tubic.org/doric/	10.1093/nar/gkab1040	academic_unknown	2026-11-27	2026-11-27	oric	Verdad curada de oriC
+SRC:complexportal	ComplexPortal	curated_db	https://www.ebi.ac.uk/complexportal/	10.1093/nar/gkae1063	cc_by_4.0	2026-11-27	2026-11-27	complexes	Complejos curados
+SRC:string	STRING	curated_db	https://string-db.org/	10.1093/nar/gkac1000	academic	2026-11-27	2026-11-27	complexes	Interacciones
+SRC:ncbi	NCBI RefSeq / GenBank	public_db	https://www.ncbi.nlm.nih.gov/	-	public_data_policies	2026-11-27	2026-11-27	annotation,rrna,oric,evidence,taxonomy	Genomas y anotaciones
+SRC:p2rank	P2Rank	automatic_tool	https://github.com/rdk/p2rank	10.1186/s13321-018-0285-8	mit	2.5.1	2026-11-27	pockets,pocket_metals,pocket_allostery	Detección geométrica; no función
+SRC:fpocket	fpocket	automatic_tool	https://github.com/Discngine/fpocket	10.1186/1471-2105-10-168	mit	4.0	2026-11-27	pockets,pocket_allostery	Descriptores geométricos
+SRC:biometall	BioMetAll	automatic_tool	https://github.com/insilichem/biometall	10.1021/acs.jcim.0c00827	lgpl3_pypi_bsd	1.0	2026-11-27	pocket_metals	Predicción geométrica; metal_weak
+SRC:lmetalsite	LMetalSite	automatic_tool	http://bio-web1.nscc-gz.cn/app/lmetalsite	10.1093/bib/bbac444	cc_by_nc_nd_4.0	2026-11-27	2026-11-27	pocket_metals	Secuencia; no redistribuir
+SRC:mib2	MIB2	automatic_tool	https://combio.life.nctu.edu.tw/MIB2/	10.1093/bioinformatics/btac534	academic_web_no_explicit_license	2026-11-27	2026-11-28	pocket_metals	Sitios metálicos por homología; servicio web, 18 iones
+SRC:foldseek	Foldseek	automatic_tool	https://github.com/steineggerlab/foldseek	10.1038/s41587-023-01773-8	gpl3	2026-11-27	2026-11-27	structure,complexes	Homología estructural
+SRC:enzymm	EnzyMM / PyJess	automatic_tool	https://github.com/rdk/enzymm	-	mit	0.5	2026-11-27	structure	Plantillas M-CSA
+SRC:diamond	DIAMOND	automatic_tool	https://github.com/bbuchfink/diamond	10.1038/s41592-021-01101-x	gpl3	2.1.11	2026-11-27	metabolism,evidence,sigma,ghost	Homología proteica
+SRC:hmmer	HMMER	automatic_tool	http://hmmer.org/	10.1371/journal.pcbi.1002195	bsd3	3.3	2026-11-27	mobile,membrane,evidence,structure	Perfiles HMM
+SRC:infernal	Infernal	automatic_tool	http://eddylab.org/infernal/	10.1093/bioinformatics/btt509	bsd3	1.1.5	2026-11-27	annotation,rrna,ncrna_go	cmsearch
+SRC:pyrodigal	pyrodigal	automatic_tool	https://github.com/althonos/pyrodigal	10.1093/bioinformatics/btac032	gpl3	3.0	2026-11-27	annotation,rrna,oric,ghost,protein_cost	Predicción de CDS
+SRC:trnascan	tRNAscan-SE	automatic_tool	https://github.com/UCSC-LoweLab/tRNAscan-SE	10.1093/nar/gky1007	gpl3	2.0	2026-11-27	annotation	ARN de transferencia
+SRC:barrnap	barrnap	automatic_tool	https://github.com/tseemann/barrnap	-	gpl3	0.9	2026-11-27	annotation,rrna	Respaldo rRNA
+SRC:passer	PASSer	automatic_tool	https://passer.smu.edu/	-	academic_api	2026-11-27	2026-11-27	pocket_allostery	Servicio académico; citar el paper de PASSer; API pública
+SRC:allopred	AlloPred (port)	automatic_tool	https://github.com/jgreener64/allopred	10.1093/bioinformatics/btv307	mit	2026-11-27	2026-11-27	pocket_allostery	Prior alostérico
+SRC:akashi-gojobori-2002	Akashi & Gojobori 2002	publication	https://doi.org/10.1073/pnas.052705399	10.1073/pnas.052705399	publication	2002	2026-11-27	protein_cost	Tabla 4: coste ~P por residuo
+SRC:prodoric	PRODORIC	curated_db	https://www.prodoric.de/	-	academic	2026-11-27	2026-11-27	regulatory	Matrices y sitios TF; usado para TF→sigma
+SRC:gapmind	GapMind	automatic_tool	https://github.com/morgannprice/PaperBLAST	10.1128/mSystems.00291-20	gpl3	2020	2026-11-28	metabolism,rescue	Candidatos de pasos de biosíntesis; no gold
+SRC:gapseq	gapseq	automatic_tool	https://github.com/jotech/gapseq	10.1186/s13059-021-02295-1	gpl3	2.1.0	2026-11-28	metabolism,rescue	Predicción de rutas y gap-filling; no gold
+SRC:operon_mapper	Operon-mapper	automatic_tool	https://biocomputo.ibt.unam.mx/operon_mapper/	10.1093/bioinformatics/bty496	unknown	taboada2018	2026-11-28	operons	Predicción de operones; web caído, imagen Docker local
+SRC:bacdive	BacDive	curated_db	https://bacdive.dsmz.de/	-	academic_registration	2026-11-28	2026-11-28	curation	Rasgos, aislamiento, cultivo y patogenicidad
+SRC:dsmz	DSMZ	curated_db	https://www.dsmz.de/	-	catalogue_terms	2026-11-28	2026-11-28	curation	Cepas, medios y BSL
+SRC:atcc	ATCC	curated_db	https://www.atcc.org/	-	catalogue_terms	2026-11-28	2026-11-28	curation	Cepas, medios y BSL
+SRC:biosample	NCBI BioSample	curated_db	https://www.ncbi.nlm.nih.gov/biosample/	-	public_ncbi	2026-11-28	2026-11-28	curation	Aislamiento/hospedador
+SRC:gold	GOLD	curated_db	https://gold.jgi.doe.gov/	-	academic_terms	2026-11-28	2026-11-28	curation	Ecosistema y cultivo
+SRC:absa	ABSA Risk Group Database	reference_db	https://my.absa.org/Riskgroups	-	public_consultation	2026-11-28	2026-11-28	curation	Grupo de riesgo
+SRC:phac_psds	PHAC Pathogen Safety Data Sheets	reference_db	https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment.html	-	public_consultation	2026-11-28	2026-11-28	curation	Riesgo/BSL
+SRC:madin2020	Madin et al. 2020	curated_db	https://doi.org/10.1038/s41597-020-0496-5	10.1038/s41597-020-0496-5	cc_by_4.0	2020	2026-11-28	curation	Rasgos bacterianos
+SRC:biosafety_guidelines	BMBL / TRBA 466 / WHO LBM	guideline	https://www.cdc.gov/labs/BMBL.html	-	public_guideline	2026-11-28	2026-11-28	curation	Marcos de bioseguridad
+SRC:merops	MEROPS	curated_db	https://www.ebi.ac.uk/merops/	10.1093/nar/gkx1134	academic_terms	2018	2026-11-29	catalytic_funnel	PWM/especificidad de proteasas
+SRC:meme_suite	MEME Suite / FIMO	automatic_tool	https://meme-suite.org/	10.1093/nar/gky1065	meme_license	5.5.9	2026-11-29	sigma,regulatory	Motivos y escaneo; Docker
+SRC:treemm	TREEMM	automatic_tool	http://genome.jouy.inra.fr/~pnicolas/treemm/	10.1126/science.1212401	gpl	20110215	2026-11-29	sigma	Motivos bipartitos de promotores
+SRC:fastani	fastANI	automatic_tool	https://github.com/ParBLiSS/FastANI	10.1038/s41467-018-07641-9	apache_2.0	2026-11-27	2026-12-01	taxonomy,taxonomy_assign	ANI por alineamiento; ver CREDITOS.md
+SRC:orca	ORCA / orcapy	automatic_tool	https://github.com/linsalrob/orca	-	gpl3	1.4.0	2026-12-01	oric	Random Forest de oriC; el modelo se descarga aparte
+SRC:esmfold	ESMFold	automatic_tool	https://github.com/facebookresearch/esm	10.1126/science.ade2574	weights_noncommercial	-	2026-12-01	esmfold_queue,esmfold_results,next_analysis,structure	Plegado; Kaggle/Modal/GPU local es compute_venue
+SRC:esm2	ESM-2 / fair-esm	automatic_tool	https://github.com/facebookresearch/esm	10.1126/science.ade2574	mit	-	2026-12-01	annotation,ghost	Puntuación de proteínas; verificar pesos
+SRC:gtdb	GTDB	public_db	https://gtdb.ecogenomic.org/	10.1093/nar/gkab1049	cc_by_4.0_segun_release	-	2026-12-01	taxonomy,taxonomy_assign	Linaje y genomas de referencia
+SRC:viennarna	ViennaRNA	automatic_tool	https://www.tbi.univie.ac.at/RNA/	10.1186/1748-7188-6-26	custom_univie	-	2026-12-01	regulation	ΔG de horquillas de terminación
+SRC:alphafill	AlphaFill	automatic_tool	https://github.com/PDB-REDO/alphafill	10.1038/s41592-022-01685-y	academic_use	-	2026-12-01	structure,pocket_pipeline	Trasplante de ligandos sobre modelos AFDB
+SRC:regprecise	RegPrecise	curated_db	http://regprecise.lbl.gov/	-	academic_unknown	-	2026-12-01	effector_regprecise	Efectores curados; referencia por confirmar
+SRC:asd	ASD / ASBench	curated_db	https://mdl.shsmu.edu.cn/ASD2019/	-	academic_unknown	-	2026-12-01	pocket_allostery	Sitios alostéricos curados

@@ -8,6 +8,7 @@ from typing import Any
 
 from modules._bridge import ROOT
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path) -> ModuleStatus:
@@ -53,6 +54,9 @@ def _safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", stem)[:80] or "genoma"
 
 
+@credit("SRC:pyrodigal", role="predicción de CDS")
+@credit("SRC:trnascan", "SRC:infernal", "SRC:rfam", "SRC:barrnap", role="anotación de tRNA y rRNA")
+@credit("SRC:esm2", role="puntuación de ORFs con ESM-2")
 def _run(ctx: RunContext, inputs: Any) -> ModuleResult:
     from annotator import annotate
 
@@ -140,6 +144,8 @@ MODULE = Module(
             "genoma nuevo.",
     order=10,
     category="anotación",
+    scope="species",
+    modes=('species',),
     requires=("pyrodigal",),
     options=(
         Option("cds", "CDS con pyrodigal", "bool", True,
@@ -166,7 +172,11 @@ MODULE = Module(
                min=20, max=500, step=5, advanced=True,
                help="Por debajo de 60 aa es difícil distinguir un gen real."),
     ),
-    docs="README.md#anotar-fasta",
+    docs="modules/annotation/README.md",
+    consumes=("genome",),
+    produces=("genome_annotation", "proteins", "functional_annotation"),
+    deliverable="genome_annotation",
+    input_kind="fasta",
     run_fn=_run,
     selftest_fn=_selftest,
     estimate_fn=_estimate,

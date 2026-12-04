@@ -46,3 +46,7 @@ results/subtilis/
 - Complejos: candidatos; no estructura cuaternaria.
 - TSS/TTS: precalculados BSGatlas; no medidos en este ensamblado.
 - No hay catálogo ComplexPortal independiente.
+
+---
+
+_Última modificación: 2026-11-25._

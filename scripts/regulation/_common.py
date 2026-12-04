@@ -648,9 +648,12 @@ def load_genes_tsv(genome_id: str, out_dir: Path | None = None) -> Genome | None
     g = Genome(genome_id, meta.get("kind", ""),
                contigs=dict(meta.get("contigs", {})), source={"meta": str(mp)})
     for r in read_tsv(gp):
+        raw_strand = str(r.get("strand", "")).strip()
+        strand = (1 if raw_strand in {"+", "1"} else
+                  -1 if raw_strand in {"-", "-1"} else int(raw_strand))
         g.genes.append(Gene(
             contig=r["contig"], start=int(r["start"]), end=int(r["end"]),
-            strand=int(r["strand"]), gene_id=r["gene_id"],
+            strand=strand, gene_id=r["gene_id"],
             gene_type=r.get("gene_type") or "CDS",
             locus_tag=r.get("locus_tag", ""), gene_name=r.get("gene_name", ""),
             product=r.get("product", ""), ec=r.get("ec", ""),

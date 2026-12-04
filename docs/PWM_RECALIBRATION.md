@@ -135,3 +135,7 @@ python scripts/regulation/rule_operons.py \
 python scripts/validation/benchmark_subtilis.py \
     --pred "nuevo:data/operon_finder/sub_new_p4.6/subtilis_operons_rules.tsv"
 ```
+
+---
+
+_Última modificación: 2026-11-25._

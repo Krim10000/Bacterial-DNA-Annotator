@@ -1,0 +1,7 @@
+route	operon	known_pair_bp	candidate_pairs_bp	best_delta_bp	phase_of_best	tf	comment
+kmer	lacZYA	401;92	466;111	19	intermediate	lacI	111 pb cerca de 92; 401 no aparece exacto
+treemm	lacZYA	401;92	152;526	60	opposite_face	lacI	152 pb no es 92; 401 no aparece
+halfsite	lacZYA	401;92	472;588	71	same_face	lacI	ninguno cerca de 401/92
+kmer	araBAD	211	722;824	511	intermediate	araC	par lejos de 211
+treemm	araBAD	211	250;417	39	intermediate	araC	250 pb es el más cercano
+halfsite	araBAD	211	78;488;593	133	opposite_face	araC	78 pb no es 211

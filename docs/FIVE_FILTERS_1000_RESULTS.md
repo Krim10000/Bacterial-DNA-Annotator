@@ -57,3 +57,7 @@
 - `FIVE_FILTERS_1000.json`
 - `FIVE_FILTERS_1000.foldseek.m8`
 - `FIVE_FILTERS_1000_REVIEW.tsv`
+
+---
+
+_Última modificación: 2026-11-22._

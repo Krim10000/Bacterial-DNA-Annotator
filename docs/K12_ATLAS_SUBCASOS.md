@@ -201,3 +201,7 @@ La frase que resume la estrategia:
 
 > **K-12 enseña la gramática y los subcasos; los 400 genomas dicen qué parte de
 > esa gramática es universal y qué parte es solo de *E. coli*.**
+
+---
+
+_Última modificación: 2026-11-25._

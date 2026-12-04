@@ -271,3 +271,7 @@ docs/
 
 Los cuatro negativos (secuencia, docking, co-folding, gating) y el positivo acotado
 (bisagra) están documentados con su métrica en `PLAN_ALOSTERIA.md` §8.
+
+---
+
+_Última modificación: 2026-11-25._

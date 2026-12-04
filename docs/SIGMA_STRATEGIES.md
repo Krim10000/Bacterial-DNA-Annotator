@@ -94,3 +94,7 @@ macro-F1: 0,3067 → 0,3175
 
 No mejora top-1; el macro sube ~0,011. El cuello sigue siendo el promotor,
 no la etiqueta.
+
+---
+
+_Última modificación: 2026-11-26._

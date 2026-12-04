@@ -162,3 +162,7 @@ Después actualizar con 2.570 y 169 largas.
 - Código: MIT.
 - PDB/modelos: revisar términos de ESMFold/AlphaFold/PDB.
 - AlphaFill/M-CSA: citar y respetar términos.
+
+---
+
+_Última modificación: 2026-11-23._

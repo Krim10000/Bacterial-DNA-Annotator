@@ -59,7 +59,7 @@ tiempo de revisión valen más que una donación pequeña**.
 Si usas el proyecto, cita el DOI:
 
 ```text
-Rojas Bravo, C. (2026). Bacterial DNA Annotator (v1.1.3).
+Rojas Bravo, C. (2026). Bacterial DNA Annotator (v1.1.4).
 https://doi.org/10.5281/zenodo.24469732
 ```
 

@@ -1,3 +1,7 @@
+import pytest
+
+pytest.importorskip("Bio")
+
 from pathlib import Path
 from modules.ncrna_go.module import MODULE
 from modules.base import RunContext

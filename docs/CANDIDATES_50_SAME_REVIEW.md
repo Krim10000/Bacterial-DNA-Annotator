@@ -61,3 +61,7 @@ Es el **mejor candidato** del conjunto.
 3. Revisar los 13 MoCF/MoaE.
 4. Luego Aconitase, quinolinate y los demás.
 5. No anotar como confirmado sin validación.
+
+---
+
+_Última modificación: 2026-11-22._

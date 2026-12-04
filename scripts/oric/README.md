@@ -1,7 +1,19 @@
-# Flujo de Trabajo: Orígenes de Replicación (oriC)
+# Orígenes de replicación (oriC)
 
-Este módulo se encarga de predecir la posición del origen de replicación (oriC) 
-en genomas bacterianos, resolviendo los problemas de ambigüedad de marcadores.
+> **Última modificación:** 2026-11-27
+> **Tipo:** componente de pipeline (sin `module.py`; la GUI lo expone en
+> *Función y origen*) · **Categoría:** genómica
+> **Entrada:** FASTA o GenBank · **Salida:** posición de oriC, estado y
+> confianza
+>
+> **Qué hace:** predice el origen de replicación combinando ORCA (Random
+> Forest), GC skew, cajas DnaA/iterones y dnaA/dnaN; usa DoriC como verdad
+> curada cuando hay accession. **Qué no hace:** no confirma un oriC sin
+> evidencia experimental ni inventa posición si los métodos discrepan.
+
+Este componente predice la posición del origen de replicación (oriC) en
+genomas bacterianos, resolviendo los problemas de ambigüedad de marcadores.
+Detalle de estados y métricas: [`docs/ORIC.md`](../../docs/ORIC.md).
 
 ## Prerrequisitos
 - Tener el entorno virtual activo.
@@ -33,3 +45,14 @@ Si era ambiguo, usa DoriC o heurísticas para elegir el mejor candidato.
 
 Ver estado, lecciones y traspaso en [`docs/ORIC.md`](../../docs/ORIC.md);
 plan de integración en [`docs/INTEGRATIONS.md`](../../docs/INTEGRATIONS.md).
+
+## Herramientas y bases de datos
+
+| Recurso | Uso | Licencia | Crédito |
+|---|---|---|---|
+| **ORCA / orcapy** | predicción de oriC (Random Forest) | GPL-3.0 | [ORCA](https://github.com/linsalrob/orca) |
+| **DoriC** | verdad curada de oriC | académico; licencia no explícita | [Dong et al. 2022](https://doi.org/10.1093/nar/gkab1040) |
+| **pyrodigal** | CDS y genes de partida | GPL-3.0-or-later | [Hyatt et al. 2022](https://doi.org/10.1093/bioinformatics/btac032) |
+| **NumPy** | cálculo de GC skew y señales | BSD-3-Clause | [Harris et al. 2020](https://doi.org/10.1038/s41586-020-2649-2) |
+
+Detalle legal: [`CREDITOS.md`](../../CREDITOS.md).

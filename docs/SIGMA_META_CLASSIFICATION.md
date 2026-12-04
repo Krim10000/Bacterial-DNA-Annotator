@@ -293,3 +293,7 @@ evidence_path(sigma_id, label_id)
 - la anotación funcional puede ser incompleta;
 - el contexto no prueba sigma;
 - la literatura no tiene un benchmark estándar para esto.
+
+---
+
+_Última modificación: 2026-11-26._

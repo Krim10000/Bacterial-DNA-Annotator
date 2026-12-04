@@ -514,12 +514,31 @@ def build_report(res: dict) -> str:
     if hy:
         lines += ["", "## Hipótesis estructurales revisables",
                   "- Capa separada de la anotación base; no confirma función.",
-                  "", "| proteína | hipótesis | EC | cofactor | confianza | revisión |",
-                  "|---|---|---|---|---|---|"]
+                  "", "| proteína | clase | ruta | hipótesis | EC | cofactor | confianza | revisión |",
+                  "|---|---|---|---|---|---|---|---|"]
         for row in hy[:20]:
-            lines.append(f"| {row.get('protein_id','')} | {row.get('hypothesis','')} | "
+            lines.append(f"| {row.get('protein_id','')} | {row.get('protein_class','') or '—'} | "
+                         f"{row.get('route','') or '—'} | {row.get('hypothesis','')} | "
                          f"{row.get('ec','') or '—'} | {row.get('cofactor','') or '—'} | "
                          f"{row.get('confidence','')} | {row.get('review_decision','pending')} |")
+        lines += ["", "### Procedencia y confianza",
+                  "| proteína | base de datos | predicción | clase | origen | conf. estructura | conf. anotación | datos exp. | etiqueta | F2 | nivel |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for row in hy[:20]:
+            lines.append(f"| {row.get('protein_id','')} | "
+                         f"{row.get('db_evidence_sources','') or '—'} | "
+                         f"{row.get('predicted_evidence_sources','') or '—'} | "
+                         f"{row.get('provenance_class','') or 'unknown'} | "
+                         f"{row.get('structure_origin','') or 'unknown'} | "
+                         f"{row.get('structure_confidence','') or 'unknown'} | "
+                         f"{row.get('annotation_confidence','') or 'unknown'} | "
+                         f"{row.get('experimental_data','') or 'unknown'} | "
+                         f"{row.get('label_status','') or 'unknown'} | "
+                         f"{row.get('f2_status','') or 'unknown'} | "
+                         f"{row.get('resolution_level','') or 'unknown'} |")
+        if any((row.get('experimental_data') or '').lower() == 'none' for row in hy):
+            lines.append("")
+            lines.append("> Sin caracterización funcional oficial; sin datos experimentales asociados.")
     ff = res.get("five_filters")
     if ff:
         lines += ["", "## 5 filtros estructurales",

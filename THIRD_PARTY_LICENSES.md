@@ -27,7 +27,10 @@ Aquí está cada pieza, su licencia y lo que exige. **La licencia MIT de
 | **Biopython** | Biopython License (tipo BSD) | FASTA/GFF | Conservar aviso |
 | **PyTorch** | Apache-2.0 + BSD/MIT | Modelo de ADN (opcional) | Conservar aviso |
 | **fair-esm / ESM-2** | MIT (código) | Puntuación de proteínas | Pesos: verificar términos antes de redistribuir |
+| **PROSITE** | Uso académico (ExPASy) | Patrones/motivos | Datos descargados por el usuario; no se redistribuyen |
+| **Folding Everywhere** | MIT (código) | Plegado ESMFold1 en CPU | Binario y pesos NO incluidos; el usuario los descarga |
 | **enzymm / PyJess** | MIT | Filtros estructurales | Conservar aviso |
+| **MEROPS** | Uso académico | Peptidasas/sustratos | No redistribuir en bloque |
 | **BacDive** | Acceso web/API con registro | Rasgos, aislamiento, cultivo | No redistribuir el volcado completo |
 | **DSMZ / ATCC** | Catálogo público | Cepas, medios, BSL | Consultar términos |
 | **NCBI BioSample** | Datos públicos NCBI | Aislamiento/hospedador | Atribución |
@@ -41,6 +44,7 @@ Aquí está cada pieza, su licencia y lo que exige. **La licencia MIT de
 | **MIB2** | Servicio web académico (sin licencia explícita) | Sitios metálicos (web) | Se usa por HTTP; no se redistribuye; resultados se borran a los 30 días |
 | **cobra** | LGPL-2.0+ | **No se usa** (retirado de requirements) | — |
 | **vis-network** (`lib/vis-9.1.2`) | Apache-2.0 o MIT | Visualizaciones | Conservar cabecera; se distribuye bajo MIT |
+| **3Dmol.js** (`webapp/vendor/3Dmol-min.js`) | BSD-3-Clause | Visor 3D offline | Conservar `webapp/vendor/3Dmol-LICENSE.txt` |
 | **tom-select** (`lib/tom-select`) | Apache-2.0 | Selectores | Conservar aviso |
 | **sentencepiece, RDKit, OpenMM** | Apache-2.0 / BSD-3 / MIT | Modelo y alostería | Conservar aviso |
 
@@ -93,3 +97,7 @@ quedan fuera de control de versiones (ver `.gitignore`).
 Cada herramienta y base de datos tiene su referencia en la página **Créditos**
 de la interfaz (`webapp/credits.py`) y en `CITATION.cff`. Si publicas un
 resultado, cita las fuentes que lo hicieron posible, no solo este repositorio.
+
+---
+
+_Última modificación: 2026-11-25._

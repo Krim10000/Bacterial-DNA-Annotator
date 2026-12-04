@@ -52,3 +52,7 @@ mayoría:   0,8756
 - El k-mer puede aprender sesgos de anotación.
 - No hay negativos reales.
 - Si falta el modelo, no se inventan probabilidades.
+
+---
+
+_Última modificación: 2026-11-26._

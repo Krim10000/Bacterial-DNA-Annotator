@@ -93,3 +93,7 @@ dominios/ortología, no con más escaneo de promotores.
 - El dossier ya se puede regenerar.
 - Lo que falta es mejorar inventario/ortología, contexto y validación,
   no volver a ejecutar la anotación base.
+
+---
+
+_Última modificación: 2026-11-26._

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01",
+  "note": "Paneles curados incluidos en el repositorio para que la instalación completa no dependa de descargar Pfam-A (~600 MB) ni Rfam.cm (~315 MB). Se instalan con `python -m webapp.setup_data --data-root data --panels`.",
+  "sources": [
+    {
+      "name": "Pfam",
+      "version": "Pfam-A snapshot 2026-11",
+      "license": "CC0",
+      "url": "https://www.ebi.ac.uk/interpro/pfam/"
+    },
+    {
+      "name": "Rfam",
+      "version": "15.0",
+      "license": "CC0",
+      "url": "https://rfam.org/"
+    }
+  ],
+  "panels": [
+    {
+      "id": "panel_focus",
+      "source": "panel_focus.hmm.gz",
+      "target": "db/pfam/panel_focus.hmm",
+      "format": "hmmer3",
+      "press": true,
+      "models": 18,
+      "consumers": [
+        "webapp/domain_layer.py"
+      ],
+      "description": "Panel Pfam curado (18 modelos) para dominios del camino C.",
+      "sha256": "7b5292d310d11b32324136f42003cb8ab39b7ac6bfad9fd998f46fe713c65a0d",
+      "bytes": 326962
+    },
+    {
+      "id": "membrane_panel",
+      "source": "membrane_panel.hmm.gz",
+      "target": "membrane/pfam_panel/membrane_panel.hmm",
+      "format": "hmmer3",
+      "press": true,
+      "models": 256,
+      "consumers": [
+        "webapp/membrane_layer.py"
+      ],
+      "description": "Panel Pfam de membranas/transporte/secreción (256 modelos).",
+      "sha256": "0236f02736afbc8cb56c8c4424d09fa67eac6454991946f3943b7417e6fd4c16",
+      "bytes": 5092473
+    },
+    {
+      "id": "rfam_ncrna",
+      "source": "bac_ncRNA.cm.gz",
+      "target": "rfam_models/bac_ncRNA.cm",
+      "format": "infernal_cm",
+      "press": false,
+      "consumers": [
+        "webapp/ncrna_layer.py"
+      ],
+      "description": "Subconjunto Rfam de ncRNA bacteriano para cmsearch.",
+      "sha256": "a4bf36aeee21075be5c209dcbb43d02f8a7d64e020ace805a68c1a3a61fd1af4",
+      "bytes": 266682
+    },
+    {
+      "id": "rfam_rrna",
+      "source": "bac_rRNA.cm.gz",
+      "target": "rfam_models/bac_rRNA.cm",
+      "format": "infernal_cm",
+      "press": false,
+      "consumers": [
+        "webapp/rrna_calling.py",
+        "modules/rrna/module.py"
+      ],
+      "description": "Subconjunto Rfam de rRNA bacteriano (5S/16S/23S).",
+      "sha256": "7979d9cccef725d452ebb7acf1726968f8558b96a1814567ab5c8f8e8bc099d7",
+      "bytes": 456122
+    }
+  ]
+}

@@ -116,3 +116,7 @@ Plan de integración concreta: [`INTEGRATIONS.md`](INTEGRATIONS.md).
 - https://www.kbase.us/
 - https://galaxyproject.org/
 - https://alphafold.ebi.ac.uk/
+
+---
+
+_Última modificación: 2026-11-25._

@@ -132,3 +132,7 @@ python scripts/06_eval_tokenizer_v3.py \
 - La tasa de TGA/AGGAGG en contexto no es 1,0 por el solapamiento descrito.
 - El corpus de entrenamiento son 310 genomas de vida libre; la evaluación usa
   4 genomas no vistos (simbiontes) y 2 vistos.
+
+---
+
+_Última modificación: 2026-11-20._

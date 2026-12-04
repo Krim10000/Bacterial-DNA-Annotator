@@ -10,7 +10,7 @@
 > Corrección 2026-11-26: de las 2.226 filas, **1.777 (79,8 %)** solo citan
 > Nicolas et al. (tiling array), **379 (17,0 %)** mencionan DBTBS y solo
 > **430** cumplen DBTBS/BsubCyc + `Resolution: 0`. No es un benchmark de los
-> 6 mecanismos de [`SIGMA_CASES.md`](SIGMA_CASES.md), no tiene conjunto
+> 6 mecanismos de [`archivo/sigma/SIGMA_CASES.md`](archivo/sigma/SIGMA_CASES.md), no tiene conjunto
 > negativo y no reemplaza las predicciones de
 > [`SIGMA_BENCHMARK.md`](SIGMA_BENCHMARK.md).
 
@@ -65,7 +65,7 @@ primaria es `(genome_id, contig, pos, strand, sigma)`.
 - **No es un benchmark de mecanismos.** No tiene columna `case` ni
   `mechanism`. No distingue activador clase I/II, MerR, represor estérico,
   looping ni anti-activación. Para eso ver
-  [`SIGMA_CASES.md`](SIGMA_CASES.md).
+  [`archivo/sigma/SIGMA_CASES.md`](archivo/sigma/SIGMA_CASES.md).
 - **No es un conjunto negativo.** La ausencia de una fila no significa que no
   haya promotor; solo que la fuente no tiene una etiqueta evaluable.
 - **No es el universo de TSS.** Solo incluye TSS con sigma etiquetado,
@@ -206,7 +206,7 @@ No se convierten en negativos: son **no evaluables**, no ausencias.
 
 ## 5. Diferencias con `SIGMA_CASES`
 
-| | `SIGMA_CASES.md` | Este gold |
+| | `archivo/sigma/SIGMA_CASES.md` | Este gold |
 |---|---|---|
 | Unidad | mecanismo regulatorio | TSS–sigma |
 | Etiquetas | 6 casos (clase I/II, MerR, estérico, looping, anti-activación) | 6 tipos de sigma |
@@ -215,7 +215,7 @@ No se convierten en negativos: son **no evaluables**, no ausencias.
 | ¿Sirve para evaluar sigma? | no | sí |
 | ¿Tiene negativos? | no | no |
 
-`SIGMA_CASES.md` concluye que **no hay rendimiento por caso** porque faltan
+`archivo/sigma/SIGMA_CASES.md` concluye que **no hay rendimiento por caso** porque faltan
 etiquetas de mecanismo y detectores. Este gold **no cambia esa conclusión**:
 solo aporta un denominador TSS-level para el **tipo de sigma**.
 
@@ -356,7 +356,7 @@ validador y tests.
    la etiqueta de RegulonDB/DBTBS. No se reconciliaron fuentes externas.
 9. **El mapeo de *B. subtilis* es a equivalentes PWM**, no una afirmación de
    que la nomenclatura de factores sea idéntica entre especies.
-10. **No responde a los 6 casos.** Ver [`SIGMA_CASES.md`](SIGMA_CASES.md).
+10. **No responde a los 6 casos.** Ver [`archivo/sigma/SIGMA_CASES.md`](archivo/sigma/SIGMA_CASES.md).
 
 ---
 
@@ -372,3 +372,7 @@ validador y tests.
 El gold no descarga nada. Las licencias y condiciones de las fuentes están en
 [`DATA_NOTICE.md`](../DATA_NOTICE.md) y
 [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md).
+
+---
+
+_Última modificación: 2026-11-26._

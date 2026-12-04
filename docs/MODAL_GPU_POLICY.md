@@ -42,3 +42,7 @@ Un agente que use Modal **debe anunciarlo** y **cerrar todo lo que abrió**.
 - `modal_esmfold.py` tiene `max_containers=1`, `timeout=1800`.
 - No se ha ejecutado: falta `modal token new`.
 - GPUs activas de este agente: **0**.
+
+---
+
+_Última modificación: 2026-11-21._

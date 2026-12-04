@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" role="img" aria-label="Sub-ventana regulatoria del loop">
+<title>Sub-ventana regulatoria del loop</title>
+<desc>Esquema de promotor/RNAP, operadores, represor y loop. No es una simulación 3D.</desc>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Sub-ventana: lacO1–lacO2 · interpretación regulatoria</text>
+<text x="18" y="42" font-size="9" fill="#6b7280">lacO1 366323–366343 · lacO2 365922–365942 · 401 pb · 68.6° · no_evidence · literatura</text>
+<line x1="56" y1="270" x2="616" y2="270" stroke="#9ca3af" stroke-width="2"/>
+<rect x="519.4" y="260" width="64.4" height="20" rx="4" fill="#86efac" opacity="0.55" stroke="#15803d" stroke-width="1.2"/>
+<line x1="530.2" y1="234" x2="530.2" y2="286" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+<text x="530.2" y="228" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="530.2" y1="300" x2="460.2" y2="300" stroke="#dc2626" stroke-width="1.2"/>
+<path d="M 460.2 300 l 7 -4 l 0 8 Z" fill="#dc2626"/>
+<text x="495.2" y="314" font-size="8" text-anchor="middle" fill="#dc2626">transcripción</text>
+<rect x="56.0" y="324" width="432.3" height="10" rx="2" fill="#93c5fd" opacity="0.65"/>
+<text x="272.2" y="348" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="508.4" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="518.4" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO1</text>
+<rect x="78.2" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="88.2" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO2</text>
+<path d="M 518.4 270 C 540.4 210.0 225.3 230.0 217.3 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 88.2 270 C 66.2 210.0 381.3 230.0 389.3 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="303.3" cy="120.0" rx="86.0" ry="64.0" fill="#1d4ed8" opacity="0.10" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="303.3" y="70.0" font-size="9" text-anchor="middle" fill="#1d4ed8">loop (esquema)</text>
+<rect x="503.4" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<rect x="73.2" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<text x="303.3" y="158.0" font-size="8" text-anchor="middle" fill="#6d28d9">LacI (represor)</text>
+<path d="M 518.4 228.0 Q 303.3 200.0 551.6 258.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="535.0" y="206" font-size="8" text-anchor="middle" fill="#dc2626">bloquea RNAP (esquema)</text>
+<text x="551.6" y="274" font-size="8" text-anchor="middle" fill="#14532d">RNAP/P</text>
+<rect x="18" y="377" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="32" y="386" font-size="8" fill="#374151">RNAP/P (aprox.)</text>
+<rect x="163" y="377" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="177" y="386" font-size="8" fill="#374151">operador/loop</text>
+<rect x="308" y="377" width="10" height="10" rx="2" fill="#6d28d9"/>
+<text x="322" y="386" font-size="8" fill="#374151">represor</text>
+<rect x="453" y="377" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="467" y="386" font-size="8" fill="#374151">TSS/transcripción</text>
+<text x="18" y="398" font-size="8" fill="#6b7280">Horizontal = distancia genómica; vertical arbitraria. No es una simulación 3D.</text>
+<text x="18" y="410" font-size="8" fill="#6b7280">O1 verificado; O2/O3 y promotor aproximados; no se calcula la longitud física del loop.</text>
+</svg>

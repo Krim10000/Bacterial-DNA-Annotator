@@ -234,3 +234,7 @@ par. Es una representación 2D de la estructura secundaria, no un layout 3D.
 - pares largos se elevan más;
 - si la estructura no es válida o es demasiado larga, devuelve `""`;
 - la GUI lo muestra junto al dot-bracket.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -30,3 +30,7 @@ python tools/benchmark_layers.py
 
 Un benchmark interno no es una métrica de producción. Para afirmar precisión
 hace falta un holdout externo y, para función/estructura, verdad experimental.
+
+---
+
+_Última modificación: 2026-11-25._

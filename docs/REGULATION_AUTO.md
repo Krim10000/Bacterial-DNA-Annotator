@@ -45,3 +45,7 @@ reguladores ni promotores internos.
 Los 400 tienen operones/promotores precalculados. El pipeline nuevo ahora genera
 una versión por reglas; no sustituye los datos precalculados ni el benchmark
 experimental.
+
+---
+
+_Última modificación: 2026-11-25._

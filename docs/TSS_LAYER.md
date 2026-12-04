@@ -443,3 +443,7 @@ TSV vacío. `end` puede estar vacío cuando la fuente no trae intervalo.
   escribe solo si la tabla local tiene posiciones.
 - `available`/`partial` describen la existencia de la tabla, no que el TSS sea
   un promotor funcional ni que el TTS termine el transcrito del gen vecino.
+
+---
+
+_Última modificación: 2026-11-25._

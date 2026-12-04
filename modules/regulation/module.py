@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -15,6 +16,10 @@ def _status(data_root: Path):
                                 "Genera con `bash run_pipeline.sh components`."))
 
 
+@credit("SRC:regulondb", "SRC:dbtbs", "SRC:bsgatlas", role="curaduría regulatoria")
+@credit("SRC:viennarna", role="horquillas de terminación")
+@credit("SRC:diamond", "SRC:hmmer", "SRC:pfam", role="dominios y homología")
+@credit("SRC:rhea", role="reacciones")
 def _run(ctx: RunContext, genome: str) -> ModuleResult:
     from browser import load_tables, load_transcription
 
@@ -55,6 +60,8 @@ MODULE = Module(
     summary="Agrupa genes en operones, anota promotores y cruza TSS/TTS.",
     order=30,
     category="regulación",
+    scope="species",
+    modes=('species',),
     options=(
         Option("rules", "Operones por reglas deterministas", "bool", True,
                help="Fronteras por TSS, promotor y horquilla; no usa modelo."),
@@ -65,9 +72,12 @@ MODULE = Module(
         Option("tss_tts", "Fronteras TSS/TTS", "bool", True,
                help="Curación y alto rendimiento; el dato manda sobre la regla."),
     ),
-    docs="docs/L2_INTERFACE.md",
+    docs="modules/regulation/README.md",
     input_kind="genome",
     run_label="Resumir regulación",
+    consumes=("genome",),
+    produces=("genes", "operons", "operon_genes", "promoters"),
+    deliverable="operons",
     run_fn=_run,
     selftest_fn=_selftest,
     status_fn=_status,

@@ -15,14 +15,30 @@ from .base import Module, ModuleStatus
 
 PACKAGE = __name__.rsplit(".", 1)[0]
 
+#: Paquetes aislados a propósito: no se importan, no aparecen como
+#: ``broken:*`` y no forman parte del contrato hasta que se reparen. El motivo
+#: se documenta en ``docs/MODULE_QUARANTINE.md``.
+QUARANTINED: dict[str, str] = {
+    "dna_loop_discovery": (
+        "módulo en construcción sin module.py; aislado del contrato y del "
+        "DAG (ver docs/MODULE_QUARANTINE.md)"),
+}
+
 
 @lru_cache(maxsize=1)
 def discover() -> tuple[Module, ...]:
-    """Importa y ordena todos los módulos disponibles."""
+    """Importa y ordena todos los módulos disponibles.
+
+    Solo se consideran paquetes: un módulo es ``modules/<id>/module.py``. Los
+    helpers de ``modules/*.py`` (``base``, ``registry``, ``store``…) no son
+    módulos de la GUI y no deben registrarse como rotos.
+    """
     found: dict[str, Module] = {}
     package = importlib.import_module(PACKAGE)
     for info in pkgutil.iter_modules(package.__path__):
-        if info.name.startswith("_") or info.name in {"base", "registry"}:
+        if not info.ispkg:
+            continue
+        if info.name in QUARANTINED:
             continue
         try:
             mod = importlib.import_module(f"{PACKAGE}.{info.name}.module")
@@ -43,6 +59,11 @@ def discover() -> tuple[Module, ...]:
             raise RuntimeError(f"id de módulo duplicado: {spec.id}")
         found[spec.id] = spec
     return tuple(sorted(found.values(), key=lambda m: (m.order, m.name)))
+
+
+def quarantined() -> dict[str, str]:
+    """Paquetes aislados y el motivo; para docs y diagnóstico."""
+    return dict(QUARANTINED)
 
 
 def get(module_id: str) -> Module | None:

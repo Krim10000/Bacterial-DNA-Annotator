@@ -10,7 +10,7 @@
 > **Qué no hace:** no confirma experimentalmente nada. `sospecha_fuerte` es una
 > hipótesis priorizada, no un hecho.
 >
-> **Agrupación entre especies:** [`SIGMA_GROUPS.md`](SIGMA_GROUPS.md).
+> **Agrupación entre especies:** [`archivo/sigma/SIGMA_GROUPS.md`](archivo/sigma/SIGMA_GROUPS.md).
 
 ---
 
@@ -283,15 +283,19 @@ Eso es intencional: el PWM solo no basta para distinguir σ70 de σ38/σ24. Los
 En el inventario, **2.135 de 5.993** factores son contables; **3.765** son
 `sigma_unresolved`. Los 2.432 grupos ortólogos (663 contables) y las 213 expansiones permiten
 comparar especies sin confundir genes, grupos y fragmentos. Ver
-[`SIGMA_GROUPS.md`](SIGMA_GROUPS.md).
+[`archivo/sigma/SIGMA_GROUPS.md`](archivo/sigma/SIGMA_GROUPS.md).
 
 ---
 
 ## 8.2 Validación K-12 y B. subtilis
 
-> Evaluación fina por capas: [`SIGMA_LAYERED_EVAL.md`](SIGMA_LAYERED_EVAL.md).
-> Combinaciones de features: [`SIGMA_FEATURE_COMBINATIONS.md`](SIGMA_FEATURE_COMBINATIONS.md).
-> Rutas metabólicas como prior: [`SIGMA_PATHWAY_PRIOR.md`](SIGMA_PATHWAY_PRIOR.md).
+> Evaluación fina por capas: [`archivo/sigma/SIGMA_LAYERED_EVAL.md`](archivo/sigma/SIGMA_LAYERED_EVAL.md).
+> Combinaciones de features: [`archivo/sigma/SIGMA_FEATURE_COMBINATIONS.md`](archivo/sigma/SIGMA_FEATURE_COMBINATIONS.md).
+> Rutas metabólicas como prior: [`archivo/sigma/SIGMA_PATHWAY_PRIOR.md`](archivo/sigma/SIGMA_PATHWAY_PRIOR.md).
+> Iteración 2: [`archivo/sigma/SIGMA_ITERATION2.md`](archivo/sigma/SIGMA_ITERATION2.md).
+> Cierre del set: [`SIGMA_SET.md`](SIGMA_SET.md) · siguiente etapa: [`archivo/sigma/SIGMA_NEXT_STAGE.md`](archivo/sigma/SIGMA_NEXT_STAGE.md).
+> Módulos funcionales: [`archivo/sigma/SIGMA_MODULES.md`](archivo/sigma/SIGMA_MODULES.md).
+> Dossier de validación: [`archivo/sigma/SIGMA_VALIDATION.md`](archivo/sigma/SIGMA_VALIDATION.md).
 
 Resultado real del benchmark TSS-level ([`SIGMA_BENCHMARK.md`](SIGMA_BENCHMARK.md)):
 
@@ -372,3 +376,7 @@ Con los sigmas marcados, la siguiente etapa puede:
 **El módulo no “decide” el sigma: enumera promotores, puntúa cada arquitectura,
 compite entre sigmas y publica la evidencia con confianza. Donde no alcanza,
 dice `ambiguous` o `unresolved` en vez de inventar.**
+
+---
+
+_Última modificación: 2026-11-26._

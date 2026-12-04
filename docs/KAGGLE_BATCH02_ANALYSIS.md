@@ -96,3 +96,7 @@ Son PPE family; no usar para conclusiones fuertes.
 - Predominan transportadores, RNA metiltransferasas y proteínas PPE.
 - Q8FCN5 es el caso más claro: MFS transporter con 93% de identidad.
 - Siguen siendo hipótesis, no funciones confirmadas.
+
+---
+
+_Última modificación: 2026-11-23._

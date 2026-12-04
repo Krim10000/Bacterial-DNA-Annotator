@@ -149,3 +149,7 @@ herramientas externas que reportar honestamente en este entorno.
 
 Las pruebas usan GFF sintéticos, binarios ausentes y un subproceso local de
 Python para verificar tiempo/RSS. No usan red ni ejecutan bakta/prokka/dfast.
+
+---
+
+_Última modificación: 2026-11-25._

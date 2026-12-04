@@ -119,3 +119,7 @@ raw_html.tar.gz
 ```
 
 El HTML crudo se conserva comprimido; la tabla activa queda sin comprimir.
+
+---
+
+_Última modificación: 2026-11-27._

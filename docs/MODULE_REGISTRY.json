@@ -1,0 +1,4050 @@
+{
+  "n_modules": 90,
+  "n_artifacts": 68,
+  "n_contract_complete": 90,
+  "n_with_credits": 73,
+  "n_unregistered_artifacts": 83,
+  "modules": [
+    {
+      "id": "annotation",
+      "name": "Anotación de FASTA",
+      "order": 10,
+      "category": "anotación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "fasta",
+      "consumes": [
+        "genome"
+      ],
+      "produces": [
+        "genome_annotation",
+        "proteins",
+        "functional_annotation"
+      ],
+      "deliverable": "genome_annotation",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:barrnap",
+          "SRC:esm2",
+          "SRC:infernal",
+          "SRC:pyrodigal",
+          "SRC:rfam",
+          "SRC:trnascan",
+          "SRC:ncbi",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "rrna",
+      "name": "ARN ribosómico (rRNA)",
+      "order": 11,
+      "category": "anotación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "fasta",
+      "consumes": [
+        "genome",
+        "rfam_rrna_model"
+      ],
+      "produces": [
+        "rrna_features"
+      ],
+      "deliverable": "rrna_features",
+      "missing_produced_artifacts": [
+        "rrna_features"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:barrnap",
+          "SRC:infernal",
+          "SRC:rfam",
+          "SRC:ncbi",
+          "SRC:pyrodigal"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "oric",
+      "name": "Origen de replicación (oriC)",
+      "order": 15,
+      "category": "genómica",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "fasta",
+      "consumes": [
+        "genome",
+        "orca_model"
+      ],
+      "produces": [
+        "oric_prediction"
+      ],
+      "deliverable": "oric_prediction",
+      "missing_produced_artifacts": [
+        "oric_prediction"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:doric",
+          "SRC:orca",
+          "SRC:pyrodigal",
+          "SRC:ncbi"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "metabolism",
+      "name": "Red metabólica y brechas",
+      "order": 20,
+      "category": "metabolismo",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "proteins",
+      "consumes": [
+        "proteins",
+        "swissprot_db",
+        "rhea_panel"
+      ],
+      "produces": [
+        "gaps",
+        "metabolism_network"
+      ],
+      "deliverable": "metabolism_network",
+      "missing_produced_artifacts": [
+        "metabolism_network"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:chebi",
+          "SRC:diamond",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:rhea",
+          "SRC:uniprot",
+          "SRC:gapmind",
+          "SRC:gapseq"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "evidence",
+      "name": "Evidencia de brechas",
+      "order": 21,
+      "category": "metabolismo",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0",
+      "input_kind": null,
+      "consumes": [
+        "gap_evidence"
+      ],
+      "produces": [
+        "evidence_summary"
+      ],
+      "deliverable": "evidence_summary",
+      "missing_produced_artifacts": [
+        "evidence_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 6,
+        "sources": [
+          "SRC:diamond",
+          "SRC:hmmer",
+          "SRC:ncbi",
+          "SRC:pfam",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "gap_evidence",
+      "name": "Evidencia de brechas",
+      "order": 22,
+      "category": "metabolismo",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "gaps",
+        "proteins",
+        "pfam_panel"
+      ],
+      "produces": [
+        "gap_evidence"
+      ],
+      "deliverable": "gap_evidence",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "metabolic_edges",
+      "name": "Aristas metabólicas",
+      "order": 23,
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "modes": [
+        "catalog",
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "rhea_panel"
+      ],
+      "produces": [
+        "metabolic_edges"
+      ],
+      "deliverable": "metabolic_edges",
+      "missing_produced_artifacts": [
+        "metabolic_edges"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:chebi",
+          "SRC:ncbi",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "protein_cost",
+      "name": "Coste de aminoácidos",
+      "order": 25,
+      "category": "genómica",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins"
+      ],
+      "produces": [
+        "protein_cost_grid"
+      ],
+      "deliverable": "protein_cost_grid",
+      "missing_produced_artifacts": [
+        "protein_cost_grid"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:akashi-gojobori-2002",
+          "SRC:ncbi",
+          "SRC:pyrodigal"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "tf_candidates",
+      "name": "Proteínas reguladoras candidatas (TF)",
+      "order": 27,
+      "category": "regulación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins",
+        "genes",
+        "operons",
+        "sigma_promoters",
+        "functional_annotation",
+        "complexes",
+        "tf_panel"
+      ],
+      "produces": [
+        "tf_candidates"
+      ],
+      "deliverable": "tf_candidates",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 7,
+        "sources": [
+          "SRC:diamond",
+          "SRC:foldseek",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "protein_class",
+      "name": "Clases de proteína",
+      "order": 28,
+      "category": "anotación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "protein_class_table"
+      ],
+      "produces": [
+        "protein_class_table"
+      ],
+      "deliverable": "protein_class_table",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:go",
+          "SRC:goa",
+          "SRC:pfam",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "catalog_protein_classifier",
+      "name": "Clasificador de proteínas del catálogo",
+      "order": 29,
+      "category": "anotación",
+      "scope": "catalog",
+      "modes": [
+        "catalog",
+        "benchmark"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "genes",
+        "tf_candidates",
+        "functional_annotation"
+      ],
+      "produces": [
+        "catalog_protein_class_labels"
+      ],
+      "deliverable": "catalog_protein_class_labels",
+      "missing_produced_artifacts": [
+        "catalog_protein_class_labels"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:diamond",
+          "SRC:go",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "ncrna_go",
+      "name": "GO ARN",
+      "order": 29,
+      "category": "anotación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genome_annotation",
+        "genes",
+        "go_ontology",
+        "go_rfam2go"
+      ],
+      "produces": [
+        "ncrna_go"
+      ],
+      "deliverable": "ncrna_go",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:go",
+          "SRC:goa",
+          "SRC:infernal",
+          "SRC:rfam",
+          "SRC:trnascan"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "regulation",
+      "name": "Regulación y operones",
+      "order": 30,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genome"
+      ],
+      "produces": [
+        "genes",
+        "operons",
+        "operon_genes",
+        "promoters"
+      ],
+      "deliverable": "operons",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:bsgatlas",
+          "SRC:dbtbs",
+          "SRC:diamond",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:regulondb",
+          "SRC:rhea",
+          "SRC:viennarna"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "go_mf_cc",
+      "name": "GO MF/CC",
+      "order": 31,
+      "category": "anotación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "go_mf_cc_index"
+      ],
+      "produces": [
+        "go_mf_cc"
+      ],
+      "deliverable": "go_mf_cc",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:go",
+          "SRC:goa",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "labels",
+      "name": "Etiquetas de proceso",
+      "order": 32,
+      "category": "anotación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons",
+        "labels_external"
+      ],
+      "produces": [
+        "labels"
+      ],
+      "deliverable": "labels",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 6,
+        "sources": [
+          "SRC:go",
+          "SRC:goa",
+          "SRC:kegg",
+          "SRC:rhea",
+          "SRC:uniprot",
+          "SRC:pfam"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "go_bp",
+      "name": "GO BP",
+      "order": 33,
+      "category": "anotación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "go_mf_cc",
+        "go_ontology"
+      ],
+      "produces": [
+        "go_bp"
+      ],
+      "deliverable": "go_bp",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 2,
+        "sources": [
+          "SRC:go",
+          "SRC:goa"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "regulon",
+      "name": "Aristas TF→operón",
+      "order": 34,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "genes"
+      ],
+      "produces": [
+        "regulon"
+      ],
+      "deliverable": "regulon",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:regulondb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "sigma",
+      "name": "Factores sigma y promotores",
+      "order": 35,
+      "category": "regulación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons",
+        "promoters",
+        "labels",
+        "regulondb_pwms",
+        "expression",
+        "dbtbs_pwms"
+      ],
+      "produces": [
+        "sigma_promoters",
+        "sigma_factors"
+      ],
+      "deliverable": "sigma_promoters",
+      "missing_produced_artifacts": [
+        "sigma_factors"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:dbtbs",
+          "SRC:diamond",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:regulondb",
+          "SRC:bsgatlas",
+          "SRC:meme_suite",
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "esmfold_queue",
+      "name": "Cola de plegado ESMFold",
+      "order": 36,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "targets_unchar"
+      ],
+      "produces": [
+        "esmfold_queue"
+      ],
+      "deliverable": "esmfold_queue",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:afdb",
+          "SRC:esmfold",
+          "SRC:pdb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "go_orthology",
+      "name": "GO por ortología",
+      "order": 36,
+      "category": "anotación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins",
+        "go_mf_cc_index"
+      ],
+      "produces": [
+        "go_orthology"
+      ],
+      "deliverable": "go_orthology",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:diamond",
+          "SRC:go",
+          "SRC:goa",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "sigma_general",
+      "name": "Promotores sigma y sitios TF",
+      "order": 36,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.3.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons",
+        "regulondb_pwms",
+        "tf_panel"
+      ],
+      "produces": [
+        "promoter_candidates",
+        "tfbs_candidates",
+        "convergence"
+      ],
+      "deliverable": "convergence",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:meme_suite",
+          "SRC:regulondb",
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_curated",
+      "name": "Efectores TF curados",
+      "order": 37,
+      "category": "regulación",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "0.1.0",
+      "input_kind": null,
+      "consumes": [
+        "regulondb_gt",
+        "prodoric_effectors"
+      ],
+      "produces": [
+        "effector_curated"
+      ],
+      "deliverable": "effector_curated",
+      "missing_produced_artifacts": [
+        "effector_curated"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 2,
+        "sources": [
+          "SRC:prodoric",
+          "SRC:regulondb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "esmfold_results",
+      "name": "Resultados ESMFold",
+      "order": 37,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "esmfold_queue"
+      ],
+      "produces": [
+        "esmfold_catalog",
+        "esmfold_pending"
+      ],
+      "deliverable": "esmfold_catalog",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:afdb",
+          "SRC:esmfold",
+          "SRC:pdb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "sigma_pwm_learning",
+      "name": "PWMs de novo por especie",
+      "order": 37,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "promoter_candidates",
+        "sigma_factors",
+        "regulondb_pwms"
+      ],
+      "produces": [
+        "learned_pwms"
+      ],
+      "deliverable": "learned_pwms",
+      "missing_produced_artifacts": [
+        "learned_pwms"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 2,
+        "sources": [
+          "SRC:regulondb",
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_orthology",
+      "name": "Efectores TF por ortología",
+      "order": 38,
+      "category": "regulación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "tf_candidates",
+        "prodoric_effectors"
+      ],
+      "produces": [
+        "tf_effector_orthology"
+      ],
+      "deliverable": "tf_effector_orthology",
+      "missing_produced_artifacts": [
+        "tf_effector_orthology"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:diamond",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:prodoric",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "structure_catalog",
+      "name": "Catálogo de estructuras",
+      "order": 38,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "pdb_panel"
+      ],
+      "produces": [
+        "structure_catalog"
+      ],
+      "deliverable": "structure_catalog",
+      "missing_produced_artifacts": [
+        "structure_catalog"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:afdb",
+          "SRC:pdb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_context",
+      "name": "Contexto de efectores",
+      "order": 39,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "regulon",
+        "operon_genes",
+        "genes",
+        "curated_pathways",
+        "target_catalog"
+      ],
+      "produces": [
+        "tf_effector_context"
+      ],
+      "deliverable": "tf_effector_context",
+      "missing_produced_artifacts": [
+        "tf_effector_context"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:kegg",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "next_analysis",
+      "name": "Análisis posterior recomendado",
+      "order": 39,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "esmfold_catalog",
+        "metal_candidates_v3"
+      ],
+      "produces": [
+        "analysis_recommendations"
+      ],
+      "deliverable": "analysis_recommendations",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:esmfold"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pocket_catalog",
+      "name": "Catálogo de pockets K-12",
+      "order": 39,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "pockets"
+      ],
+      "produces": [
+        "pocket_catalog"
+      ],
+      "deliverable": "pocket_catalog",
+      "missing_produced_artifacts": [
+        "pocket_catalog"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 2,
+        "sources": [
+          "SRC:fpocket",
+          "SRC:p2rank"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "structure_fetch",
+      "name": "Descargar estructuras AFDB",
+      "order": 39,
+      "category": "estructura",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "tf_candidates"
+      ],
+      "produces": [
+        "structures"
+      ],
+      "deliverable": "structures",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:afdb",
+          "SRC:pdb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_consensus",
+      "name": "Consenso de efectores",
+      "order": 40,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "effector_curated",
+        "tf_effector_orthology",
+        "tf_effector_context",
+        "tf_effector_structure",
+        "regulon"
+      ],
+      "produces": [
+        "effector_consensus"
+      ],
+      "deliverable": "effector_consensus",
+      "missing_produced_artifacts": [
+        "effector_consensus"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:kegg",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "structure",
+      "name": "Estructura y filtros",
+      "order": 40,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0",
+      "input_kind": null,
+      "consumes": [
+        "target_map",
+        "structure_filters"
+      ],
+      "produces": [
+        "structure_summary"
+      ],
+      "deliverable": "structure_summary",
+      "missing_produced_artifacts": [
+        "structure_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 10,
+        "sources": [
+          "SRC:afdb",
+          "SRC:alphafill",
+          "SRC:enzymm",
+          "SRC:esmfold",
+          "SRC:foldseek",
+          "SRC:m-csa",
+          "SRC:p2rank",
+          "SRC:pdb",
+          "SRC:uniprot",
+          "SRC:hmmer"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_uniprot",
+      "name": "Evidencia UniProt/GO de efectores",
+      "order": 41,
+      "category": "regulación",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "tf_candidates",
+        "uniprot_effectors"
+      ],
+      "produces": [
+        "effector_uniprot"
+      ],
+      "deliverable": "effector_uniprot",
+      "missing_produced_artifacts": [
+        "effector_uniprot"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:diamond",
+          "SRC:go",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pockets",
+      "name": "Bolsillos (P2Rank/fpocket)",
+      "order": 41,
+      "category": "estructura",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "structure",
+      "consumes": [
+        "structures"
+      ],
+      "produces": [
+        "pockets"
+      ],
+      "deliverable": "pockets",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:fpocket",
+          "SRC:p2rank",
+          "SRC:pdb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "sign_normalization",
+      "name": "Normalización de signos",
+      "order": 41,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "regulon",
+        "effector_consensus",
+        "tf_ligand_evidence",
+        "functional_prior",
+        "chebi_names"
+      ],
+      "produces": [
+        "sign_normalization"
+      ],
+      "deliverable": "sign_normalization",
+      "missing_produced_artifacts": [
+        "sign_normalization"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:chebi",
+          "SRC:go",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_regprecise",
+      "name": "Efectores curados de RegPrecise",
+      "order": 42,
+      "category": "regulación",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "0.1.0",
+      "input_kind": null,
+      "consumes": [
+        "regprecise_effectors"
+      ],
+      "produces": [
+        "effector_regprecise"
+      ],
+      "deliverable": "effector_regprecise",
+      "missing_produced_artifacts": [
+        "effector_regprecise"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:regprecise"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pocket_metals",
+      "name": "Metales en bolsillos",
+      "order": 42,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "catalog",
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pockets",
+        "metal_evidence"
+      ],
+      "produces": [
+        "pocket_metal_labels"
+      ],
+      "deliverable": "pocket_metal_labels",
+      "missing_produced_artifacts": [
+        "pocket_metal_labels"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:biolip3",
+          "SRC:biometall",
+          "SRC:lmetalsite",
+          "SRC:metalpdb",
+          "SRC:mib2",
+          "SRC:p2rank",
+          "SRC:uniprot",
+          "SRC:m-csa"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pocket_pipeline",
+      "name": "Pipeline de bolsillos (productor base)",
+      "order": 42,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "structures",
+        "pdb_panel"
+      ],
+      "produces": [
+        "pockets",
+        "pocket_catalysis",
+        "allostery_prior",
+        "pocket_allosteric_allopred",
+        "allosteric_consensus",
+        "pocket_multievidence",
+        "pocket_metal_v3"
+      ],
+      "deliverable": "pockets",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 12,
+        "sources": [
+          "SRC:allopred",
+          "SRC:alphafill",
+          "SRC:biolip3",
+          "SRC:biometall",
+          "SRC:enzymm",
+          "SRC:fpocket",
+          "SRC:lmetalsite",
+          "SRC:m-csa",
+          "SRC:metalpdb",
+          "SRC:p2rank",
+          "SRC:passer",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pocket_allostery",
+      "name": "Alostería en bolsillos",
+      "order": 43,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "catalog",
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pockets",
+        "allostery_prior",
+        "pocket_allosteric_allopred",
+        "allosteric_consensus"
+      ],
+      "produces": [
+        "pocket_allostery_labels"
+      ],
+      "deliverable": "pocket_allostery_labels",
+      "missing_produced_artifacts": [
+        "pocket_allostery_labels"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:allopred",
+          "SRC:asd",
+          "SRC:fpocket",
+          "SRC:p2rank",
+          "SRC:passer"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "metal_regulatory_elements",
+      "name": "Elementos reguladores de metal",
+      "order": 44,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "genes",
+        "operon_genes",
+        "regulon",
+        "tf_candidates"
+      ],
+      "produces": [
+        "metal_tfbs_candidates",
+        "metal_effector_candidates"
+      ],
+      "deliverable": "metal_tfbs_candidates",
+      "missing_produced_artifacts": [
+        "metal_tfbs_candidates",
+        "metal_effector_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:biolip3",
+          "SRC:metalpdb",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "pocket_evidence",
+      "name": "Evidencia de bolsillos",
+      "order": 44,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "pockets",
+        "pocket_catalysis",
+        "metal_evidence",
+        "allostery_prior",
+        "structure_identity",
+        "pocket_lmetalsite"
+      ],
+      "produces": [
+        "pocket_multievidence",
+        "pocket_metal_v3"
+      ],
+      "deliverable": "pocket_multievidence",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 7,
+        "sources": [
+          "SRC:allopred",
+          "SRC:biolip3",
+          "SRC:lmetalsite",
+          "SRC:m-csa",
+          "SRC:metalpdb",
+          "SRC:p2rank",
+          "SRC:passer"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "complexes",
+      "name": "Complejos proteicos",
+      "order": 45,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genome"
+      ],
+      "produces": [
+        "complexes"
+      ],
+      "deliverable": "complexes",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:complexportal",
+          "SRC:foldseek",
+          "SRC:pdb",
+          "SRC:string",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "condition_edges",
+      "name": "Aristas condición → TF",
+      "order": 45,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "regulon",
+        "tf_candidates",
+        "effector_consensus",
+        "transport_inference"
+      ],
+      "produces": [
+        "condition_edges"
+      ],
+      "deliverable": "condition_edges",
+      "missing_produced_artifacts": [
+        "condition_edges"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "effector_structure",
+      "name": "Estructura de efectores",
+      "order": 45,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.2.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pockets",
+        "metal_evidence",
+        "structure_identity",
+        "tf_candidates"
+      ],
+      "produces": [
+        "tf_effector_structure"
+      ],
+      "deliverable": "tf_effector_structure",
+      "missing_produced_artifacts": [
+        "tf_effector_structure"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 10,
+        "sources": [
+          "SRC:alphafill",
+          "SRC:biolip3",
+          "SRC:biometall",
+          "SRC:enzymm",
+          "SRC:foldseek",
+          "SRC:fpocket",
+          "SRC:lmetalsite",
+          "SRC:metalpdb",
+          "SRC:p2rank",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "gap_target",
+      "name": "Gen diana por brecha",
+      "order": 45,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "gaps",
+        "gap_evidence",
+        "proteins"
+      ],
+      "produces": [
+        "gap_target"
+      ],
+      "deliverable": "gap_target",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "prodoric_pwms",
+      "name": "PWMs PRODORIC por especie",
+      "order": 46,
+      "category": "regulación",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0.0",
+      "input_kind": null,
+      "consumes": [
+        "genes",
+        "tf_candidates"
+      ],
+      "produces": [
+        "prodoric_pwms"
+      ],
+      "deliverable": "prodoric_pwms",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:prodoric"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "substrate_scan",
+      "name": "Sustratos candidatos de proteasas",
+      "order": 46,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pocket_catalysis",
+        "candidate_decision_matrix"
+      ],
+      "produces": [
+        "substrate_scan"
+      ],
+      "deliverable": "substrate_scan",
+      "missing_produced_artifacts": [
+        "substrate_scan"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "tf_ligand_evidence",
+      "name": "Evidencia de ligando TF",
+      "order": 46,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pockets",
+        "metal_evidence",
+        "structure_identity",
+        "tf_candidates",
+        "genes",
+        "tf_effector_structure",
+        "effector_consensus"
+      ],
+      "produces": [
+        "tf_ligand_evidence"
+      ],
+      "deliverable": "tf_ligand_evidence",
+      "missing_produced_artifacts": [
+        "tf_ligand_evidence"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 12,
+        "sources": [
+          "SRC:alphafill",
+          "SRC:biolip3",
+          "SRC:biometall",
+          "SRC:enzymm",
+          "SRC:foldseek",
+          "SRC:fpocket",
+          "SRC:lmetalsite",
+          "SRC:metalpdb",
+          "SRC:p2rank",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "de_novo_tfbs",
+      "name": "Motivos de novo por promotor",
+      "order": 47,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "promoter_candidates"
+      ],
+      "produces": [
+        "de_novo_tfbs"
+      ],
+      "deliverable": "de_novo_tfbs",
+      "missing_produced_artifacts": [
+        "de_novo_tfbs"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "gap_context",
+      "name": "Contexto de brechas",
+      "order": 47,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "gap_target",
+        "operons",
+        "complexes"
+      ],
+      "produces": [
+        "gap_context_table"
+      ],
+      "deliverable": "gap_context_table",
+      "missing_produced_artifacts": [
+        "gap_context_table"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:diamond",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "holo_ligand_evidence",
+      "name": "Evidencia de ligando holo",
+      "order": 47,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "tf_candidates",
+        "genes",
+        "structures",
+        "tf_ligand_evidence",
+        "ligand_names"
+      ],
+      "produces": [
+        "holo_ligand_evidence"
+      ],
+      "deliverable": "holo_ligand_evidence",
+      "missing_produced_artifacts": [
+        "holo_ligand_evidence"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:afdb",
+          "SRC:chebi",
+          "SRC:pdb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "soft_evidence_consensus",
+      "name": "Consenso de evidencia suave",
+      "order": 47,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "transport_inference",
+        "motif_tf_assignment",
+        "tf_ligand_evidence",
+        "holo_ligand_evidence",
+        "functional_prior",
+        "sign_normalization"
+      ],
+      "produces": [
+        "soft_evidence_consensus"
+      ],
+      "deliverable": "soft_evidence_consensus",
+      "missing_produced_artifacts": [
+        "soft_evidence_consensus"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 7,
+        "sources": [
+          "SRC:go",
+          "SRC:kegg",
+          "SRC:pdb",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "substrate_search",
+      "name": "Sustratos candidatos",
+      "order": 47,
+      "category": "estructura",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins",
+        "candidate_decision_matrix"
+      ],
+      "produces": [
+        "substrate_hypotheses"
+      ],
+      "deliverable": "substrate_hypotheses",
+      "missing_produced_artifacts": [
+        "substrate_hypotheses"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "control_loops",
+      "name": "Ciclos regulatorios (no loops de ADN)",
+      "order": 48,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons",
+        "operon_genes",
+        "regulon",
+        "sigma_promoters",
+        "external_edges",
+        "regulondb_gt"
+      ],
+      "produces": [
+        "control_loops",
+        "control_edges"
+      ],
+      "deliverable": "control_loops",
+      "missing_produced_artifacts": [
+        "control_loops",
+        "control_edges"
+      ],
+      "undeclared_artifacts": [
+        "control_loops",
+        "control_edges"
+      ],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "evidence_vector_consensus",
+      "name": "Consenso vectorial con signo",
+      "order": 48,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "regulatory_cycles",
+        "effector_consensus",
+        "ligand_pathway_match",
+        "metabolic_edges",
+        "transport_inference",
+        "sign_normalization"
+      ],
+      "produces": [
+        "evidence_vector_consensus"
+      ],
+      "deliverable": "evidence_vector_consensus",
+      "missing_produced_artifacts": [
+        "evidence_vector_consensus"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 9,
+        "sources": [
+          "SRC:chebi",
+          "SRC:go",
+          "SRC:kegg",
+          "SRC:pdb",
+          "SRC:prodoric",
+          "SRC:regprecise",
+          "SRC:regulondb",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "motif_tf_assignment",
+      "name": "Asignación suave de motivos a TF",
+      "order": 48,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.2.0",
+      "input_kind": "genome",
+      "consumes": [
+        "de_novo_tfbs",
+        "promoter_candidates",
+        "tf_candidates"
+      ],
+      "produces": [
+        "motif_tf_assignment"
+      ],
+      "deliverable": "motif_tf_assignment",
+      "missing_produced_artifacts": [
+        "motif_tf_assignment"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "regulatory_network",
+      "name": "Red regulatoria canónica",
+      "order": 48,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "regulon",
+        "sigma_promoters",
+        "operons",
+        "genes",
+        "metabolic_edges",
+        "transport_edges",
+        "effector_consensus",
+        "tf_ligand_evidence"
+      ],
+      "produces": [
+        "regulatory_network"
+      ],
+      "deliverable": "regulatory_network",
+      "missing_produced_artifacts": [
+        "regulatory_network"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:chebi",
+          "SRC:dbtbs",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:rhea"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_topology",
+      "name": "Topología y arquitectura del ADN (features)",
+      "order": 49,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons"
+      ],
+      "produces": [
+        "dna_topology_features",
+        "dna_topology_candidates"
+      ],
+      "deliverable": "dna_topology_features",
+      "missing_produced_artifacts": [
+        "dna_topology_features",
+        "dna_topology_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "regulatory_cycles",
+      "name": "Ciclos regulatorios",
+      "order": 49,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.4.0",
+      "input_kind": "genome",
+      "consumes": [
+        "regulatory_network",
+        "regulon",
+        "operons",
+        "genes",
+        "sigma",
+        "effector_consensus",
+        "curated_pathways",
+        "rhea",
+        "transport",
+        "metabolic_edges",
+        "transport_edges"
+      ],
+      "produces": [
+        "regulatory_cycles",
+        "cycle_edges"
+      ],
+      "deliverable": "regulatory_cycles",
+      "missing_produced_artifacts": [
+        "regulatory_cycles",
+        "cycle_edges"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "mobile",
+      "name": "Móviles y defensa",
+      "order": 50,
+      "category": "genómica",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "mobile_typing"
+      ],
+      "produces": [
+        "mobile_summary"
+      ],
+      "deliverable": "mobile_summary",
+      "missing_produced_artifacts": [
+        "mobile_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:hmmer",
+          "SRC:ncbi",
+          "SRC:pfam"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "mobile_typing",
+      "name": "Tipado móvil",
+      "order": 51,
+      "category": "genómica",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins",
+        "pfam_panel"
+      ],
+      "produces": [
+        "mobile_typing"
+      ],
+      "deliverable": "mobile_typing",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:hmmer",
+          "SRC:ncbi",
+          "SRC:pfam"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_architectural",
+      "name": "Proteínas arquitectónicas (NAPs)",
+      "order": 52,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "genes",
+        "tf_candidates"
+      ],
+      "produces": [
+        "nap_presence",
+        "nap_context",
+        "dna_architectural_candidates"
+      ],
+      "deliverable": "nap_presence",
+      "missing_produced_artifacts": [
+        "nap_presence",
+        "nap_context",
+        "dna_architectural_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_loop",
+      "name": "Loops físicos de ADN (geometría)",
+      "order": 53,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "dna_sites"
+      ],
+      "produces": [
+        "dna_loop_sites",
+        "dna_loop_geometry",
+        "dna_loop_evidence"
+      ],
+      "deliverable": "dna_loop_sites",
+      "missing_produced_artifacts": [
+        "dna_loop_sites",
+        "dna_loop_geometry",
+        "dna_loop_evidence"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_loop_abinitio",
+      "name": "Candidatos de loops de ADN",
+      "order": 54,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.2.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "tf_candidates"
+      ],
+      "produces": [
+        "dna_loop_candidates"
+      ],
+      "deliverable": "dna_loop_candidates",
+      "missing_produced_artifacts": [
+        "dna_loop_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:treemm"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "functional_prior",
+      "name": "Prior funcional de TF",
+      "order": 54,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "tf_candidates"
+      ],
+      "produces": [
+        "functional_prior"
+      ],
+      "deliverable": "functional_prior",
+      "missing_produced_artifacts": [
+        "functional_prior"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:afdb",
+          "SRC:diamond",
+          "SRC:go",
+          "SRC:hmmer",
+          "SRC:ncbi",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_supercoiling",
+      "name": "Supercoiling y torsión del ADN",
+      "order": 55,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operons",
+        "tf_candidates",
+        "genes"
+      ],
+      "produces": [
+        "supercoiling_context"
+      ],
+      "deliverable": "supercoiling_context",
+      "missing_produced_artifacts": [
+        "supercoiling_context"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_binding_proteins",
+      "name": "Proteínas de unión al ADN",
+      "order": 56,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "tf_candidates",
+        "sigma_factors"
+      ],
+      "produces": [
+        "dna_binding_proteins"
+      ],
+      "deliverable": "dna_binding_proteins",
+      "missing_produced_artifacts": [
+        "dna_binding_proteins"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 7,
+        "sources": [
+          "SRC:dbtbs",
+          "SRC:diamond",
+          "SRC:go",
+          "SRC:hmmer",
+          "SRC:pdb",
+          "SRC:regulondb",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "gene_symbols",
+      "name": "Símbolos de genes desde GFF local",
+      "order": 56,
+      "category": "anotación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes"
+      ],
+      "produces": [
+        "gene_symbols"
+      ],
+      "deliverable": "gene_symbols",
+      "missing_produced_artifacts": [
+        "gene_symbols"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "ligand_pathway_match",
+      "name": "Calces ligando–vía",
+      "order": 57,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "effector_consensus",
+        "tf_ligand_evidence",
+        "metabolic_edges",
+        "regulatory_network",
+        "operon_genes",
+        "regulon"
+      ],
+      "produces": [
+        "ligand_pathway_match"
+      ],
+      "deliverable": "ligand_pathway_match",
+      "missing_produced_artifacts": [
+        "ligand_pathway_match"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:chebi",
+          "SRC:prodoric",
+          "SRC:regulondb",
+          "SRC:rhea"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "ptm_evidence",
+      "name": "Evidencia PTM de fósforo en TFs",
+      "order": 58,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "proteins",
+        "tf_candidates",
+        "labels",
+        "functional_annotation",
+        "pfam_panel"
+      ],
+      "produces": [
+        "ptm_evidence"
+      ],
+      "deliverable": "ptm_evidence",
+      "missing_produced_artifacts": [
+        "ptm_evidence"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:go",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_interface_dictionary",
+      "name": "Diccionario de interfaces proteína–ADN",
+      "order": 59,
+      "category": "estructura",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "0.1.0",
+      "input_kind": null,
+      "consumes": [
+        "structures"
+      ],
+      "produces": [
+        "dna_interface_contacts",
+        "dna_interface_kmer_dictionary"
+      ],
+      "deliverable": "dna_interface_contacts",
+      "missing_produced_artifacts": [
+        "dna_interface_contacts",
+        "dna_interface_kmer_dictionary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:pdb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "closure_audit",
+      "name": "Auditoría de cierre de lazos",
+      "order": 60,
+      "category": "regulación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "cycles",
+        "cycle_edges"
+      ],
+      "produces": [
+        "closure_audit"
+      ],
+      "deliverable": "closure_audit",
+      "missing_produced_artifacts": [
+        "closure_audit"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "dna_interface_mapping",
+      "name": "Mapeo interfaz PDB → gen/TF",
+      "order": 60,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "structures",
+        "dna_interface_contacts",
+        "proteins",
+        "genes",
+        "tf_candidates"
+      ],
+      "produces": [
+        "dna_interface_tf_map"
+      ],
+      "deliverable": "dna_interface_tf_map",
+      "missing_produced_artifacts": [
+        "dna_interface_tf_map"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 1,
+        "sources": [
+          "SRC:pdb"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "ghost",
+      "name": "Genes fantasma",
+      "order": 60,
+      "category": "anotación",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "fasta",
+      "consumes": [
+        "genome"
+      ],
+      "produces": [
+        "ghost_candidates"
+      ],
+      "deliverable": "ghost_candidates",
+      "missing_produced_artifacts": [
+        "ghost_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 6,
+        "sources": [
+          "SRC:diamond",
+          "SRC:esm2",
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:pyrodigal",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "operon_regulator_candidates",
+      "name": "Candidatos teóricos de reguladores por operón",
+      "order": 61,
+      "category": "regulación",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "operon_genes",
+        "genes",
+        "metabolic_edges",
+        "tf_candidates",
+        "effector_consensus",
+        "tf_ligand_evidence",
+        "pocket_catalog"
+      ],
+      "produces": [
+        "operon_regulator_candidates",
+        "theoretical_regulators"
+      ],
+      "deliverable": "theoretical_regulators",
+      "missing_produced_artifacts": [
+        "operon_regulator_candidates",
+        "theoretical_regulators"
+      ],
+      "undeclared_artifacts": [
+        "operon_regulator_candidates",
+        "theoretical_regulators"
+      ],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "genome_ir",
+      "name": "GenomeIR",
+      "order": 62,
+      "category": "integración",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.2.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "operons",
+        "operon_genes",
+        "regulatory_network",
+        "control_loops",
+        "regulatory_cycles",
+        "operon_regulator_candidates",
+        "case_instances"
+      ],
+      "produces": [
+        "ir_nodes",
+        "ir_edges",
+        "ir_circuits"
+      ],
+      "deliverable": "ir_circuits",
+      "missing_produced_artifacts": [
+        "ir_nodes",
+        "ir_edges",
+        "ir_circuits"
+      ],
+      "undeclared_artifacts": [
+        "ir_nodes",
+        "ir_edges",
+        "ir_circuits"
+      ],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "case_template_transfer",
+      "name": "Transferencia de plantillas de circuitos",
+      "order": 63,
+      "category": "integración",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "documented_loops",
+        "genes",
+        "operons",
+        "tf_candidates"
+      ],
+      "produces": [
+        "case_instances"
+      ],
+      "deliverable": "case_instances",
+      "missing_produced_artifacts": [
+        "case_instances"
+      ],
+      "undeclared_artifacts": [
+        "case_instances"
+      ],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "taxonomy",
+      "name": "Taxonomía y ANI",
+      "order": 70,
+      "category": "genómica",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "taxonomy"
+      ],
+      "produces": [
+        "taxonomy_summary"
+      ],
+      "deliverable": "taxonomy_summary",
+      "missing_produced_artifacts": [
+        "taxonomy_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:fastani",
+          "SRC:gtdb",
+          "SRC:ncbi"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "taxonomy_assign",
+      "name": "Asignación taxonómica",
+      "order": 71,
+      "category": "genómica",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genome",
+        "refpanel"
+      ],
+      "produces": [
+        "taxonomy"
+      ],
+      "deliverable": "taxonomy",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:fastani",
+          "SRC:gtdb",
+          "SRC:ncbi"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "membrane",
+      "name": "Membrana y transporte",
+      "order": 80,
+      "category": "genómica",
+      "scope": "reference_species",
+      "modes": [
+        "species"
+      ],
+      "version": "1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genome"
+      ],
+      "produces": [
+        "membrane"
+      ],
+      "deliverable": "membrane",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:hmmer",
+          "SRC:pfam",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "transport_edges",
+      "name": "Aristas de transporte",
+      "order": 81,
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "modes": [
+        "catalog",
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "effector_consensus",
+        "transport"
+      ],
+      "produces": [
+        "transport_edges"
+      ],
+      "deliverable": "transport_edges",
+      "missing_produced_artifacts": [
+        "transport_edges"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:chebi",
+          "SRC:ncbi",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "transport_inference",
+      "name": "Inferencia de transporte",
+      "order": 82,
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "functional_annotation",
+        "operons",
+        "metabolic_edges",
+        "effector_consensus",
+        "regulatory_network",
+        "chebi_names"
+      ],
+      "produces": [
+        "transport_inference"
+      ],
+      "deliverable": "transport_inference",
+      "missing_produced_artifacts": [
+        "transport_inference"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 6,
+        "sources": [
+          "SRC:chebi",
+          "SRC:diamond",
+          "SRC:ncbi",
+          "SRC:pyrodigal",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "targets",
+      "name": "Targets esenciales",
+      "order": 90,
+      "category": "metabolismo",
+      "scope": "catalog",
+      "modes": [
+        "catalog"
+      ],
+      "version": "1.0",
+      "input_kind": null,
+      "consumes": [
+        "target_catalog"
+      ],
+      "produces": [
+        "targets_summary"
+      ],
+      "deliverable": "targets_summary",
+      "missing_produced_artifacts": [
+        "targets_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 3,
+        "sources": [
+          "SRC:kegg",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "target_map",
+      "name": "Mapa de targets",
+      "order": 91,
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "modes": [
+        "catalog",
+        "species"
+      ],
+      "version": "1.0.0",
+      "input_kind": "genome",
+      "consumes": [
+        "gaps",
+        "target_catalog"
+      ],
+      "produces": [
+        "target_map"
+      ],
+      "deliverable": "target_map",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 0,
+        "sources": []
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "curated_pathways",
+      "name": "Rutas curadas por especie",
+      "order": 92,
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "proteins",
+        "target_catalog"
+      ],
+      "produces": [
+        "curated_pathways"
+      ],
+      "deliverable": "curated_pathways",
+      "missing_produced_artifacts": [],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:diamond",
+          "SRC:kegg",
+          "SRC:ncbi",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "metabolic_completeness_audit",
+      "name": "Completitud metabólica",
+      "order": 93,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "metabolic_edges",
+        "transport_inference",
+        "genes",
+        "operons",
+        "operon_genes",
+        "rhea_panel",
+        "pocket_catalog",
+        "holo_ligand_evidence"
+      ],
+      "produces": [
+        "pathway_completeness",
+        "missing_enzyme_candidates"
+      ],
+      "deliverable": "pathway_completeness",
+      "missing_produced_artifacts": [
+        "pathway_completeness",
+        "missing_enzyme_candidates"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 7,
+        "sources": [
+          "SRC:chebi",
+          "SRC:diamond",
+          "SRC:foldseek",
+          "SRC:kegg",
+          "SRC:p2rank",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "autopoiesis_audit",
+      "name": "Auditoría de autopoiesis",
+      "order": 94,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "genes",
+        "metabolic_edges",
+        "transport_inference",
+        "regulatory_network",
+        "tf_candidates",
+        "membrane"
+      ],
+      "produces": [
+        "autopoiesis_subsystems",
+        "autopoiesis_summary"
+      ],
+      "deliverable": "autopoiesis_subsystems",
+      "missing_produced_artifacts": [
+        "autopoiesis_subsystems",
+        "autopoiesis_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 5,
+        "sources": [
+          "SRC:chebi",
+          "SRC:go",
+          "SRC:goa",
+          "SRC:kegg",
+          "SRC:rhea"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "metabolic_closure_cycle",
+      "name": "Ciclo de cierre metabólico",
+      "order": 95,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pathway_completeness",
+        "missing_enzyme_candidates",
+        "review_priority",
+        "autopoiesis_summary"
+      ],
+      "produces": [
+        "closure_cycle_gaps",
+        "closure_cycle_candidates",
+        "closure_cycle_recommendations",
+        "closure_cycle_summary"
+      ],
+      "deliverable": "closure_cycle_recommendations",
+      "missing_produced_artifacts": [
+        "closure_cycle_gaps",
+        "closure_cycle_candidates",
+        "closure_cycle_recommendations",
+        "closure_cycle_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 8,
+        "sources": [
+          "SRC:chebi",
+          "SRC:diamond",
+          "SRC:esmfold",
+          "SRC:foldseek",
+          "SRC:kegg",
+          "SRC:pfam",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "autopoiesis_closure_workflow",
+      "name": "Autopoiesis y cierre automático",
+      "order": 96,
+      "category": "metabolismo",
+      "scope": "species",
+      "modes": [
+        "species"
+      ],
+      "version": "0.1.0",
+      "input_kind": "genome",
+      "consumes": [
+        "pathway_completeness",
+        "missing_enzyme_candidates",
+        "autopoiesis_summary"
+      ],
+      "produces": [
+        "autopoiesis_closure_summary",
+        "autopoiesis_closure_report",
+        "autopoiesis_closure_state"
+      ],
+      "deliverable": "autopoiesis_closure_report",
+      "missing_produced_artifacts": [
+        "autopoiesis_closure_summary",
+        "autopoiesis_closure_report",
+        "autopoiesis_closure_state"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 10,
+        "sources": [
+          "SRC:chebi",
+          "SRC:diamond",
+          "SRC:esmfold",
+          "SRC:foldseek",
+          "SRC:go",
+          "SRC:goa",
+          "SRC:kegg",
+          "SRC:pfam",
+          "SRC:rhea",
+          "SRC:uniprot"
+        ]
+      },
+      "has_readme_contract": true
+    },
+    {
+      "id": "validation",
+      "name": "Validación y benchmarks",
+      "order": 100,
+      "category": "validación",
+      "scope": "benchmark",
+      "modes": [
+        "benchmark"
+      ],
+      "version": "1.0",
+      "input_kind": null,
+      "consumes": [
+        "regulondb_gt",
+        "dbtbs_gt"
+      ],
+      "produces": [
+        "validation_summary"
+      ],
+      "deliverable": "validation_summary",
+      "missing_produced_artifacts": [
+        "validation_summary"
+      ],
+      "undeclared_artifacts": [],
+      "credits": {
+        "n_sources": 4,
+        "sources": [
+          "SRC:bsgatlas",
+          "SRC:dbtbs",
+          "SRC:ncbi",
+          "SRC:regulondb"
+        ]
+      },
+      "has_readme_contract": true
+    }
+  ],
+  "policies": [
+    {
+      "id": "annotation",
+      "name": "Anotación de FASTA",
+      "order": 10,
+      "mode": "core",
+      "after": [],
+      "reason": "CDS/tRNA/rRNA/ORFs base"
+    },
+    {
+      "id": "rrna",
+      "name": "ARN ribosómico (rRNA)",
+      "order": 11,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "capa rRNA del adapter"
+    },
+    {
+      "id": "oric",
+      "name": "Origen de replicación (oriC)",
+      "order": 15,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "ORCA + skew en el adapter"
+    },
+    {
+      "id": "metabolism",
+      "name": "Red metabólica y brechas",
+      "order": 20,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "necesita proteínas y DB Swiss-Prot; el adapter lo deja opcional"
+    },
+    {
+      "id": "evidence",
+      "name": "Evidencia de brechas",
+      "order": 21,
+      "mode": "project",
+      "after": [
+        "metabolism"
+      ],
+      "reason": "tabla de brechas de los 400"
+    },
+    {
+      "id": "gap_evidence",
+      "name": "Evidencia de brechas",
+      "order": 22,
+      "mode": "project",
+      "after": [
+        "metabolism"
+      ],
+      "reason": "DIAMOND+HMMER de brechas"
+    },
+    {
+      "id": "metabolic_edges",
+      "name": "Aristas metabólicas",
+      "order": 23,
+      "mode": "project",
+      "after": [
+        "annotation"
+      ],
+      "reason": "Rhea reacción→metabolito"
+    },
+    {
+      "id": "protein_cost",
+      "name": "Coste de aminoácidos",
+      "order": 25,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "puede calcularse desde proteins.faa; staging integrado"
+    },
+    {
+      "id": "tf_candidates",
+      "name": "Proteínas reguladoras candidatas (TF)",
+      "order": 27,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "detecta TF desde proteoma con dominio, arquitectura y homología"
+    },
+    {
+      "id": "protein_class",
+      "name": "Clases de proteína",
+      "order": 28,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "necesita gene_evidence; falta staging"
+    },
+    {
+      "id": "catalog_protein_classifier",
+      "name": "Clasificador de proteínas del catálogo",
+      "order": 29,
+      "mode": "project",
+      "after": [],
+      "reason": "modelo de catálogo; benchmark agrupado"
+    },
+    {
+      "id": "ncrna_go",
+      "name": "GO ARN",
+      "order": 29,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "necesita features ncRNA y GO; falta staging"
+    },
+    {
+      "id": "regulation",
+      "name": "Regulación y operones",
+      "order": 30,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "operones/promotores por reglas en el adapter"
+    },
+    {
+      "id": "go_mf_cc",
+      "name": "GO MF/CC",
+      "order": 31,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "necesita accesión UniProt; falta staging"
+    },
+    {
+      "id": "labels",
+      "name": "Etiquetas de proceso",
+      "order": 32,
+      "mode": "derived",
+      "after": [
+        "regulation",
+        "annotation"
+      ],
+      "reason": "necesita GO/KEGG/léxico; falta staging"
+    },
+    {
+      "id": "go_bp",
+      "name": "GO BP",
+      "order": 33,
+      "mode": "derived",
+      "after": [
+        "go_mf_cc"
+      ],
+      "reason": "necesita la salida MF/CC"
+    },
+    {
+      "id": "regulon",
+      "name": "Aristas TF→operón",
+      "order": 34,
+      "mode": "derived",
+      "after": [
+        "regulation"
+      ],
+      "reason": "construye regulon.json para control_loops"
+    },
+    {
+      "id": "sigma",
+      "name": "Factores sigma y promotores",
+      "order": 35,
+      "mode": "derived",
+      "after": [
+        "regulation",
+        "labels"
+      ],
+      "reason": "necesita PWMs y operones en data_root"
+    },
+    {
+      "id": "esmfold_queue",
+      "name": "Cola de plegado ESMFold",
+      "order": 36,
+      "mode": "project",
+      "after": [],
+      "reason": "cola de plegado"
+    },
+    {
+      "id": "go_orthology",
+      "name": "GO por ortología",
+      "order": 36,
+      "mode": "derived",
+      "after": [
+        "annotation",
+        "go_mf_cc"
+      ],
+      "reason": "transfiere GO por accesión/RBH"
+    },
+    {
+      "id": "sigma_general",
+      "name": "Promotores sigma y sitios TF",
+      "order": 36,
+      "mode": "derived",
+      "after": [
+        "regulation",
+        "tf_candidates"
+      ],
+      "reason": "promotor-primero + TF-primero y convergencia"
+    },
+    {
+      "id": "effector_curated",
+      "name": "Efectores TF curados",
+      "order": 37,
+      "mode": "project",
+      "after": [],
+      "reason": "catálogo curado TF→efector"
+    },
+    {
+      "id": "esmfold_results",
+      "name": "Resultados ESMFold",
+      "order": 37,
+      "mode": "project",
+      "after": [
+        "esmfold_queue"
+      ],
+      "reason": "ingesta de plegados"
+    },
+    {
+      "id": "sigma_pwm_learning",
+      "name": "PWMs de novo por especie",
+      "order": 37,
+      "mode": "derived",
+      "after": [
+        "sigma_general"
+      ],
+      "reason": "PWM de novo; no nombra sigma"
+    },
+    {
+      "id": "effector_orthology",
+      "name": "Efectores TF por ortología",
+      "order": 38,
+      "mode": "project",
+      "after": [
+        "tf_candidates"
+      ],
+      "reason": "transferencia de efector por ortología"
+    },
+    {
+      "id": "structure_catalog",
+      "name": "Catálogo de estructuras",
+      "order": 38,
+      "mode": "project",
+      "after": [],
+      "reason": "catálogo de estructuras existentes"
+    },
+    {
+      "id": "effector_context",
+      "name": "Contexto de efectores",
+      "order": 39,
+      "mode": "project",
+      "after": [
+        "regulation",
+        "metabolism"
+      ],
+      "reason": "contexto TF→operón→ruta"
+    },
+    {
+      "id": "next_analysis",
+      "name": "Análisis posterior recomendado",
+      "order": 39,
+      "mode": "project",
+      "after": [
+        "esmfold_results"
+      ],
+      "reason": "recomendación por proteína"
+    },
+    {
+      "id": "pocket_catalog",
+      "name": "Catálogo de pockets K-12",
+      "order": 39,
+      "mode": "project",
+      "after": [],
+      "reason": "índice de pockets ya calculados"
+    },
+    {
+      "id": "structure_fetch",
+      "name": "Descargar estructuras AFDB",
+      "order": 39,
+      "mode": "project",
+      "after": [
+        "structure_catalog",
+        "tf_candidates"
+      ],
+      "reason": "descarga cache-first"
+    },
+    {
+      "id": "effector_consensus",
+      "name": "Consenso de efectores",
+      "order": 40,
+      "mode": "project",
+      "after": [
+        "effector_curated",
+        "effector_orthology",
+        "effector_context"
+      ],
+      "reason": "consenso de efectores"
+    },
+    {
+      "id": "structure",
+      "name": "Estructura y filtros",
+      "order": 40,
+      "mode": "project",
+      "after": [
+        "annotation"
+      ],
+      "reason": "resume filtros de estructuras del proyecto"
+    },
+    {
+      "id": "effector_uniprot",
+      "name": "Evidencia UniProt/GO de efectores",
+      "order": 41,
+      "mode": "project",
+      "after": [],
+      "reason": "efectores UniProt/GO"
+    },
+    {
+      "id": "pockets",
+      "name": "Bolsillos (P2Rank/fpocket)",
+      "order": 41,
+      "mode": "structure",
+      "after": [
+        "annotation"
+      ],
+      "reason": "requiere PDB/mmCIF plegado o descargado"
+    },
+    {
+      "id": "sign_normalization",
+      "name": "Normalización de signos",
+      "order": 41,
+      "mode": "project",
+      "after": [
+        "effector_consensus"
+      ],
+      "reason": "separa sign_target/sign_effector"
+    },
+    {
+      "id": "effector_regprecise",
+      "name": "Efectores curados de RegPrecise",
+      "order": 42,
+      "mode": "project",
+      "after": [],
+      "reason": "efectores RegPrecise"
+    },
+    {
+      "id": "pocket_metals",
+      "name": "Metales en bolsillos",
+      "order": 42,
+      "mode": "project",
+      "after": [
+        "pockets"
+      ],
+      "reason": "lee MetalPDB/BioLiP/BioMetAll ya calculados"
+    },
+    {
+      "id": "pocket_pipeline",
+      "name": "Pipeline de bolsillos (productor base)",
+      "order": 42,
+      "mode": "project",
+      "after": [
+        "structure_fetch"
+      ],
+      "reason": "cadena P2Rank/fpocket→catálisis→metal→alostería"
+    },
+    {
+      "id": "pocket_allostery",
+      "name": "Alostería en bolsillos",
+      "order": 43,
+      "mode": "project",
+      "after": [
+        "pockets"
+      ],
+      "reason": "lee PASSer/AlloPred ya calculados"
+    },
+    {
+      "id": "metal_regulatory_elements",
+      "name": "Elementos reguladores de metal",
+      "order": 44,
+      "mode": "project",
+      "after": [
+        "regulation",
+        "tf_candidates",
+        "effector_consensus"
+      ],
+      "reason": "TFBS de metal; no ChIP"
+    },
+    {
+      "id": "pocket_evidence",
+      "name": "Evidencia de bolsillos",
+      "order": 44,
+      "mode": "project",
+      "after": [
+        "pockets"
+      ],
+      "reason": "integra catálisis/metal/alostería por bolsillo"
+    },
+    {
+      "id": "complexes",
+      "name": "Complejos proteicos",
+      "order": 45,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "inferencia por vecindad en el adapter"
+    },
+    {
+      "id": "condition_edges",
+      "name": "Aristas condición → TF",
+      "order": 45,
+      "mode": "project",
+      "after": [],
+      "reason": "condición→TF curada"
+    },
+    {
+      "id": "effector_structure",
+      "name": "Estructura de efectores",
+      "order": 45,
+      "mode": "project",
+      "after": [
+        "pocket_metals",
+        "tf_candidates"
+      ],
+      "reason": "efector desde bolsillo; no unión"
+    },
+    {
+      "id": "gap_target",
+      "name": "Gen diana por brecha",
+      "order": 45,
+      "mode": "project",
+      "after": [
+        "metabolism",
+        "gap_evidence"
+      ],
+      "reason": "DIAMOND/RBH de genes diana"
+    },
+    {
+      "id": "prodoric_pwms",
+      "name": "PWMs PRODORIC por especie",
+      "order": 46,
+      "mode": "project",
+      "after": [],
+      "reason": "PWMs PRODORIC por especie"
+    },
+    {
+      "id": "substrate_scan",
+      "name": "Sustratos candidatos de proteasas",
+      "order": 46,
+      "mode": "project",
+      "after": [],
+      "reason": "sustratos candidatos; exploratory"
+    },
+    {
+      "id": "tf_ligand_evidence",
+      "name": "Evidencia de ligando TF",
+      "order": 46,
+      "mode": "project",
+      "after": [
+        "pocket_catalog",
+        "effector_consensus"
+      ],
+      "reason": "ligando/metal TF; no unión demostrada"
+    },
+    {
+      "id": "de_novo_tfbs",
+      "name": "Motivos de novo por promotor",
+      "order": 47,
+      "mode": "project",
+      "after": [
+        "sigma_general"
+      ],
+      "reason": "motivos TREEMM sin TF"
+    },
+    {
+      "id": "gap_context",
+      "name": "Contexto de brechas",
+      "order": 47,
+      "mode": "project",
+      "after": [
+        "metabolism",
+        "regulation",
+        "tf_candidates"
+      ],
+      "reason": "necesita gap_target_gene y tablas de operón/complejo"
+    },
+    {
+      "id": "holo_ligand_evidence",
+      "name": "Evidencia de ligando holo",
+      "order": 47,
+      "mode": "project",
+      "after": [
+        "structure_catalog",
+        "tf_candidates"
+      ],
+      "reason": "ligando HETATM; no docking"
+    },
+    {
+      "id": "soft_evidence_consensus",
+      "name": "Consenso de evidencia suave",
+      "order": 47,
+      "mode": "project",
+      "after": [],
+      "reason": "fusión suave; nunca cierra"
+    },
+    {
+      "id": "substrate_search",
+      "name": "Sustratos candidatos",
+      "order": 47,
+      "mode": "project",
+      "after": [],
+      "reason": "enrutador de sustratos; no docking"
+    },
+    {
+      "id": "control_loops",
+      "name": "Ciclos regulatorios (no loops de ADN)",
+      "order": 48,
+      "mode": "project",
+      "after": [
+        "regulation",
+        "tf_candidates",
+        "sigma",
+        "regulon"
+      ],
+      "reason": "necesita regulón, sigma y operones precalculados"
+    },
+    {
+      "id": "evidence_vector_consensus",
+      "name": "Consenso vectorial con signo",
+      "order": 48,
+      "mode": "project",
+      "after": [],
+      "reason": "soporte vectorial; no closed"
+    },
+    {
+      "id": "motif_tf_assignment",
+      "name": "Asignación suave de motivos a TF",
+      "order": 48,
+      "mode": "project",
+      "after": [
+        "de_novo_tfbs",
+        "sigma_general",
+        "tf_candidates"
+      ],
+      "reason": "asignación suave de motivo a TF"
+    },
+    {
+      "id": "regulatory_network",
+      "name": "Red regulatoria canónica",
+      "order": 48,
+      "mode": "project",
+      "after": [],
+      "reason": "conector canónico de nodos/aristas"
+    },
+    {
+      "id": "dna_topology",
+      "name": "Topología y arquitectura del ADN (features)",
+      "order": 49,
+      "mode": "derived",
+      "after": [
+        "regulation"
+      ],
+      "reason": "features de arquitectura del ADN"
+    },
+    {
+      "id": "regulatory_cycles",
+      "name": "Ciclos regulatorios",
+      "order": 49,
+      "mode": "project",
+      "after": [
+        "regulon",
+        "effector_consensus",
+        "metabolism"
+      ],
+      "reason": "ciclos genéricos; no CASES"
+    },
+    {
+      "id": "mobile",
+      "name": "Móviles y defensa",
+      "order": 50,
+      "mode": "project",
+      "after": [
+        "annotation"
+      ],
+      "reason": "panel Pfam y tablas de los 400"
+    },
+    {
+      "id": "mobile_typing",
+      "name": "Tipado móvil",
+      "order": 51,
+      "mode": "project",
+      "after": [
+        "annotation"
+      ],
+      "reason": "HMMER/Pfam y detector CRT"
+    },
+    {
+      "id": "dna_architectural",
+      "name": "Proteínas arquitectónicas (NAPs)",
+      "order": 52,
+      "mode": "derived",
+      "after": [
+        "tf_candidates",
+        "regulation"
+      ],
+      "reason": "NAPs: presencia/ocupación, no unión"
+    },
+    {
+      "id": "dna_loop",
+      "name": "Loops físicos de ADN (geometría)",
+      "order": 53,
+      "mode": "derived",
+      "after": [
+        "dna_topology",
+        "regulation"
+      ],
+      "reason": "geometría de pares de sitios; no loop demostrado"
+    },
+    {
+      "id": "dna_loop_abinitio",
+      "name": "Candidatos de loops de ADN",
+      "order": 54,
+      "mode": "derived",
+      "after": [
+        "regulation",
+        "tf_candidates"
+      ],
+      "reason": "pares candidatos; no loop demostrado"
+    },
+    {
+      "id": "functional_prior",
+      "name": "Prior funcional de TF",
+      "order": 54,
+      "mode": "project",
+      "after": [
+        "regulation",
+        "tf_candidates"
+      ],
+      "reason": "prior funcional; no CASES"
+    },
+    {
+      "id": "dna_supercoiling",
+      "name": "Supercoiling y torsión del ADN",
+      "order": 55,
+      "mode": "project",
+      "after": [],
+      "reason": "módulo en desarrollo; no usar"
+    },
+    {
+      "id": "dna_binding_proteins",
+      "name": "Proteínas de unión al ADN",
+      "order": 56,
+      "mode": "derived",
+      "after": [
+        "regulation",
+        "tf_candidates",
+        "sigma"
+      ],
+      "reason": "clasificación funcional de unión al ADN"
+    },
+    {
+      "id": "gene_symbols",
+      "name": "Símbolos de genes desde GFF local",
+      "order": 56,
+      "mode": "derived",
+      "after": [
+        "annotation"
+      ],
+      "reason": "símbolos desde GFF local"
+    },
+    {
+      "id": "ligand_pathway_match",
+      "name": "Calces ligando–vía",
+      "order": 57,
+      "mode": "project",
+      "after": [],
+      "reason": "calce ligando–operón; soft_match"
+    },
+    {
+      "id": "ptm_evidence",
+      "name": "Evidencia PTM de fósforo en TFs",
+      "order": 58,
+      "mode": "project",
+      "after": [],
+      "reason": "fosforilación candidata"
+    },
+    {
+      "id": "dna_interface_dictionary",
+      "name": "Diccionario de interfaces proteína–ADN",
+      "order": 59,
+      "mode": "project",
+      "after": [],
+      "reason": "contactos PDB; no especificidad"
+    },
+    {
+      "id": "closure_audit",
+      "name": "Auditoría de cierre de lazos",
+      "order": 60,
+      "mode": "project",
+      "after": [],
+      "reason": "auditoría; no suma scores"
+    },
+    {
+      "id": "dna_interface_mapping",
+      "name": "Mapeo interfaz PDB → gen/TF",
+      "order": 60,
+      "mode": "project",
+      "after": [],
+      "reason": "mapeo PDB→TF; structural_match"
+    },
+    {
+      "id": "ghost",
+      "name": "Genes fantasma",
+      "order": 60,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "ORFs de novo en el adapter"
+    },
+    {
+      "id": "operon_regulator_candidates",
+      "name": "Candidatos teóricos de reguladores por operón",
+      "order": 61,
+      "mode": "project",
+      "after": [],
+      "reason": "ligandos por operón; theoretical_candidate"
+    },
+    {
+      "id": "genome_ir",
+      "name": "GenomeIR",
+      "order": 62,
+      "mode": "project",
+      "after": [],
+      "reason": "IR único; no crea evidencia"
+    },
+    {
+      "id": "case_template_transfer",
+      "name": "Transferencia de plantillas de circuitos",
+      "order": 63,
+      "mode": "project",
+      "after": [],
+      "reason": "plantillas; no cierra"
+    },
+    {
+      "id": "taxonomy",
+      "name": "Taxonomía y ANI",
+      "order": 70,
+      "mode": "project",
+      "after": [
+        "annotation"
+      ],
+      "reason": "panel ANI/GTDB precalculado"
+    },
+    {
+      "id": "taxonomy_assign",
+      "name": "Asignación taxonómica",
+      "order": 71,
+      "mode": "project",
+      "after": [],
+      "reason": "fastANI/GTDB y panel de referencia"
+    },
+    {
+      "id": "membrane",
+      "name": "Membrana y transporte",
+      "order": 80,
+      "mode": "core",
+      "after": [
+        "annotation"
+      ],
+      "reason": "hmmscan + panel Pfam en el adapter"
+    },
+    {
+      "id": "transport_edges",
+      "name": "Aristas de transporte",
+      "order": 81,
+      "mode": "project",
+      "after": [
+        "tf_candidates",
+        "effector_consensus"
+      ],
+      "reason": "transporte/importe"
+    },
+    {
+      "id": "transport_inference",
+      "name": "Inferencia de transporte",
+      "order": 82,
+      "mode": "project",
+      "after": [
+        "regulation",
+        "metabolic_edges",
+        "effector_consensus"
+      ],
+      "reason": "transporte por evidencia suave"
+    },
+    {
+      "id": "targets",
+      "name": "Targets esenciales",
+      "order": 90,
+      "mode": "project",
+      "after": [
+        "metabolism"
+      ],
+      "reason": "tabla de esencialidad del proyecto"
+    },
+    {
+      "id": "target_map",
+      "name": "Mapa de targets",
+      "order": 91,
+      "mode": "project",
+      "after": [
+        "metabolism"
+      ],
+      "reason": "búsqueda de candidatos de targets"
+    },
+    {
+      "id": "curated_pathways",
+      "name": "Rutas curadas por especie",
+      "order": 92,
+      "mode": "derived",
+      "after": [
+        "annotation",
+        "metabolism"
+      ],
+      "reason": "mapea plantillas curadas P1/P2/P3"
+    },
+    {
+      "id": "metabolic_completeness_audit",
+      "name": "Completitud metabólica",
+      "order": 93,
+      "mode": "project",
+      "after": [
+        "metabolism",
+        "gap_context"
+      ],
+      "reason": "audita rutas con tablas de proyecto; no corre sobre FASTA crudo"
+    },
+    {
+      "id": "autopoiesis_audit",
+      "name": "Auditoría de autopoiesis",
+      "order": 94,
+      "mode": "project",
+      "after": [
+        "metabolism",
+        "regulation"
+      ],
+      "reason": "audita subsistemas con tablas del proyecto; no corre sobre FASTA crudo"
+    },
+    {
+      "id": "metabolic_closure_cycle",
+      "name": "Ciclo de cierre metabólico",
+      "order": 95,
+      "mode": "project",
+      "after": [
+        "metabolic_completeness_audit",
+        "autopoiesis_audit"
+      ],
+      "reason": "planifica vacíos y candidatas; el plegado local es opt-in"
+    },
+    {
+      "id": "autopoiesis_closure_workflow",
+      "name": "Autopoiesis y cierre automático",
+      "order": 96,
+      "mode": "project",
+      "after": [
+        "metabolic_completeness_audit",
+        "autopoiesis_audit",
+        "metabolic_closure_cycle"
+      ],
+      "reason": "flujo automático de auditorías, cierre y plegado opt-in"
+    },
+    {
+      "id": "validation",
+      "name": "Validación y benchmarks",
+      "order": 100,
+      "mode": "project",
+      "after": [],
+      "reason": "gold RegulonDB/DBTBS"
+    }
+  ],
+  "generated_from": "modules.registry.discover() + modules.artifacts.DEFAULT_REGISTRY + modules.credits.credits_for()"
+}

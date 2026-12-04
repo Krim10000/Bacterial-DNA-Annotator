@@ -173,3 +173,7 @@ Los tests existentes del navegador siguen pasando sin cambios.
   expresión, no que el gen no se exprese.
 - **Genomas sin salida sigma** no muestran la pista ni la vista; el resto del
   navegador sigue disponible.
+
+---
+
+_Última modificación: 2026-11-25._

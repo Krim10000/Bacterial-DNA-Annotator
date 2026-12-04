@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="system-ui, sans-serif" role="img" aria-label="Caso sintético controlado">
+<title>Caso sintético controlado</title>
+<desc>Esquema 2D por capas. No es un modelo físico de bending o twisting; presencia no es unión; loop candidato no es loop demostrado.</desc>
+<rect x="0" y="0" width="1200" height="620" fill="#ffffff"/>
+<text x="18" y="26" font-size="17" font-weight="700" fill="#1f2937">Caso sintético controlado</text>
+<text x="18" y="45" font-size="11" fill="#6b7280">chr_demo · demo_genome · ventana 1,900–2,300 pb</text>
+<line x1="170" y1="78" x2="1176" y2="78" stroke="#9ca3af" stroke-width="1"/>
+<line x1="170.0" y1="78" x2="170.0" y2="84" stroke="#9ca3af"/>
+<text x="170.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">1,900</text>
+<line x1="295.8" y1="78" x2="295.8" y2="84" stroke="#9ca3af"/>
+<text x="295.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">1,950</text>
+<line x1="421.5" y1="78" x2="421.5" y2="84" stroke="#9ca3af"/>
+<text x="421.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,000</text>
+<line x1="547.2" y1="78" x2="547.2" y2="84" stroke="#9ca3af"/>
+<text x="547.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,050</text>
+<line x1="673.0" y1="78" x2="673.0" y2="84" stroke="#9ca3af"/>
+<text x="673.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,100</text>
+<line x1="798.8" y1="78" x2="798.8" y2="84" stroke="#9ca3af"/>
+<text x="798.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,150</text>
+<line x1="924.5" y1="78" x2="924.5" y2="84" stroke="#9ca3af"/>
+<text x="924.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,200</text>
+<line x1="1050.2" y1="78" x2="1050.2" y2="84" stroke="#9ca3af"/>
+<text x="1050.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,250</text>
+<line x1="1176.0" y1="78" x2="1176.0" y2="84" stroke="#9ca3af"/>
+<text x="1176.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,300</text>
+<rect x="421.5" y="90" width="503.0" height="4" fill="#c7d2fe"/>
+<text x="14" y="122" font-size="11" font-weight="600" fill="#374151">Genes</text>
+<rect x="44.2" y="111" width="327.0" height="14" fill="#4a7ebb" rx="2"/>
+<text x="44.2" y="106" font-size="9" fill="#374151">genA</text>
+<rect x="974.8" y="111" width="402.4" height="14" fill="#b07a3a" rx="2"/>
+<text x="974.8" y="106" font-size="9" fill="#374151">genB</text>
+<text x="14" y="174" font-size="11" font-weight="600" fill="#374151">Arquitectura</text>
+<rect x="421.5" y="162" width="503.0" height="16" fill="#1b7f3a" opacity="0.22" rx="3"/>
+<text x="425.5" y="174" font-size="10" fill="#1b7f3a">candidate · proxy de secuencia</text>
+<text x="170" y="194" font-size="9" fill="#4b5563">curvature_proxy=0.82 · bendability_proxy=0.41 · thresholds=a_tract_phase_coherence,inverted_repeat_pairs</text>
+<text x="14" y="220" font-size="11" font-weight="600" fill="#374151">NAPs</text>
+<rect x="421.5" y="208" width="503.0" height="15" fill="#b7791f" opacity="0.20" rx="3"/>
+<text x="170" y="220" font-size="10" fill="#374151">H-NS</text>
+<text x="425.5" y="220" font-size="9" fill="#b7791f">presence=candidate · occupancy=candidate · binding=no_evidence</text>
+<rect x="421.5" y="234" width="503.0" height="15" fill="#8a8f98" opacity="0.20" rx="3"/>
+<text x="170" y="246" font-size="10" fill="#374151">Fis</text>
+<text x="425.5" y="246" font-size="9" fill="#8a8f98">presence=candidate · occupancy=not_checked · binding=not_checked</text>
+<rect x="421.5" y="260" width="503.0" height="15" fill="#8a8f98" opacity="0.20" rx="3"/>
+<text x="170" y="272" font-size="10" fill="#374151">HU</text>
+<text x="425.5" y="272" font-size="9" fill="#8a8f98">presence=no_evidence · occupancy=not_checked · binding=not_checked</text>
+<text x="14" y="314" font-size="11" font-weight="600" fill="#374151">Torsión</text>
+<path d="M 673.0 303.0 L 680.0 310.0 L 673.0 317.0 L 666.0 310.0 Z" fill="#1b7f3a" stroke="#ffffff" stroke-width="1"/>
+<text x="685.0" y="314" font-size="9" fill="#1b7f3a">ΔLk=-6.0 · delta_lk_measured</text>
+<text x="14" y="348" font-size="11" font-weight="600" fill="#374151">Ocupación</text>
+<rect x="421.5" y="336" width="503.0" height="14" fill="#b7791f" opacity="0.20" rx="3"/>
+<text x="170" y="348" font-size="10" fill="#374151">RNAP</text>
+<text x="425.5" y="348" font-size="9" fill="#b7791f">no_evidence · ocupación ChIP sintética; roadblock no demostrado</text>
+<text x="14" y="474" font-size="11" font-weight="600" fill="#374151">Loops</text>
+<path d="M 547.2 470 Q 573.7 410.0 600.1 470" fill="none" stroke="#1b7f3a" stroke-width="2"/>
+<circle cx="547.2" cy="470" r="3" fill="#1b7f3a"/>
+<circle cx="600.1" cy="470" r="3" fill="#1b7f3a"/>
+<text x="547.2" y="484" font-size="9" fill="#1b7f3a" text-anchor="middle">s1</text>
+<text x="600.1" y="484" font-size="9" fill="#1b7f3a" text-anchor="middle">s2</text>
+<text x="573.7" y="422.0" font-size="9" text-anchor="middle" fill="#1b7f3a">s1–s2: candidate · 21.0 pb · 0.0°</text>
+<line x1="170" y1="536" x2="421.5" y2="536" stroke="#374151" stroke-width="2"/>
+<line x1="170" y1="531" x2="170" y2="541" stroke="#374151" stroke-width="2"/>
+<line x1="421.5" y1="531" x2="421.5" y2="541" stroke="#374151" stroke-width="2"/>
+<text x="295.8" y="528" font-size="9" text-anchor="middle" fill="#374151">100 pb · escala lineal</text>
+<rect x="18" y="555" width="12" height="12" fill="#1b7f3a" rx="2"/>
+<text x="35" y="565" font-size="10" fill="#374151">candidate</text>
+<rect x="148" y="555" width="12" height="12" fill="#b7791f" rx="2"/>
+<text x="165" y="565" font-size="10" fill="#374151">no_evidence</text>
+<rect x="278" y="555" width="12" height="12" fill="#8a8f98" rx="2"/>
+<text x="295" y="565" font-size="10" fill="#374151">not_checked</text>
+<text x="18" y="587" font-size="9" fill="#6b7280">Esquema 2D: no es bending/twisting físico; los arcos son distancia genómica, no una trayectoria 3D. Presencia ≠ unión. Loop candidato ≠ loop demostrado. claim_level=geometry_only; azul = loop documentado en literatura.</text>
+<text x="18" y="603" font-size="8" fill="#9ca3af">Datos inventados para mostrar el visor; no son una medición biológica.</text>
+</svg>

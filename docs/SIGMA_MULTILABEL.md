@@ -421,3 +421,7 @@ También acepta `--all` (todos los genomas con features de capa), `--no-refine`,
 - Próximo paso real: evaluar en un conjunto **held-out** de TSS o en un escaneo
   genómico independiente. Mientras las features estén ancladas al gold, estas
   métricas no demuestran generalización.
+
+---
+
+_Última modificación: 2026-11-25._

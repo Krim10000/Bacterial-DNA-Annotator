@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Guard de higiene: data/ y archivos >100 MB no deben entrar en Git.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+project="$root"
+if [ -d "$root/dna_poc/tools" ]; then
+  project="$root/dna_poc"
+fi
+exec python3 "$project/tools/check_repo_hygiene.py" --project "$project"

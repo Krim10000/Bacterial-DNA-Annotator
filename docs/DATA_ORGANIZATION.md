@@ -40,3 +40,7 @@ verdad está en `excluded_genomes.json`; el resto es consecuencia.
 `excluded=true` a `genes.tsv`/`operons.tsv`, o un `data/regulation/excluded.json`
 que apunte a la lista canónica. Hasta entonces, filtrar con
 `data/operon_finder/excluded_genomes.json`.
+
+---
+
+_Última modificación: 2026-11-22._

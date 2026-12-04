@@ -85,3 +85,54 @@ Thumbs.db
 
 # Repositorio limpio generado por tools/make_release_repo.sh
 dist/
+
+# ---------------------------------------------------------------------------
+# Cuarentena y limpieza de la raíz (ver docs/ARCHIVE_MOVES.md)
+# ---------------------------------------------------------------------------
+# Archivos sueltos movidos a cuarentena: no son producto ni se publican.
+archive/
+
+# Campañas antiguas y datos de entrada locales (se regeneran o no se publican).
+results/
+AUTO_20MIN_SETS/
+AUTO_20MIN_SETS.zip
+
+# Informes generados bajo reports/: el snapshot curado que se publica ya está
+# trackeado; lo nuevo se documenta en docs/ y no se commitea.
+reports/**/*.json
+reports/**/*.tsv
+reports/**/*.csv
+reports/**/*.txt
+reports/**/*.log
+reports/**/*.xml
+reports/**/*.gff
+reports/**/*.gff3
+reports/**/*.gbk
+reports/**/*.gbff
+reports/**/*.fna
+reports/**/*.fa
+reports/**/*.faa
+reports/**/*.parquet
+reports/**/*.md
+# El índice de reports es lo único que puede llegar a publicarse.
+!reports/README.md
+
+# Descargas, zips de modelos y paquetes locales (reproducibles; no se publican).
+*.zip
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.rar
+*.7z
+
+# Logs y temporales sueltos en la raíz del proyecto.
+/*.log
+/*.tmp
+
+# Paneles curados incluidos en el repo (Pfam/Rfam CC0).
+!webapp/panels/
+!webapp/panels/*.hmm.gz
+!webapp/panels/*.cm.gz
+!webapp/panels/*.json
+!webapp/panels/*.tsv
+!webapp/panels/README.md

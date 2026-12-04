@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("py3Dmol")
+
 from webapp import gene_card, structure_viewer
 
 PDB_TEXT = (

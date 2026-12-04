@@ -1,10 +1,15 @@
 """Vista de aristas TF–promotor y catálogo ENTRAF."""
 from __future__ import annotations
 import csv
+import sys
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+_WEBAPP = Path(__file__).resolve().parent
+if str(_WEBAPP) not in sys.path:
+    sys.path.insert(0, str(_WEBAPP))
 from i18n import tr
+import control_view
 
 
 def _read(data_root: Path, rel: str) -> pd.DataFrame:
@@ -45,6 +50,8 @@ def _entraf(data_root: Path, genome: str | None) -> None:
 
 def render(data_root: Path, genome: str | None = None) -> None:
     st.subheader("🧩 Regulación")
-    tab1,tab2=st.tabs([tr("Aristas TF–promotor"),tr("Catálogo ENTRAF")])
+    tab1,tab2,tab3=st.tabs([tr("Aristas TF–promotor"),tr("Catálogo ENTRAF"),
+                            tr("Ciclos regulatorios")])
     with tab1: _edges(data_root,genome)
     with tab2: _entraf(data_root,genome)
+    with tab3: control_view.render(data_root,genome)

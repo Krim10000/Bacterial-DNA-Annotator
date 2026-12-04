@@ -119,3 +119,7 @@ No se modifica la anotación base.
 - CPU local.
 - Sin GPU.
 - Sin créditos Neurosnap.
+
+---
+
+_Última modificación: 2026-11-22._

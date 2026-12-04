@@ -129,3 +129,7 @@ Categorías de los 201 de alta confianza:
 - Identidad alta (≥90%) apoya familia, no función exacta.
 - Muchos hits siguen siendo “uncharacterized”.
 - Son hipótesis estructurales, no cierres.
+
+---
+
+_Última modificación: 2026-11-23._

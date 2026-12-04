@@ -61,3 +61,7 @@ La opción `allow_iea` ya existe en `modules/labels`.
 No se puede decir "GOA con microscopía electrónica" desde GAF: solo
 "experimental" vs "IEA". Si se necesita la técnica, hay que ir al artículo
 PMID de cada anotación.
+
+---
+
+_Última modificación: 2026-11-26._

@@ -362,3 +362,7 @@ umbral, se hace en una partición por familia y se reporta en la otra.
 “ver si acierta” en abstracto: es para separar lo que el modelo recupera, lo que
 la base no tiene, lo que el modelo no puede ver por falta de datos, y los
 candidatos nuevos que merecen una segunda mirada.**
+
+---
+
+_Última modificación: 2026-11-25._

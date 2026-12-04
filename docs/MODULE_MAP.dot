@@ -1,0 +1,99 @@
+digraph module_map {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11, bgcolor="white", pad="0.2", nodesep="0.22", ranksep="0.6", compound=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, margin="0.06,0.03", penwidth=1.0];
+  edge [fontname="Helvetica", fontsize=8, color="#555555", arrowsize=0.7];
+  FASTA [label="FASTA / genoma", fillcolor="#eef4fb"];
+  PROTEINS [label="proteínas", fillcolor="#eef4fb"];
+  STRUCT [label="estructuras PDB/AFDB", fillcolor="#eef4fb"];
+  CATALOG [label="catálogo precalculado", fillcolor="#fff4e5"];
+  REF [label="referencia externa\nGO · Pfam · PDB · MEROPS", fillcolor="#f3e8ff"];
+  subgraph cluster_species {
+    label="Especie (16)"; style="rounded"; color="#2e7d32";
+    species_hub [label="", shape=point, style=invis];
+    n_annotation [label="annotation", fillcolor="#e8f5e9"];
+    n_rrna [label="rrna", fillcolor="#e8f5e9"];
+    n_oric [label="oric", fillcolor="#e8f5e9"];
+    n_protein_cost [label="protein_cost", fillcolor="#e8f5e9"];
+    n_regulation [label="regulation", fillcolor="#e8f5e9"];
+    n_regulon [label="regulon", fillcolor="#e8f5e9"];
+    n_structure_fetch [label="structure_fetch", fillcolor="#e8f5e9"];
+    n_pockets [label="pockets", fillcolor="#e8f5e9"];
+    n_metal_regulatory_elements [label="metal_regulatory_elements", fillcolor="#e8f5e9"];
+    n_gap_target [label="gap_target", fillcolor="#e8f5e9"];
+    n_gap_context [label="gap_context", fillcolor="#e8f5e9"];
+    n_control_loops [label="control_loops", fillcolor="#e8f5e9"];
+    n_dna_topology [label="dna_topology", fillcolor="#e8f5e9"];
+    n_dna_architectural [label="dna_architectural", fillcolor="#e8f5e9"];
+    n_dna_loop [label="dna_loop", fillcolor="#e8f5e9"];
+    n_ghost [label="ghost", fillcolor="#e8f5e9"];
+  }
+  subgraph cluster_catalog {
+    label="Catálogo (8)"; style="rounded"; color="#bf360c";
+    catalog_hub [label="", shape=point, style=invis];
+    n_evidence [label="evidence", fillcolor="#fbe9e7"];
+    n_effector_curated [label="effector_curated", fillcolor="#fbe9e7"];
+    n_structure_catalog [label="structure_catalog", fillcolor="#fbe9e7"];
+    n_pocket_catalog [label="pocket_catalog", fillcolor="#fbe9e7"];
+    n_structure [label="structure", fillcolor="#fbe9e7"];
+    n_pocket_pipeline [label="pocket_pipeline", fillcolor="#fbe9e7"];
+    n_pocket_evidence [label="pocket_evidence", fillcolor="#fbe9e7"];
+    n_targets [label="targets", fillcolor="#fbe9e7"];
+  }
+  subgraph cluster_catalog_species {
+    label="Catálogo × especie (17)"; style="rounded"; color="#1565c0";
+    catalog_species_hub [label="", shape=point, style=invis];
+    n_metabolic_edges [label="metabolic_edges", fillcolor="#e3f2fd"];
+    n_go_orthology [label="go_orthology", fillcolor="#e3f2fd"];
+    n_sigma_general [label="sigma_general", fillcolor="#e3f2fd"];
+    n_effector_context [label="effector_context", fillcolor="#e3f2fd"];
+    n_effector_consensus [label="effector_consensus", fillcolor="#e3f2fd"];
+    n_pocket_metals [label="pocket_metals", fillcolor="#e3f2fd"];
+    n_pocket_allostery [label="pocket_allostery", fillcolor="#e3f2fd"];
+    n_complexes [label="complexes", fillcolor="#e3f2fd"];
+    n_effector_structure [label="effector_structure", fillcolor="#e3f2fd"];
+    n_tf_ligand_evidence [label="tf_ligand_evidence", fillcolor="#e3f2fd"];
+    n_substrate_scan [label="substrate_scan", fillcolor="#e3f2fd"];
+    n_substrate_search [label="substrate_search", fillcolor="#e3f2fd"];
+    n_regulatory_network [label="regulatory_network", fillcolor="#e3f2fd"];
+    n_regulatory_cycles [label="regulatory_cycles", fillcolor="#e3f2fd"];
+    n_transport_edges [label="transport_edges", fillcolor="#e3f2fd"];
+    n_target_map [label="target_map", fillcolor="#e3f2fd"];
+    n_curated_pathways [label="curated_pathways", fillcolor="#e3f2fd"];
+  }
+  subgraph cluster_reference_species {
+    label="Referencia × especie (15)"; style="rounded"; color="#6a1b9a";
+    reference_species_hub [label="", shape=point, style=invis];
+    n_metabolism [label="metabolism", fillcolor="#f3e5f5"];
+    n_gap_evidence [label="gap_evidence", fillcolor="#f3e5f5"];
+    n_tf_candidates [label="tf_candidates", fillcolor="#f3e5f5"];
+    n_protein_class [label="protein_class", fillcolor="#f3e5f5"];
+    n_ncrna_go [label="ncrna_go", fillcolor="#f3e5f5"];
+    n_go_mf_cc [label="go_mf_cc", fillcolor="#f3e5f5"];
+    n_labels [label="labels", fillcolor="#f3e5f5"];
+    n_go_bp [label="go_bp", fillcolor="#f3e5f5"];
+    n_sigma [label="sigma", fillcolor="#f3e5f5"];
+    n_effector_orthology [label="effector_orthology", fillcolor="#f3e5f5"];
+    n_mobile [label="mobile", fillcolor="#f3e5f5"];
+    n_mobile_typing [label="mobile_typing", fillcolor="#f3e5f5"];
+    n_taxonomy [label="taxonomy", fillcolor="#f3e5f5"];
+    n_taxonomy_assign [label="taxonomy_assign", fillcolor="#f3e5f5"];
+    n_membrane [label="membrane", fillcolor="#f3e5f5"];
+  }
+  subgraph cluster_benchmark {
+    label="Benchmark (1)"; style="rounded"; color="#37474f";
+    benchmark_hub [label="", shape=point, style=invis];
+    n_validation [label="validation", fillcolor="#eceff1"];
+  }
+  FASTA -> species_hub [lhead=cluster_species, label="genoma"];
+  PROTEINS -> species_hub [lhead=cluster_species];
+  STRUCT -> species_hub [lhead=cluster_species, label="estructura"];
+  PROTEINS -> reference_species_hub [lhead=cluster_reference_species, label="referencia"];
+  REF -> reference_species_hub [lhead=cluster_reference_species, style=dashed];
+  STRUCT -> catalog_hub [lhead=cluster_catalog, label="P2Rank/fpocket"];
+  CATALOG -> catalog_hub [lhead=cluster_catalog, style=dashed];
+  CATALOG -> catalog_species_hub [lhead=cluster_catalog_species, label="cache"];
+  PROTEINS -> catalog_species_hub [lhead=cluster_catalog_species, style=dashed, label="especie"];
+  REF -> benchmark_hub [lhead=cluster_benchmark, style=dashed];
+  CATALOG -> benchmark_hub [lhead=cluster_benchmark, style=dashed];
+}

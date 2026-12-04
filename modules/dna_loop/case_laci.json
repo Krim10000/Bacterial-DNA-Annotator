@@ -1,0 +1,51 @@
+{
+  "case_id": "laci_operators",
+  "role": "case_study_not_training",
+  "training": false,
+  "organism": "Escherichia coli K-12",
+  "genome": "ecoli_k12",
+  "contig": "NC_000913.3",
+  "notes": [
+    "Caso de estudio para la interfaz dna_loop; no es un set de entrenamiento.",
+    "O1 tiene coordenada verificada en docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL).",
+    "O2 y O3 se dejan not_located: no se inventan coordenadas.",
+    "Un par geometricamente compatible no demuestra un loop."
+  ],
+  "sites": [
+    {
+      "site_id": "lacO1",
+      "start": 366323,
+      "end": 366343,
+      "strand": "-",
+      "motif": "lacO1",
+      "family": "LacI",
+      "source": "docs/INTERGENIC_MOTIF_SCAN.md; PDB 1JWL",
+      "evidence": "curated_coordinate",
+      "status": "located"
+    },
+    {
+      "site_id": "lacO2",
+      "start": null,
+      "end": null,
+      "strand": "",
+      "motif": "lacO2",
+      "family": "LacI",
+      "source": "literatura; no verificada en este repositorio",
+      "evidence": "not_located",
+      "status": "not_located",
+      "reason": "Coordenada no verificada; no se inventa."
+    },
+    {
+      "site_id": "lacO3",
+      "start": null,
+      "end": null,
+      "strand": "",
+      "motif": "lacO3",
+      "family": "LacI",
+      "source": "literatura; no verificada en este repositorio",
+      "evidence": "not_located",
+      "status": "not_located",
+      "reason": "Coordenada no verificada; no se inventa."
+    }
+  ]
+}

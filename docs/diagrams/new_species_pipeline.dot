@@ -1,0 +1,103 @@
+digraph new_species {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", fontsize=12,
+         nodesep=0.35, ranksep=0.55, pad=0.3, size="16,8",
+         label="Nueva especie · flujo de información y evidencia", labelloc=t,
+         fontsize=18, fontcolor="#111827"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9,
+        margin="0.12,0.06", penwidth=1.1];
+  edge [color="#4b5563", arrowsize=0.7, penwidth=1.2, fontname="Helvetica",
+        fontsize=8];
+
+  subgraph cluster_input {
+    label="1 · Entradas"; style="rounded,dashed"; color="#9ca3af";
+    fontcolor="#374151";
+    fasta [label="FASTA / GFF\n(referencia o usuario)", fillcolor="#dbeafe", color="#60a5fa"];
+    genes [label="genes.tsv\noperones.tsv", fillcolor="#dbeafe", color="#60a5fa"];
+    prot [label="proteínas\n(proteoma)", fillcolor="#dbeafe", color="#60a5fa"];
+    struct [label="estructuras\nPDB / AFDB / pockets", fillcolor="#f3e8ff", color="#a78bfa"];
+  }
+
+  subgraph cluster_base {
+    label="2 · Base"; style="rounded"; color="#9ca3af";
+    ann [label="annotation\nCDS · tRNA · rRNA", fillcolor="#e0f2fe", color="#38bdf8"];
+    reg [label="regulation\noperones · promotores", fillcolor="#e0f2fe", color="#38bdf8"];
+    tf [label="tf_candidates\nDBD · familia · contexto", fillcolor="#e0f2fe", color="#38bdf8"];
+  }
+
+  subgraph cluster_reg {
+    label="3 · Regulación"; style="rounded"; color="#9ca3af";
+    sig [label="sigma_general\npromotores sigma", fillcolor="#dcfce7", color="#4ade80"];
+    den [label="de_novo_tfbs\nclases TREEMM", fillcolor="#dcfce7", color="#4ade80"];
+    ppwm [label="prodoric_pwms\nPWM por especie", fillcolor="#dcfce7", color="#4ade80"];
+    mta [label="motif_tf_assignment\nmotivo → TF (soft)", fillcolor="#dcfce7", color="#4ade80"];
+    regulon [label="regulon\nTF→operón (PRODORIC + motif)", fillcolor="#dcfce7", color="#4ade80"];
+  }
+
+  subgraph cluster_met {
+    label="4 · Metabolismo y transporte"; style="rounded"; color="#9ca3af";
+    ec [label="metabolism\nDIAMOND → Swiss-Prot\n→ EC → Rhea", fillcolor="#fef3c7", color="#fbbf24"];
+    me [label="metabolic_edges\nreacción→metabolito", fillcolor="#fef3c7", color="#fbbf24"];
+    tr [label="transport_inference\nimport/export (soft)", fillcolor="#fef3c7", color="#fbbf24"];
+  }
+
+  subgraph cluster_eff {
+    label="5 · Efectores y ligandos"; style="rounded"; color="#9ca3af";
+    fp [label="functional_prior\nrol · efector · signo", fillcolor="#fce7f3", color="#f472b6"];
+    eo [label="effector_orthology", fillcolor="#fce7f3", color="#f472b6"];
+    ctx [label="effector_context", fillcolor="#fce7f3", color="#f472b6"];
+    rp [label="effector_regprecise\n(catálogo)", fillcolor="#fce7f3", color="#f472b6"];
+    up [label="effector_uniprot\n(texto/GO)", fillcolor="#fce7f3", color="#f472b6"];
+    hol [label="holo_ligand_evidence\nHETATM", fillcolor="#fce7f3", color="#f472b6"];
+    tle [label="tf_ligand_evidence\npocket + consenso", fillcolor="#fce7f3", color="#f472b6"];
+    cons [label="effector_consensus\nconsenso + conflictos", fillcolor="#fce7f3", color="#f472b6"];
+  }
+
+  subgraph cluster_net {
+    label="6 · Red y ciclos"; style="rounded"; color="#9ca3af";
+    net [label="regulatory_network\nnodos · aristas · procedencia", fillcolor="#ede9fe", color="#a78bfa"];
+    cyc [label="regulatory_cycles\nciclos topológicos", fillcolor="#ede9fe", color="#a78bfa"];
+    soft [label="soft_evidence_consensus\ngates", fillcolor="#ede9fe", color="#a78bfa"];
+    cmp [label="comparación\n49 lazos", fillcolor="#ede9fe", color="#a78bfa"];
+  }
+
+  fasta -> ann;
+  ann -> prot;
+  ann -> reg;
+  reg -> tf;
+  reg -> sig;
+  sig -> den;
+  den -> mta;
+  ppwm -> mta;
+  mta -> regulon;
+  reg -> regulon;
+  prot -> ec;
+  ec -> me;
+  prot -> tr;
+  tf -> fp;
+  fp -> eo;
+  fp -> ctx;
+  rp -> cons;
+  up -> cons;
+  fp -> cons;
+  eo -> cons;
+  ctx -> cons;
+  struct -> hol;
+  struct -> tle;
+  hol -> cons;
+  tle -> cons;
+  me -> net;
+  tr -> net;
+  regulon -> net;
+  mta -> net;
+  cons -> net;
+  net -> cyc;
+  cyc -> cmp;
+  cyc -> soft;
+  cons -> soft;
+  hol -> cons [style=dashed];
+  tle -> cons [style=dashed];
+
+  note [shape=note, style="rounded,filled", fillcolor="#fff7ed",
+        color="#fb923c", label="Regla: cada etapa reutiliza caché.\nSi falta un dato, se ejecuta su productor;\nsi no hay evidencia, queda not_checked.\nNunca se inventa un loop."];
+  cyc -> note [style=dotted, arrowhead=none];
+}

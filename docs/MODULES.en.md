@@ -18,7 +18,31 @@ The GUI **has no hand-written tab per module**. The
 - the **🧪 Test module** button,
 - the **▶️ Run module** button if the module implements it.
 
+## Scope (`scope`)
+
+Each module also declares its architectural **scope**:
+
+```python
+MODULE = Module(
+    ...,
+    scope="catalog_species",  # species | catalog | catalog_species |
+                              # reference_species | benchmark
+)
+```
+
+This is neither `category` nor `input_kind`: it declares which artifacts the
+module needs. `modes` declares which backends are implemented (`catalog`,
+`species`, `comparative`, `benchmark`). A `catalog_species` module with only
+`modes=("catalog",)` is an **incomplete dual design**, not a species tool.
+
+See [`MODULE_SCOPES.md`](MODULE_SCOPES.md) and
+[`MODULE_MODES.md`](MODULE_MODES.md).
+
 ## Adding a module
+
+> 📘 Full template, lifecycle (script → module → contract → DAG), credit
+> decorators and registry debt: **[`MODULE_CONTRACT.md`](MODULE_CONTRACT.md)**
+> (Spanish).
 
 ```text
 modules/
@@ -41,6 +65,8 @@ MODULE = Module(
     summary="Qué hace, en una frase.",
     order=70,
     category="genómica",
+    scope="species",
+    modes=("species",),
     options=(
         Option("activo", "Activar análisis", "bool", True,
                help="Qué hace esta opción."),
@@ -127,9 +153,23 @@ Metabolism consumes the proteins from Annotation).
 | id | name | options | GUI run |
 |---|---|---|---|
 | `annotation` | FASTA annotation | 10 | yes |
+| `rrna` | Ribosomal RNA | 2 | yes (FASTA) |
+| `oric` | Replication origin | 1 | yes (FASTA) |
 | `metabolism` | Metabolic network and gaps | 5 | yes (requires data) |
+| `evidence` | Gap evidence | 3 | ✅ table summary |
+| `protein_cost` | Amino-acid cost | 2 | ✅ per-genome computation |
+| `protein_class` | Protein classes | 1 | ✅ per-genome summary |
+| `ncrna_go` | RNA GO | 0 | ✅ per-genome |
 | `regulation` | Regulation and operons | 4 | ✅ per-genome summary |
+| `go_mf_cc` | GO MF/CC | 0 | ✅ per-genome |
+| `labels` | Process labels | 4 | ✅ per-genome |
+| `go_bp` | GO BP | 0 | ✅ per-genome propagation |
+| `sigma` | Sigma factors and promoters | 13 | ✅ one genome; `--all` for 400 |
 | `structure` | Structure and filters | 6 | ✅ global summary |
+| `pockets` | Pockets (P2Rank/fpocket) | 4 | yes (PDB/mmCIF) |
+| `pocket_metals` | Pocket metals | 4 | ✅ classifies tables |
+| `pocket_allostery` | Pocket allostery | 2 | ✅ classifies tables |
+| `complexes` | Protein complexes | 2 | ✅ per-genome summary |
 | `mobile` | Mobile elements and defense | 4 | ✅ per-genome summary |
 | `ghost` | Ghost genes | 3 | ✅ runs on FASTA |
 | `taxonomy` | Taxonomy and ANI | 4 | ✅ per-genome summary |
@@ -138,9 +178,12 @@ Metabolism consumes the proteins from Annotation).
 | `validation` | Validation and benchmarks | 4 | ✅ global summary |
 
 The summary modules read already-computed tables/JSON and return verifiable
-counts; they **do not recompute** the pipeline. `ghost` does run the ORF engine
-on an input FASTA. All of them can be tested with
+counts; they **do not recompute** the pipeline. `pockets` runs P2Rank/fpocket;
+`ghost` runs the ORF engine; `oric` and `rrna` run their engine on a FASTA. All of them can be tested with
 `python -m modules --selftest <id>`.
+
+Each module has its own card in `modules/<id>/README.md`; the index and data
+flow are in [`modules/README.md`](../modules/README.md).
 
 ## CLI
 
@@ -176,3 +219,7 @@ behind it without touching the GUI. The folder plan is in
 `webapp.annotator` and `webapp.metabolism`; those that do not yet run from the
 GUI show their status and their self-test, and will keep working when the
 internal paths change.
+
+---
+
+_Última modificación: 2026-11-27._

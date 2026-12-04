@@ -57,3 +57,7 @@ Script:
 ```bash
 python scripts/labels/11_build_bsu_sigmulon.py
 ```
+
+---
+
+_Última modificación: 2026-11-26._

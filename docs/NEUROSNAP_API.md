@@ -220,3 +220,7 @@ Reglas:
 - `closure=no` siempre.
 - AlphaFill puede tener clashes; se filtra ≤20.
 - Foldseek top puede no ser el homólogo esperado; se conserva el resultado real.
+
+---
+
+_Última modificación: 2026-11-25._

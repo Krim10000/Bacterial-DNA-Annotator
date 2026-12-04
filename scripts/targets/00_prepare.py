@@ -19,6 +19,9 @@ with open(OUT/"targets.tsv","w",newline="") as fh:
     w=csv.DictWriter(fh,fieldnames=list(targets[0].keys()),delimiter="\t"); w.writeheader(); w.writerows(targets)
 # genomas con gap en targets P1/P2
 q=list(csv.DictReader(open(E/"essential_gap_queue.tsv"),delimiter="\t"))
+only={g.strip() for g in os.environ.get("TARGET_GENOMES","").split(",") if g.strip()}
+if only:
+    q=[r for r in q if r["genome"] in only]
 pairs=[]
 for r in q:
     t=by_key.get((r["map_id"],r["gap"]))

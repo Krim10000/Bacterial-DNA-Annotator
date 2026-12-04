@@ -189,3 +189,7 @@ red (socket bloqueado durante una búsqueda local).
 - [`THREE_PROTEIN_PATHS.md`](THREE_PROTEIN_PATHS.md): qué significa A/B/C.
 - [`CPU_GPU_LIMITS.md`](CPU_GPU_LIMITS.md): qué puede y no puede CPU.
 - [`NO_HIT_CPU_PLAN.md`](NO_HIT_CPU_PLAN.md): priorización antes de buscar.
+
+---
+
+_Última modificación: 2026-11-25._

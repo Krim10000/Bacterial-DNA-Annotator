@@ -126,3 +126,7 @@ Cada fila puede llevar: `status`, `status_validated_by`, `status_reason`,
 - Endosimbiontes y GC skew: Gil et al. 2003.
 - Cianobacterias DnaA-independientes: Ohbayashi et al.
 - Mollicutes: MMBR 1998.
+
+---
+
+_Última modificación: 2026-11-20._

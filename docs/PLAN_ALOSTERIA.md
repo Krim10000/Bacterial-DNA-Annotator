@@ -669,3 +669,7 @@ Documentación, limitaciones y qué haría falta para producción: [`PIPELINE_GE
   mide mejor, ver `NEW_MODEL_DESIGN.md` §0).
 - Diseño de novo (RFdiffusion/ProteinMPNN): anterior a tener el módulo de efector validado.
 - FBA y metabolismo: sin cambios.
+
+---
+
+_Última modificación: 2026-11-25._

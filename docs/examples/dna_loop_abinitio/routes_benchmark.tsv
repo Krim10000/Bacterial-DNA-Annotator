@@ -1,0 +1,13 @@
+route	operon	known_bp	best_bp	delta	phase	tier	tf	note
+kmer	lacZYA	401;92	111	19	opposite_face	A_tf_context	lacI	
+kmer	araBAD	211	202	9	intermediate	A_tf_context	araC	
+kmer	galETKM	113	253	140	same_face	A_tf_context	modE	
+treemm	lacZYA	401;92	352	49	opposite_face	A_tf_context	lacI	
+treemm	araBAD	211	252	41	same_face	A_tf_context	araC	
+treemm	galETKM	113	265	152	intermediate	A_tf_context	modE	
+ensemble	lacZYA	401;92	111	19	opposite_face	A_tf_context	lacI	
+ensemble	araBAD	211	202	9	intermediate	A_tf_context	araC	
+ensemble	galETKM	113	253	140	same_face	A_tf_context	modE	
+halfsite	lacZYA	401;92	472	71	same_face	A_tf_context	lacI	
+halfsite	araBAD	211	78	133	opposite_face	A_tf_context	araC	
+halfsite	galETKM	113	83	30	same_face	A_tf_context	modE	

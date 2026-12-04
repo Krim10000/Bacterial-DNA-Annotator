@@ -42,3 +42,7 @@ como amarillo. El pipeline nuevo usa el mismo modelo mediante
 - Muchos clusters son `nuevo`/baja confianza.
 - Es una hipótesis de asociación, no interacción física.
 - No se usa para cerrar brechas.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -37,3 +37,7 @@ no lo lee, cita:
 Cita también las herramientas y bases de datos que hicieron posible tu
 resultado; están en `THIRD_PARTY_LICENSES.md` y en la página **Créditos** de la
 interfaz.
+
+---
+
+_Última modificación: 2026-11-23._

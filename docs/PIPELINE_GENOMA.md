@@ -366,3 +366,7 @@ genoma".
 
 La diferencia entre esas dos frases es toda la diferencia entre un resultado y una
 promesa.
+
+---
+
+_Última modificación: 2026-11-25._

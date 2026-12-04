@@ -1,5 +1,9 @@
 # Capa regulatoria (L2 + L3)
 
+> **Última modificación:** 2026-11-27
+> **Tipo:** componente de pipeline (sin `module.py`; el módulo GUI
+> [`regulation`](../../modules/regulation/README.md) resume sus tablas).
+
 Convierte la anotación de un genoma bacteriano en **unidades de transcripción**
 (L2) y en un **regulón** con reglas ejecutables en pseudo-código (L3). Es la
 capa que faltaba entre "bolsa de CDS" y "programa": el `if` de la bacteria vive
@@ -150,3 +154,16 @@ PF04539/PF04545/PF04997. Se declara `pfam_checked=false`, no se finge.
    el dominio sin nombre entra como `novel`. `Sigma70_r4` es un HTH compartido
    con reguladores de respuesta: solo no basta.
 7. **`15_gate.py`** genera `GATE.md` con los 20 operones curados.
+
+## Herramientas y bases de datos
+
+| Recurso | Uso | Licencia | Crédito |
+|---|---|---|---|
+| **RegulonDB** | operones/TSS/promotores/TF de K-12 | académico, no comercial | [Tierrafría et al. 2022](https://doi.org/10.1093/nar/gkab1050) |
+| **DBTBS** | TSS/promotores de *B. subtilis* | académico; registro | [DBTBS](http://dbtbs.hgc.jp/) |
+| **BSGatlas** | TSS de alto rendimiento | ver licencia del recurso | [BSGatlas](https://bsgatlas.raikowski.com/) |
+| **ViennaRNA** | ΔG de horquillas | licencia propia, Univ. Viena | [Lorenz et al. 2011](https://doi.org/10.1186/1748-7188-6-26) |
+| **DIAMOND** | tabla génica y homólogos | GPL-3.0 | [Buchfink et al. 2021](https://doi.org/10.1038/s41592-021-01101-x) |
+| **HMMER / Pfam** | inventario de dominios | BSD-3-Clause / CC0 | [Mistry et al. 2021](https://doi.org/10.1093/nar/gkaa913) |
+
+Detalle legal: [`CREDITOS.md`](../../CREDITOS.md).

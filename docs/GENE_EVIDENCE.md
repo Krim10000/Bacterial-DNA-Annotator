@@ -121,3 +121,7 @@ Limpieza aplicada:
 
 El archivo ya es consumible; `no_data` se emite una vez por gen sin evidencia
 (salvo un residuo mínimo de duplicados que se puede deduplicar después).
+
+---
+
+_Última modificación: 2026-11-26._

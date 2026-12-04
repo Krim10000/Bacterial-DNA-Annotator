@@ -115,3 +115,7 @@ pLDDT/pTM bajos ni cuando F1/F2 no tienen señal.
 - F3 bolsillo no es sitio activo.
 - F4 cofactor no define reacción.
 - F5 ausente no es negativo.
+
+---
+
+_Última modificación: 2026-11-25._

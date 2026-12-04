@@ -63,3 +63,7 @@ modal container stop <container_id> # un contenedor suelto
 | fecha | qué | apps | cerrado |
 |---|---|---|---|
 | 2026-11-21 | Boltz-2 (smoke, six, repaired) + ANM (35 TFs) + LacI oligómero + especificidad de bisagra | 11 | sí, 11/11 stopped, 0 contenedores |
+
+---
+
+_Última modificación: 2026-11-25._

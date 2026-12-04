@@ -76,3 +76,7 @@ pending = [r for r in rows if not (OUT / "pdb" / f"{r['uniprot']}.pdb").exists()
 - Mini-lotes de 10–20.
 - Checkpoint después de cada mini-lote.
 - Descargar/copiar antes de cerrar.
+
+---
+
+_Última modificación: 2026-11-23._

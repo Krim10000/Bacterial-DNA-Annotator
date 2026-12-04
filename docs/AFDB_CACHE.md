@@ -205,3 +205,7 @@ catálogo ni la caché cambian.
 - PAE no es evidencia experimental.
 - No ejecutar descargas masivas durante pruebas: usar `--limit 10`,
   `--workers 1` y `--delay 1.5`; `--dry-run` para inspeccionar.
+
+---
+
+_Última modificación: 2026-11-25._

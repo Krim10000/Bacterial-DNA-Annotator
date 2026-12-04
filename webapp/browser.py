@@ -34,6 +34,7 @@ import csv
 import json
 import math
 import re
+from functools import lru_cache
 
 import pandas as pd
 
@@ -48,11 +49,20 @@ import streamlit as st
 from streamlit.components.v1 import declare_component
 
 from i18n import tr
+from status_i18n import status_label, translate_status_columns
 import gene_card as _gene_card
+try:  # caché de TSV (evita reparsear en cada rerun de Streamlit)
+    import data_cache as _data_cache
+except ImportError:  # pragma: no cover
+    from webapp import data_cache as _data_cache  # type: ignore
 try:
     import complex_pae_ui as _complex_pae_ui
 except Exception:
     _complex_pae_ui = None
+
+#: Columnas que muestran estados técnicos; solo se traducen al pintar.
+STATUS_COLUMNS = ("status", "sigma_status", "complex_status", "confidence",
+                  "local_class", "evidence_strength")
 
 # ---------------------------------------------------------------- constantes
 GENE_FWD = "#4a7ebb"
@@ -437,25 +447,33 @@ def load_go_mf_cc(data_root: Path, genome: str) -> pd.DataFrame:
                  _p(data_root.parent, "results", "go_mf_cc", genome)):
         path = root / "gene_go.tsv"
         if path.exists():
-            try:
-                raw = pd.read_csv(path, sep="\t", dtype=str).fillna("")
-            except Exception:
-                return pd.DataFrame()
-            if raw.empty:
-                return raw
-            rows = []
-            for gid, grp in raw.groupby("gene_id"):
-                mf = sorted({r["go_name"] for _, r in grp.iterrows()
-                             if r.get("aspect") == "F" and r.get("go_name")})
-                cc = sorted({r["go_name"] for _, r in grp.iterrows()
-                             if r.get("aspect") == "C" and r.get("go_name")})
-                src = sorted({str(r.get("source", "")) for _, r in grp.iterrows()
-                              if r.get("source")})
-                rows.append({"gene_id": gid, "mf": "; ".join(mf), "cc": "; ".join(cc),
-                             "n_mf": len(mf), "n_cc": len(cc),
-                             "sources": "; ".join(src)})
-            return pd.DataFrame(rows)
+            return _data_cache.memo(path, "go_mf_cc",
+                                    lambda: _build_go_mf_cc(path))
     return pd.DataFrame()
+
+
+def _join_unique(values) -> str:
+    return "; ".join(sorted({str(v) for v in values if str(v)}))
+
+
+def _build_go_mf_cc(path: Path) -> pd.DataFrame:
+    """Agrega MF/CC por gen con groupby (sin iterrows: K-12 es grande)."""
+    raw = _data_cache.read_tsv(path)
+    if raw.empty:
+        return raw
+    genes = sorted(set(raw["gene_id"].astype(str)))
+    mf = raw[raw["aspect"] == "F"].groupby("gene_id")["go_name"].apply(
+        _join_unique)
+    cc = raw[raw["aspect"] == "C"].groupby("gene_id")["go_name"].apply(
+        _join_unique)
+    src = raw.groupby("gene_id")["source"].apply(_join_unique)
+    frame = pd.DataFrame({"gene_id": genes})
+    for column, series in (("mf", mf), ("cc", cc), ("sources", src)):
+        frame[column] = frame["gene_id"].map(series).fillna("")
+    frame["n_mf"] = frame["mf"].map(lambda value: len([x for x in value.split("; ") if x]))
+    frame["n_cc"] = frame["cc"].map(lambda value: len([x for x in value.split("; ") if x]))
+    return frame
+
 
 
 def load_go_bp(data_root: Path, genome: str) -> pd.DataFrame:
@@ -463,17 +481,25 @@ def load_go_bp(data_root: Path, genome: str) -> pd.DataFrame:
     for root in (_p(data_root, "labels", "go_bp", genome),
                  _p(data_root.parent, "results", "go_bp", genome)):
         path = root / "gene_bp.tsv"
-        if not path.exists(): continue
-        try: raw = pd.read_csv(path, sep="\t", dtype=str).fillna("")
-        except Exception: return pd.DataFrame()
-        if raw.empty: return raw
-        rows = []
-        for gid, grp in raw.groupby("gene_id"):
-            bps = sorted({r["bp_go_name"] for _, r in grp.iterrows() if r.get("bp_go_name")})
-            rows.append({"gene_id": gid, "bp": "; ".join(bps), "n_bp": len(bps),
-                         "sources": "; ".join(sorted({str(r.get("source","")) for _,r in grp.iterrows()}))})
-        return pd.DataFrame(rows)
+        if path.exists():
+            return _data_cache.memo(path, "go_bp",
+                                    lambda: _build_go_bp(path))
     return pd.DataFrame()
+
+
+def _build_go_bp(path: Path) -> pd.DataFrame:
+    raw = _data_cache.read_tsv(path)
+    if raw.empty:
+        return raw
+    genes = sorted(set(raw["gene_id"].astype(str)))
+    bp = raw.groupby("gene_id")["bp_go_name"].apply(_join_unique)
+    src = raw.groupby("gene_id")["source"].apply(_join_unique)
+    frame = pd.DataFrame({"gene_id": genes})
+    frame["bp"] = frame["gene_id"].map(bp).fillna("")
+    frame["sources"] = frame["gene_id"].map(src).fillna("")
+    frame["n_bp"] = frame["bp"].map(lambda value: len([x for x in value.split("; ") if x]))
+    return frame
+
 
 
 def load_ncrna_go(data_root: Path, genome: str) -> pd.DataFrame:
@@ -483,7 +509,7 @@ def load_ncrna_go(data_root: Path, genome: str) -> pd.DataFrame:
         path = root / "ncrna_go.tsv"
         if path.exists():
             try:
-                return pd.read_csv(path, sep="\t", dtype=str).fillna("")
+                return _data_cache.read_tsv(path)
             except Exception:
                 return pd.DataFrame()
     return pd.DataFrame()
@@ -501,7 +527,7 @@ def load_tables(data_root: Path, genome: str) -> dict:
     out: dict[str, pd.DataFrame] = {}
     for name in ("genes", "operons", "promoters"):
         path = reg / f"{name}.tsv"
-        out[name] = (pd.read_csv(path, sep="\t", dtype=str).fillna("")
+        out[name] = (_data_cache.read_tsv(path)
                      if path.exists() else pd.DataFrame())
     out["go_mf_cc"] = load_go_mf_cc(data_root, genome)
     out["ncrna_go"] = load_ncrna_go(data_root, genome)
@@ -509,18 +535,18 @@ def load_tables(data_root: Path, genome: str) -> dict:
     hp = _p(data_root, "operon_finder", f"{genome}_hairpins.tsv")
     if not hp.exists() and genome == "demo":
         hp = DEMO_DIR / "hairpins.tsv"
-    out["hairpins"] = (pd.read_csv(hp, sep="\t", dtype=str).fillna("")
+    out["hairpins"] = (_data_cache.read_tsv(hp)
                        if hp.exists() else pd.DataFrame())
     cx = _p(data_root, "complexes", f"{genome}.complexes.tsv")
     if not cx.exists() and genome == "demo":
         cx = DEMO_DIR / "complexes.tsv"
-    out["complexes"] = (pd.read_csv(cx, sep="\t", dtype=str).fillna("")
+    out["complexes"] = (_data_cache.read_tsv(cx)
                         if cx.exists() else pd.DataFrame())
     if out["complexes"].empty:
         # Transferencia K-12: no trae coordenadas; se derivan de genes.tsv.
         tp = _p(data_root, "complexes", f"transfer_{genome}.tsv")
         if tp.exists() and not out["genes"].empty:
-            tr = pd.read_csv(tp, sep="\t", dtype=str).fillna("")
+            tr = _data_cache.read_tsv(tp)
             gmap = {str(r.get("gene_id") or r.get("locus_tag")): r
                     for _, r in out["genes"].iterrows()}
             rows = []
@@ -556,7 +582,7 @@ def load_tables(data_root: Path, genome: str) -> dict:
     mp = _p(data_root, "complexes", f"model_{genome}.complexes.tsv")
     if mp.exists():
         try:
-            model = pd.read_csv(mp, sep="\t", dtype=str).fillna("")
+            model = _data_cache.read_tsv(mp)
             if not model.empty:
                 if out["complexes"].empty:
                     out["complexes"] = model
@@ -578,9 +604,20 @@ def load_tables(data_root: Path, genome: str) -> dict:
             df[col] = pd.to_numeric(df[col], errors="coerce")
     # Pista sigma opcional: siempre presente como DataFrame (vacía si falta el
     # TSV), para que la tabla, el SVG y la ficha compartan la misma fuente.
-    out["sigma"] = load_sigma_promoters(
-        Path(data_root), genome, operons=out.get("operons"),
-        genes=out.get("genes"))
+    # Se memoiza por fichero+mtime de sigma/genes/operones: la resolución de
+    # coordenadas es costosa y solo cambia si cambian esos TSV.
+    _sigma_path = _p(data_root, "sigma", str(genome), "sigma_promoters.tsv")
+    _sigma_tag = (f"load_sigma:{genome}:"
+                  f"{_data_cache.signature(reg / 'genes.tsv')}:"
+                  f"{_data_cache.signature(reg / 'operons.tsv')}")
+    out["sigma"] = _data_cache.memo(
+        _sigma_path, _sigma_tag,
+        lambda: load_sigma_promoters(
+            Path(data_root), genome, operons=out.get("operons"),
+            genes=out.get("genes")))
+    sf = _p(data_root, "sigma", str(genome), "sigma_factors.tsv")
+    out["sigma_factors"] = (_data_cache.read_tsv(sf)
+                            if sf.exists() else pd.DataFrame())
     return out
 
 
@@ -684,7 +721,7 @@ def _read_optional_sigma_table(path: Path) -> pd.DataFrame:
     try:
         if not Path(path).is_file():
             return pd.DataFrame()
-        return pd.read_csv(path, sep="\t", dtype=str).fillna("")
+        return _data_cache.read_tsv(path)
     except (OSError, ValueError, pd.errors.ParserError, pd.errors.EmptyDataError):
         return pd.DataFrame()
 
@@ -694,18 +731,21 @@ def _sigma_index(tables: pd.DataFrame | None) -> dict[str, dict]:
         return {}
     if "operon_id" not in tables.columns:
         return {}
-    return {str(r.get("operon_id")): r.to_dict() for _, r in tables.iterrows()}
+    # ``to_dict("index")`` evita iterrows (K-12: 2.544 operones por rerun).
+    return {str(key): row for key, row in
+            tables.set_index("operon_id").to_dict("index").items()}
 
 
 def _sigma_gene_index(genes: pd.DataFrame | None) -> dict[str, dict]:
     if not isinstance(genes, pd.DataFrame) or genes.empty:
         return {}
     out: dict[str, dict] = {}
-    for _, g in genes.iterrows():
+    # Un único recorrido de dicts, sin construir una Series por gen/fila.
+    for row in genes.to_dict("records"):
         for key in ("gene_id", "locus_tag", "gene_name"):
-            val = _text(g.get(key)).strip()
+            val = _text(row.get(key)).strip()
             if val:
-                out[val] = g.to_dict()
+                out[val] = row
     return out
 
 
@@ -775,7 +815,7 @@ def load_sigma_promoters(data_root: Path, genome: str, *,
                 warning=(f"No hay anotaciones sigma para {genome}: falta "
                          f"{path}. El navegador funciona sin esta pista; "
                          "genera las salidas con el módulo «sigma»."))
-        raw = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+        raw = _data_cache.read_tsv(path)
     except (OSError, ValueError, pd.errors.ParserError,
             pd.errors.EmptyDataError) as exc:
         return _sigma_attrs(
@@ -805,7 +845,7 @@ def load_sigma_promoters(data_root: Path, genome: str, *,
 
     starts, ends, contigs, strands = [], [], [], []
     tiers, colors = [], []
-    for _, row in out.iterrows():
+    for row in out.to_dict("records"):
         c, s, start, end = _sigma_row_span(row, op_map, gene_map)
         starts.append(start if start is not None else "")
         ends.append(end if end is not None else "")
@@ -956,7 +996,7 @@ def search(data_root: Path, genome: str, query: str, tables: dict) -> list[dict]
     if q.upper().startswith("RHEA:"):
         gm = _p(data_root, "metabolism", "genemaps", f"{genome}_gene_map.tsv")
         if gm.exists():
-            df = pd.read_csv(gm, sep="\t", dtype=str).fillna("")
+            df = _data_cache.read_tsv(gm)
             for _, r in df[df["rhea_id"].str.upper() == q.upper()].head(20).iterrows():
                 hits.append({"etiqueta": f"{r.get('gene_id','')} · {r.get('product','')[:60]}",
                              "contig": r.get("contig"), "pos": int(r.get("start") or 0),
@@ -1243,9 +1283,16 @@ def svg(tables: dict, contig: str, start: int, end: int,
         suspects if suspects is not None else pd.DataFrame(),
     ))
     Y["ruler"] = 28
+    _aria = (f"Ventana lineal del genoma: contig {contig}, posiciones "
+             f"{start:,}–{end:,} pb, {span:,} pb visibles. Cada gen es una "
+             "flecha en su sentido de lectura; los elementos y su tabla "
+             "equivalente están debajo.")
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="{height}" '
-         f'viewBox="0 0 {width} {height}" font-family="sans-serif" '
-         f'style="background:#fff;border-radius:8px">']
+         f'viewBox="0 0 {width} {height}" font-family="sans-serif" role="img" '
+         f'aria-label="{_esc_attr(_aria)}" '
+         f'style="background:#fff;border-radius:8px">',
+         f'<title>{_esc_attr(_aria)}</title>',
+         f'<desc>{_esc_attr(_aria)}</desc>']
     if focus_id or highlight_all:
         o.append("<style>"
                  ".hit.sel-hit>rect,.hit.sel-hit>circle,.hit.sel-hit>line,"
@@ -1586,7 +1633,7 @@ def svg(tables: dict, contig: str, start: int, end: int,
                        f"{_text(s.get('sigma_class')) or 'clase —'} · "
                        f"operón {label} · {s0:,}–{e0:,} pb · "
                        f"confianza {conf_label} ({tier}) · "
-                       f"estado {_text(s.get('sigma_status')) or '—'} · "
+                       f"estado {status_label(_text(s.get('sigma_status')) or '—')} · "
                        f"hebra {sec or 'no determinada'}")
                 dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
                 # banda del operón (muy tenue) + marca del promotor en su start
@@ -1641,7 +1688,7 @@ def suspects_window(data_root: Path, genome: str, contig: str,
     path = Path(data_root) / "metabolism" / "operon_suspects.tsv"
     if not path.exists():
         return pd.DataFrame()
-    df = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+    df = _data_cache.read_tsv(path)
     df = df[df["genome"] == genome]
     if "contig" in df and contig:
         df = df[df["contig"] == contig]
@@ -2123,7 +2170,7 @@ def element_span(kind: str, ident: str, tables: dict,
         detail = (f"{sigma_short(sigma_name)} · "
                   f"{_text(row.get('sigma_class')) or 'clase —'} · "
                   f"confianza {_text(row.get('confidence_label')) or tier} "
-                  f"({tier}) · estado {_text(row.get('sigma_status')) or '—'}")
+                  f"({tier}) · estado {status_label(_text(row.get('sigma_status')) or '—')}")
         return {"kind": kind, "id": str(sid),
                 "label": f"{sigma_short(sigma_name)} · {label}",
                 "contig": str(row.get("contig") or contig or ""),
@@ -2168,7 +2215,7 @@ def element_span(kind: str, ident: str, tables: dict,
             return None
         start, end = coords
         cid = row.get("complex_id") or f"{start}-{end}"
-        detail = (f"{row.get('status', '—')} · confianza "
+        detail = (f"{status_label(row.get('status', '—'))} · confianza "
                   f"{row.get('confidence', '—')}")
         return {"kind": kind, "id": str(cid),
                 "label": str(row.get("name") or cid),
@@ -2421,7 +2468,7 @@ def all_elements_on_screen(tables: dict, contig: str, start: int, end: int,
         detail = (f"{sigma_short(sigma_name)} · "
                   f"{_text(r.get('sigma_class')) or 'clase —'} · "
                   f"confianza {conf_label} ({tier}) · "
-                  f"estado {_text(r.get('sigma_status')) or '—'}")
+                  f"estado {status_label(_text(r.get('sigma_status')) or '—')}")
         add("sigma", sid, f"{sigma_short(sigma_name)} · {label}",
             s_int, e_int, detail)
 
@@ -2456,7 +2503,7 @@ def all_elements_on_screen(tables: dict, contig: str, start: int, end: int,
     for _, r in complexes.iterrows():
         s_int, e_int = _as_int(r.get("start")), _as_int(r.get("end"))
         cid = r.get("complex_id") or f"{s_int}-{e_int}"
-        detail = (f"{r.get('status', '—')} · confianza "
+        detail = (f"{status_label(r.get('status', '—'))} · confianza "
                   f"{r.get('confidence', '—')}")
         add("complex", cid, r.get("name") or cid, s_int, e_int, detail)
 
@@ -2784,6 +2831,75 @@ def _go_for_gene(tables: dict, g: dict) -> dict:
     return out
 
 
+@lru_cache(maxsize=4)
+def _sigma_pockets_cached(path: str, mtime: float) -> pd.DataFrame:
+    return _data_cache.read_tsv(path)
+
+
+def load_sigma_pockets(data_root: Path | None) -> pd.DataFrame:
+    """Pockets de sigma del proyecto, cacheados por ruta+mtime."""
+    if data_root is None:
+        return pd.DataFrame()
+    path = Path(data_root) / "sigma" / "structures" / "sigma_pockets_enriched.tsv"
+    if not path.exists():
+        return pd.DataFrame()
+    return _sigma_pockets_cached(str(path), path.stat().st_mtime)
+
+
+def sigma_for_gene(tables: dict, gene: dict, data_root: Path | None,
+                   genome: str) -> dict | None:
+    """Datos de sigma para un gen, si es un factor sigma del genoma."""
+    sf = tables.get("sigma_factors")
+    if sf is None or getattr(sf, "empty", True):
+        return None
+    keys = {str(gene.get(k) or "").strip()
+            for k in ("gene_id", "locus_tag", "gene_name")}
+    keys.discard("")
+    if not keys:
+        return None
+    hit = None
+    for _, row in sf.iterrows():
+        vals = {str(row.get(k) or "").strip()
+                for k in ("gene_id", "locus_tag", "gene_name")}
+        if keys & vals:
+            hit = row
+            break
+    if hit is None:
+        return None
+    pockets = load_sigma_pockets(data_root)
+    if not pockets.empty:
+        same = pockets[pockets.get("genome", "").astype(str) == str(genome)]
+        if not same.empty:
+            match = same[
+                same.get("gene_id", "").astype(str).isin(keys)
+                | same.get("gene_name", "").astype(str).isin(keys)
+            ]
+            if match.empty:
+                names = {str(hit.get("gene_name") or "").strip()}
+                match = same[same.get("gene_name", "").astype(str).isin(names)]
+            pockets = match if not match.empty else same.iloc[0:0]
+        else:
+            pockets = pockets.iloc[0:0]
+    else:
+        pockets = pockets.iloc[0:0]
+    accession = ""
+    if not pockets.empty:
+        accession = str(pockets.iloc[0].get("accession") or "")
+    pdb = ""
+    if accession and data_root is not None:
+        candidate = (Path(data_root) / "sigma" / "structures" / "sigma_afdb"
+                     / f"{accession}.pdb")
+        if candidate.exists():
+            pdb = str(candidate)
+    return {
+        "sigma_type": str(hit.get("sigma_type") or ""),
+        "sigma_gene": str(hit.get("gene_name") or ""),
+        "accession": accession,
+        "pdb": pdb,
+        "pockets": pockets.to_dict("records"),
+    }
+
+
 def _gene_detail(tables: dict, gid: str, data_root: Path | None = None,
                  genome: str = "") -> None:
     g = _row(tables["genes"], _match_any(
@@ -2794,6 +2910,13 @@ def _gene_detail(tables: dict, gid: str, data_root: Path | None = None,
     g = dict(g)
     g.update(_go_for_gene(tables, g))
     data_root = Path(data_root) if data_root is not None else Path("data")
+    sigma = sigma_for_gene(tables, g, data_root, genome)
+    if sigma:
+        g["sigma_type"] = sigma["sigma_type"]
+        g["sigma_accession"] = sigma["accession"]
+        g["sigma_pockets"] = sigma["pockets"]
+        if sigma["pdb"] and not g.get("pdb"):
+            g["pdb"] = sigma["pdb"]
     seqs = load_genome_sequences(data_root, genome) if genome else {}
     _gene_card.render_gene_card(
         g, genome, data_root, sequences=seqs,
@@ -2854,7 +2977,7 @@ def _sigma_detail(tables: dict, ident: str) -> None:
     c1.metric(tr("Confianza"), f"{_text(row.get('confidence_label')) or tier} ({tier})")
     c2.metric(tr("Score"), _text(row.get("score")) or "—")
     c3.metric("p-valor", _text(row.get("pvalue")) or "—")
-    c4.metric(tr("Estado"), _text(row.get("sigma_status")) or "—")
+    c4.metric(tr("Estado"), status_label(_text(row.get("sigma_status")) or "—"))
     st.markdown(
         f"**Tipo:** {_text(row.get('sigma_class')) or '—'} · "
         f"**Arquitectura:** {_text(row.get('sigma_arch')) or '—'} · "
@@ -2879,7 +3002,7 @@ def _sigma_detail(tables: dict, ident: str) -> None:
     st.markdown(
         f"**Detectado por:** `{_text(row.get('detected_by')) or '—'}` · "
         f"**Paso:** `{_text(row.get('pipeline_step')) or '—'}` · "
-        f"**Estado:** {_text(row.get('status')) or '—'}"
+        f"**Estado:** {status_label(_text(row.get('status')) or '—')}"
     )
     supports = []
     for key, label in (("pathway_support", "ruta"),
@@ -3053,7 +3176,7 @@ def _suspect_detail(data_root: Path, genome: str, sid: str) -> None:
     path = Path(data_root) / "metabolism" / "operon_suspects.tsv"
     if not path.exists():
         return
-    df = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+    df = _data_cache.read_tsv(path)
     df = df[df["genome"] == genome]
     mask = df.apply(lambda r: f"{int(float(r['start']))}-{int(float(r['end']))}" == sid, axis=1)         if not df.empty else pd.Series(dtype=bool)
     r = _row(df, mask)
@@ -3073,7 +3196,8 @@ def _complex_detail(tables: dict, ident: str) -> None:
         st.info(tr("Complejo no encontrado."))
         return
     st.markdown(f"### 🧩 {row.get('name', 'Complejo')}")
-    st.caption(f"{row.get('status','')} · confianza {row.get('confidence','')}")
+    st.caption(f"{status_label(row.get('status',''))} · "
+               f"confianza {status_label(row.get('confidence',''))}")
     st.write(f"**Subunidades:** {row.get('subunits','')}")
     st.write(f"**Esperadas:** {row.get('expected','')}")
     st.write(f"**Faltan:** {row.get('missing','') or '—'}")
@@ -3507,6 +3631,12 @@ def render(data_root: Path, genome: str) -> None:
         "(5'→3' ←). Cada gen es una flecha en su sentido de lectura; el clic, "
         "el zoom y el resaltado funcionan igual en ambos carriles."
     )
+    st.caption(
+        "🖼️ **Figura interactiva:** el dibujo resume la ventana; su "
+        f"equivalente accesible es la tabla «elementos en pantalla» "
+        f"({len(wg)} genes en esta ventana). Los controles de posición, "
+        "ventana y pistas son campos etiquetados y se pueden usar con teclado."
+    )
 
     # Clic en el dibujo: se guarda la selección y se rerenderiza para que el
     # grupo reciba la clase de resalte. El ts evita bucles con el valor que el
@@ -3636,8 +3766,10 @@ def render(data_root: Path, genome: str) -> None:
             st.caption("Nada en esta ventana.")
             return None
         cols = [c for c in cols if c in df.columns] or list(df.columns)
+        view = translate_status_columns(
+            df[cols], [c for c in STATUS_COLUMNS if c in cols])
         try:
-            ev = st.dataframe(df[cols], width="stretch", hide_index=True,
+            ev = st.dataframe(view, width="stretch", hide_index=True,
                               on_select="rerun", selection_mode="single-row",
                               key=key)
             sel = ev["selection"]["rows"] if isinstance(ev, dict) else \
@@ -3924,7 +4056,8 @@ def render(data_root: Path, genome: str) -> None:
         if i is not None:
             r = cxs_view.iloc[i]
             st.markdown(f"### 🧩 {r.get('name') or r.get('complex_id')}")
-            st.caption(f"{r.get('status','')} · confianza {r.get('confidence','')}")
+            st.caption(f"{status_label(r.get('status',''))} · "
+                       f"confianza {status_label(r.get('confidence',''))}")
             st.markdown(f"**Coordenadas** {r.get('start')}–{r.get('end')} pb  \n"
                         f"**Subunidades** {r.get('subunits','') or '—'}  \n"
                         f"**Evidencia** {r.get('evidence','') or '—'}")

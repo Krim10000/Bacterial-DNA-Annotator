@@ -421,10 +421,11 @@ def test_svg_groups_plus_and_minus_sections():
               tracks={"genes", "operones"})
     assert "HEBRA +" in out
     assert "HEBRA −" in out
-    # el operón + se dibuja en la banda + (Y=132, rect en y=124),
-    # no en la banda − (rect en y=372).
-    assert 'y="124"' in out
-    assert 'y="372"' not in out
+    # el operón + se dibuja en la banda + (Y~132-139), no en la banda − (~372).
+    import re
+    ys = [int(match) for match in re.findall(r'<rect[^>]*y="(\d+)"', out)]
+    assert any(110 <= y <= 160 for y in ys), ys
+    assert all(not 340 <= y <= 390 for y in ys), ys
 
 
 def test_complex_strand_derived_from_subunits():

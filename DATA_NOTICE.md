@@ -15,13 +15,18 @@ fuente.
 | STRING | Descarga desde string-db.org | Acuerdo académico | Szklarczyk et al. (2023) |
 | DBTBS | `scripts/validation/fetch_dbtbs_tables.py` | Registro previo; académico | Sierro et al. (2008) |
 | BATTER | `scripts/regulation/fetch_batter.py` | Sin licencia declarada | — |
-| Pfam | el script de descarga de Pfam | CC0 | Mistry et al. (2021) |
-| Rfam | Descarga desde Rfam | CC0 | Kalvari et al. (2021) |
+| Pfam | paneles curados incluidos en `webapp/panels/`; Pfam-A completo con `setup_data --pfam` | CC0 | Mistry et al. (2021) |
+| Rfam | paneles curados incluidos en `webapp/panels/`; Rfam.cm completo se descarga aparte | CC0 | Kalvari et al. (2021) |
 | UniProt / Swiss-Prot | `python -m webapp.setup_data` | CC BY 4.0 | UniProt Consortium (2023) |
 | AlphaFold DB | API | CC BY 4.0 | Varadi et al. (2024) |
 | PDB | API | CC0 | wwPDB Consortium (2019) |
 | M-CSA | Descarga | Académico; consultar términos | Ribeiro et al. (2018) |
 | AlphaFill | API | Académico; consultar términos | Hekkelman et al. (2023) |
+
+La app registra la aceptación de términos por base en
+`out/licenses/acceptances.json` (fecha, URL y hash del texto) antes de lanzar
+la descarga; ese registro es local y no sustituye el registro/credenciales que
+alguna fuente exija.
 
 Ninguna de estas fuentes se incluye en el historial de git. Si necesitas
 reproducir un resultado, ejecuta el script de descarga y anota la versión y la
@@ -36,6 +41,12 @@ Solo tablas derivadas pequeñas, generadas por el propio pipeline y citadas:
 - Tablas de resultados del proyecto (TSV/JSON) — datos derivados del autor,
   bajo los mismos términos que el código, salvo que incorporen datos de una
   fuente con licencia más restrictiva.
+- **Paneles curados** en `webapp/panels/` (~6 MB): recortes de **Pfam**
+  (licencia CC0) y **Rfam** (licencia CC0) para dominios, membrana,
+  ncRNA y rRNA. Se instalan con `python -m webapp.setup_data --data-root data
+  --panels` y su procedencia/versión está en `webapp/panels/manifest.json`.
+  Cítalos igualmente: Mistry et al. (2021) para Pfam y Kalvari et al. (2021)
+  para Rfam (ver [`CREDITOS.md`](CREDITOS.md)).
 
 Si reutilizas una tabla derivada, cita también la fuente original.
 
@@ -63,3 +74,7 @@ La aplicación se ejecuta en el equipo del usuario. Los FASTA que sube no se
 envían a ningún servidor, salvo que el usuario active explícitamente ESMFold
 por Neurosnap o un servicio equivalente; en ese caso la secuencia sale del
 equipo y el usuario debe autorizarlo.
+
+---
+
+_Última modificación: 2026-11-25._

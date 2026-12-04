@@ -35,3 +35,7 @@
 
 Si una etiqueta no tiene fuente/licencia verificada, no se presenta como
 gold; se marca como hipótesis o `no_data`.
+
+---
+
+_Última modificación: 2026-11-26._

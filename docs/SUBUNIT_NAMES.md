@@ -91,3 +91,7 @@ nombre sin “subunit” ≠ no subunidad
 
 La pertenencia a complejo se decide por evidencia combinada y se etiqueta como
 sospecha (`complex_suspected`/`complex_candidate`), no como `confirmed`.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -215,3 +215,7 @@ Cubren ZIP nuevo, duplicado entre lotes, hash duplicado, PDB truncado, ZIP sin
   `source_member`; filas externas con `source_member` vacío pueden producir
   falsos duplicados si el mismo ZIP aporta el mismo PDB con otra ruta.
 - `sha256` es del PDB descomprimido, no del ZIP.
+
+---
+
+_Última modificación: 2026-11-25._

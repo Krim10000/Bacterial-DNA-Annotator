@@ -5,7 +5,8 @@
 [![CI](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml/badge.svg)](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Krim10000/Bacterial-DNA-Annotator)](https://github.com/Krim10000/Bacterial-DNA-Annotator/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24469732.svg)](https://doi.org/10.5281/zenodo.24469732)
-[![Version](https://img.shields.io/badge/version-1.1.3-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.22.0-blue)](CHANGELOG.md)
+[![Modules](https://img.shields.io/badge/modules-90-blue)](docs/MODULE_REGISTRY.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](pyproject.toml)
 [![Languages](https://img.shields.io/badge/languages-ES%20|%20EN%20|%20ZH-purple)](#-languages)
@@ -14,6 +15,10 @@ Annotates bacterial genomes **from scratch**, finds genes nobody had annotated
 before, rebuilds metabolic pathways, looks for the gaps that keep an organism
 from living, and proposes operons and promoters. Everything runs on your own
 computer and is driven from a web interface.
+
+It also **audits** metabolic pathways step by step and checks whether a cell
+maintains its own subsystems under a declared medium (autopoiesis), with
+explicit evidence and no global score.
 
 Built so a high-school student can use it without fear and a researcher with
 their own data can use it too: every result states **where it comes from**, with
@@ -27,6 +32,14 @@ what **confidence**, and what it does **not** prove.
 
 ## 🧭 Scope at a glance
 
+> **Principio:** DNA, RNA and proteins are three languages; **context is king**.
+> The sequence gives the words; the operon, structure and lineage give the
+> meaning. Full note: [`docs/ENFOQUE_IDIOMAS_CONTEXTO.md`](docs/ENFOQUE_IDIOMAS_CONTEXTO.md).
+>
+> **Autopoiesis:** a bacterium is a reaction network that produces its own
+> components; a gap in the boundary, information, energy or a cofactor is a
+> closure gap. Full note: [`docs/AUTOPOIESIS.md`](docs/AUTOPOIESIS.md).
+
 The goal is to go from a DNA sequence to a species, its proteins, metabolic
 routes, operons and regulatory loops — always with evidence and limits.
 
@@ -37,6 +50,8 @@ routes, operons and regulatory loops — always with evidence and limits.
 | Functions / EC / UniProt | ✅ automatic (A/B/C paths in `protein_paths.tsv`) |
 | oriC (ORCA + GC skew) | ✅ automatic for new FASTA; DoriC optional with accession |
 | Metabolic routes and gaps | ✅ implemented |
+| Metabolic completeness audit | ✅ implemented (K-12 / B. subtilis); gap type + candidate enzymes with ≥2 independent channels |
+| Autopoiesis audit | ✅ implemented (6 subsystems, 4 states, no global score; requires medium/condition) |
 | Operons and promoters | 🟡 precomputed for the 400; rule-based automatic for new FASTA (hypothesis) |
 | Membrane/transport | ✅ automatic for new FASTA when HMMER + Pfam panel are installed |
 | Regulatory loops | 🟡 partial: candidates/operators; direction/magnitude blocked by GPU and experiments |
@@ -110,31 +125,95 @@ Full status, GPU limits and Kaggle policy:
 
 ![Annotation results](webapp/screenshot_v2_results.png)
 
+> **v2.8.0 (2026-12-13):** per-database **terms dialog**: summary, official
+> terms, accept checkbox and automatic download of licensed sources
+> (RegulonDB, KEGG, BSGatlas, STRING, PRODORIC, DBTBS, BATTER).
+
+> **v2.7.0 (2026-12-12):** one-button **NCBI 400-genome catalogue** build
+> (Linux), reproducible `--locked` install, full-capacity requirements doc
+> and a local usability session form.
+
+> **v2.6.0 (2026-12-11):** Status page buttons for **every external
+> resource** (Pfam, GO, taxonomy/regulation/PWMs/AFDB scripts, data),
+> plus links to licensed databases. No more copy-paste commands.
+
+> **v2.5.0 (2026-12-10):** one-click **LMetalSite bootstrap** from
+> System → Status: clones the repo, creates the Python 3.8 env and downloads
+> the ProtT5-XL weights (~11.3 GB) in a terminal.
+
+> **v2.4.0 (2026-12-09):** KEGG catalogue download is now a **button** in
+> System → Status (and a health check); `ipython-genutils` is pinned so the
+> 3D viewer no longer fails.
+
+> **v2.3.0 (2026-12-08):** repair buttons that need sudo now **open a
+> terminal** so you type your password there; the app never asks for it.
+> `fastANI` installs via apt.
+
+> **v2.2.0 (2026-12-07):** LMetalSite's ProtT5-XL model (~11.3 GB) now has
+> visible download links in Credits/Status and a `--download-model` flag;
+> the model is not redistributed (CC BY-NC-ND 4.0).
+
+> **v2.1.0 (2026-12-06):** one-click **repair** from *Sistema → Estado*
+> (`webapp/repair.py`): installs missing Python packages and panels, with
+> an optional `sudo -n` attempt for system tools.
+
+> **v2.0.0 (2026-12-06):** Phase 4 completes the GUI redesign — **browser
+> 8× faster** (TSV cache + vectorised loaders), an accessibility audit with
+> 0 violations, and a usability protocol. **No scientific change.**
+
+> **v1.9.0 (2026-12-05):** Phase 3 — **catalogue with "open as my genome"**,
+> compare 2–8 genomes, unified downloads and an **expert mode** with
+> benchmarks and API/CLI. **No scientific change.**
+
+> **v1.8.0 (2026-12-04):** Phase 2 of the GUI redesign — **one page per
+> question**: Regulation (sigma, labels, regulon, circuits) and Structure
+> (pockets, metals, mechanics, 3D) grouped into subviews, with historical
+> `?modo=` links redirected. **No scientific change.**
+
+> **v1.7.0 (2026-12-03):** the GUI now has a **Student / Research** profile,
+> a single visible context (My genome / Catalogue), navigation by 7 task
+> sections, a 3-step annotation wizard, *My analyses* and a three-level result
+> template. **No scientific change:** see [`docs/GUI_REDESIGN_2026-12.md`](docs/GUI_REDESIGN_2026-12.md).
+
+> **v1.6.0 (2026-12-01):** architecture refactor. GenomeIR is now the single
+> source for nodes, edges and circuits; every module declares one deliverable
+> with generated docs and per-module credits; the GUI runs module *branches*
+> and navigation lives in one registry; outputs are stored as
+> `out/<module>/<genome>/` with a `run_manifest.json` per run. **No scientific
+> result changed:** see [`docs/REFACTOR_2026-12.md`](docs/REFACTOR_2026-12.md).
+
 ## ⚡ Installing on Ubuntu (3 steps)
 
 ```bash
 git clone https://github.com/Krim10000/Bacterial-DNA-Annotator.git DNA_TOKEN_BAC
 cd DNA_TOKEN_BAC
-bash install.sh --with-data
+bash install.sh --full
 ```
 
-`install.sh` creates a virtual environment, installs the dependencies, downloads
-Swiss-Prot, Rhea and the ORCA model (~160 MB) and adds **«Anotador de ADN» to the applications
-menu**. After that:
+`install.sh --full` creates a virtual environment, installs the Python and
+system dependencies, downloads Swiss-Prot, Rhea and the ORCA model (~220 MB),
+installs the bundled curated panels (offline, ~6 MB) and adds **«Anotador de
+ADN» to the applications menu**. After that:
 
 - open **Anotador de ADN** from Applications, or
-- run `./lanzar.sh` (double-clicking works too).
+- run `./lanzar.sh` (double-clicking works too);
+- check everything with `bash install.sh --check` or, inside the app, the
+  collapsed **🩺 System status (first run)** panel in the *Annotate* mode.
 
 Installer options:
 
 | command | what it does |
 |---|---|
-| `bash install.sh` | environment + launcher (without downloading data) |
-| `bash install.sh --with-data` | + Swiss-Prot and Rhea |
-| `bash install.sh --with-tools` | + tRNAscan-SE, barrnap, HMMER, DIAMOND (asks for sudo) |
-| `bash install.sh --full` | + every dependency of the pipeline |
+| `bash install.sh` | environment + launcher (no tools or data) |
+| `bash install.sh --full` | **recommended**: tools + data (~220 MB) + bundled panels + launcher |
+| `bash install.sh --with-tools` | + tRNAscan-SE, barrnap, HMMER, DIAMOND, BLAST+ (asks for sudo) |
+| `bash install.sh --with-data` | + Swiss-Prot/DIAMOND DB, Rhea and ORCA model (~220 MB) |
+| `bash install.sh --with-panels` | + curated panels bundled in the repo (offline, ~6 MB) |
+| `bash install.sh --check` | diagnosis only: what is missing and how to fix it |
 | `bash install.sh --dry-run` | shows what it would do, without touching anything |
 | `bash install.sh --uninstall` | removes the launcher from the menu |
+
+Full guide, verification and troubleshooting: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 Windows or macOS? Use Docker: [`docs/INSTALL_DOCKER.md`](docs/INSTALL_DOCKER.md).
 
@@ -210,16 +289,15 @@ shown exactly as the source produces them. To add a language, copy
 
 ## 🖥️ The interface
 
-Six modes in the sidebar:
+The sidebar is grouped by context, not by file type:
 
-| mode | what it is for |
+| group | what it is for |
 |---|---|
-| 🧬 **Annotate FASTA** | you upload one or more genomes and download GFF3, proteins, candidates and deserts |
-| 🧪 **Metabolic pathways** | you explore the already computed analysis of 400 genomes (gaps, closures, operons, mobility, membrane, taxonomy…) |
-| 🧬 **Genome browser** | you see a window of the genome with tracks and **click on a gene** to read its card |
-| 📥 **Reports and downloads** | gathers the available TSV/JSON/Markdown files, with size, source and license, and builds a ZIP of results |
-| 🧩 **Modules** | each module declares its options, status, time and self-test; the interface builds itself |
-| 🙏 **Credits and tools** | who made each piece, with link, citation and license |
+| 🧬 **Annotate** | upload one or more FASTA files and turn one into the active species |
+| 🦠 **Active species** | browser, metabolic pathways, sigma (with 3D/pockets), regulation, structure and composition of the loaded genome |
+| 📚 **Genome catalogue** | the 400 precomputed genomes; browsing does not change the active species |
+| 🛠️ **Tools** | 88 modules, reports and precomputed hypotheses |
+| ⚙️ **System** | credits, licences and reference genomes |
 
 ### DNA is clickable
 
@@ -251,8 +329,14 @@ FASTA
   ├─ Annotation deserts (≥3 kb without signals)
   ├─ Metabolic network (DIAMOND + Swiss-Prot + Rhea)
   │    └─ gaps, closure by domain/homology, transport
+  ├─ Pathway completeness audit: gap type + candidate enzymes
   ├─ Operons: deterministic rules, promoters, hairpins
-  ├─ Mobile/defence, membrane, taxonomy, chains, allostery
+  ├─ oriC (ORCA), rRNA (Infernal/Rfam), protein complexes
+  ├─ Pockets, pocket metals, pocket allostery
+  ├─ Protein cost, layered protein classes, GO and labels
+  ├─ Sigma factors with 3D structure and pockets
+  ├─ Mobile/defence, membrane, taxonomy, chains
+  ├─ Autopoiesis audit: 6 subsystems, 4 states (no global score)
   └─ Report + GFF3 + downloadable TSV/JSON
 ```
 
@@ -266,22 +350,88 @@ bash run_pipeline.sh hairpins      # termination hairpins
 bash run_pipeline.sh closure       # gap closure
 ```
 
+Structural CPU chain (no GPU; details in
+[`docs/PIPELINE_CPU.md`](docs/PIPELINE_CPU.md)):
+
+```bash
+bash run_pipeline.sh sigma_kaggler          # index ESMFold/Kaggler blocks
+bash run_pipeline.sh sigma_p2rank           # P2Rank tier A, 4 jobs, resumable
+bash run_pipeline.sh sigma_complex_scores out/afm/   # ingest ipTM/PAE
+```
+
 With no arguments it does **not** run everything: you have to ask for a stage.
+
+## 🦠 Active species vs catalogue
+
+The GUI keeps two separate contexts:
+
+- **Active species** — the genome you are working on: browser, proteins,
+  regulation, sigma, structure, composition and metabolic pathways.
+- **Genome catalogue** — the 400 precomputed genomes. Browsing it never changes
+  the active species; you must explicitly open a catalogue genome to work with it.
+
+The active species is always visible with its origin (`Catalogue`, `Uploaded
+FASTA` or `Demo`). Sigma has its own **3D and pockets** view, and clicking a
+sigma gene in the browser shows its 3D monomer and pockets automatically.
 
 ## 🧩 Modules
 
-The **Modules** view discovers the folders in `modules/` and builds the selector,
-options, status, estimated time and self-test button by itself. Adding a module
-means dropping `modules/<id>/module.py` with its `MODULE`; no `app.py` edit is
-needed. Every module can be tested without the GUI:
+There are **90 auto-discovered modules** under `modules/`, all with contract,
+self-test and credits. The **25 reader modules** below answer one question each:
+
+- `annotation`, `rrna`, `oric`, `metabolism`, `evidence`, `protein_cost`
+- `tf_candidates`, `protein_class`, `ncrna_go`, `regulation`, `labels`, `go_mf_cc`, `go_bp`
+- `sigma`, `structure`, `pockets`, `pocket_metals`, `pocket_allostery`
+- `complexes`, `mobile`, `ghost`, `taxonomy`, `membrane`, `targets`, `validation`
+- **`metabolic_completeness_audit`**, **`autopoiesis_audit`**, **`metabolic_closure_cycle`**, **`autopoiesis_closure_workflow`** (audits, closure and one-click flow)
+
+The two new audits (2026-12) are full modules, not readers:
+
+- **`metabolic_completeness_audit`** — per reaction step of KEGG pathways:
+  present/missing and gap type (`enzyme_present`, `missing_enzyme`,
+  `missing_annotation`, `missing_transport`, `environment_supplied`,
+  `auxotrophy_candidate`, `unknown`). Candidates need **≥2 independent evidence
+  channels**; they are validation priorities, never "function demonstrated".
+  K-12: **49 `candidate` / 2,951 weak**; B. subtilis: **127 / 2,873**. Masked
+  leave-one-out benchmark: hidden gene at **rank 1 in 12/12 holdouts**.
+- **`autopoiesis_audit`** — 6 subsystems with 4 states (`self_maintaining`,
+  `partial`, `requires_environment`, `unknown`), **no single score** and no
+  global verdict without a medium. K-12 20/19/3/6; B. subtilis 19/21/0/8.
+  Credits and acknowledgement to Maturana & Varela in `CREDITOS.md`.
+
+Details: [`docs/METABOLIC_COMPLETENESS.md`](docs/METABOLIC_COMPLETENESS.md) ·
+[`docs/AUTOPOIESIS_AUDIT.md`](docs/AUTOPOIESIS_AUDIT.md).
+
+Pockets are split by question: **`pockets`** detects geometry, **`pocket_metals`**
+classifies ion evidence and **`pocket_allostery`** classifies allosteric prior.
+There is no mega-module for structure.
+
+When a new FASTA is annotated, the core pipeline runs first and then the
+**derived module chain** runs in dependency order:
+
+```text
+protein_cost → tf_candidates → ncrna_go → go_mf_cc → go_bp → labels → sigma
+```
+
+A module does not start if its dependency failed; skipped steps declare the
+reason. See [`docs/FASTA_PIPELINE.md`](docs/FASTA_PIPELINE.md).
+
+- Module index: [`modules/README.md`](modules/README.md)
+- Benchmarks: [`benchmarks/registry.tsv`](benchmarks/registry.tsv)
+- Provenance: [`provenance/sources.tsv`](provenance/sources.tsv)
+- Contract: [`docs/MODULES.en.md`](docs/MODULES.en.md)
+
+Every module can be tested without the GUI:
 
 ```bash
 python -m modules --list
-python -m modules --describe annotation
-python -m modules --selftest annotation
+python -m modules --plan-fasta
+python -m modules --selftest sigma
 ```
 
-Full contract in [`docs/MODULES.en.md`](docs/MODULES.en.md).
+The three interface languages (Spanish, English, Chinese) share the same
+catalogue; untranslated strings fall back to Spanish instead of breaking the
+interface.
 
 ## 📦 Data: what the repository includes and what it does not
 
@@ -326,7 +476,8 @@ This project builds on third-party programs and databases: pyrodigal, DIAMOND,
 HMMER, Infernal, tRNAscan-SE, barrnap, ViennaRNA, Streamlit, Rhea, RegulonDB,
 UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, LMetalSite, MIB2, ESM-2 and many more.
 Each one has its authorship, its citation and its license on the **Credits**
-page and in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+page, in the central registry [`CREDITOS.md`](CREDITOS.md) and in
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 ## 📄 Citation and license
 
@@ -342,18 +493,26 @@ page and in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 ## 📁 Structure
 
 ```
-modules/           self-discovered modules (options, status, test, run)
-webapp/            Streamlit interface, i18n, browser, credits
-  locales/         es.json, en.json, zh.json
+modules/           90 self-discovered modules: contract, deliverable and docs
+  branches.py      declarative module branches (the GUI orchestrator)
+webapp/            Streamlit interface, navigation (pages.py), i18n, browser
+  locales/         es.json, en.json, zh.json (+ _source.json)
   components/      clickable genome component (no build)
   samples/         two demo FASTA files
-scripts/           340 scripts by stage (see scripts/README.md)
-docs/              installation, pipeline, GPU, decisions, sources
-tools/             development utilities (extract texts, index)
-tests/             i18n, import and GUI tests
-install.sh         Ubuntu installer + launcher
-lanzar.sh          double-click startup
-run_pipeline.sh    stage orchestrator
+  panels/          curated Pfam/Rfam panels included (offline install)
+  doctor.py        installation diagnosis (python -m webapp.doctor)
+  onboarding.py    first-run status panel and skipped-layer table
+tools/             development utilities, doc/credits generators and audits
+  modules/         docgen, sync_credits, generate_registry, audit_contract
+docs/              architecture, contract, data layout, i18n, GPU, decisions
+data/              catalogue and precomputed tables (read-only; not published)
+out/               derived outputs per module/genome + run_manifest.json
+benchmarks/        per-module benchmark registry
+provenance/        source registry with SRC:... identifiers
+scripts/           historical scripts by stage (quarantine; see scripts/README.md)
+tests/             contract, i18n, GenomeIR, branches and GUI tests
+install.sh / lanzar.sh / run_pipeline.sh   installer, launcher and pipeline
+docker/            Dockerfile and entrypoint (Windows/macOS via Docker)
 ```
 
 ## ⚠️ Known limits
@@ -371,6 +530,10 @@ run_pipeline.sh    stage orchestrator
 - A gap **does not prove** that an enzyme is missing: it may be an unannotated
   gene, transport, an alternative route or a false positive. The app says so on
   every card.
+- A **candidate** is a validation priority, not demonstrated function. The
+  masked benchmark is an in-silico upper bound biased to recoverable genes.
+- **Autopoiesis** is audited per subsystem and always depends on the declared
+  medium; it is not a global verdict about the organism.
 
 ## 🇪🇸 Resumen en español
 
@@ -422,3 +585,7 @@ It costs nothing and helps other people find it.
 
 Made in Chile, with real data and real biology questions. If you find a bug, open
 an *issue* with the genome, the stage and the exact command.
+
+---
+
+_Última modificación: 2026-12-04._

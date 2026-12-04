@@ -196,3 +196,7 @@ declara `pass` con 0 errores.
 - Los recuentos de la capa previa incluyen ruido por palabras clave y no deben
   citarse como determinantes confirmados.
 - No se infiere ausencia biológica a partir de `not_available`.
+
+---
+
+_Última modificación: 2026-11-25._

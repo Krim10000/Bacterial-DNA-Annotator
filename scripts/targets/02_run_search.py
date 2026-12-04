@@ -5,6 +5,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 D=Path(__file__).resolve().parents[2]; O=Path(os.environ.get("TARGET_DIR", D/"data"/"metabolism"/"targets")); S=O/"search"; S.mkdir(exist_ok=True)
 genomes=sorted({r["genome"] for r in csv.DictReader(open(O/"target_genomes.tsv"),delimiter="\t")})
+only={g.strip() for g in os.environ.get("TARGET_GENOMES","").split(",") if g.strip()}
+if only:
+    genomes=[g for g in genomes if g in only]
 db=O/"refs.dmnd"
 if not db.exists():
     subprocess.run(["diamond","makedb","--in",str(O/"refs.faa"),"--db",str(db)],check=True)

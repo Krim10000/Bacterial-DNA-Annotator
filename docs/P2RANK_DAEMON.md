@@ -58,8 +58,10 @@ Es un feature estructural, no una anotación.
 
 ```text
 estructuras: 1.972 / 1.972
-con pocket: 1.972
+con pocket: 1.781
+sin cavidad: 191   (CSV solo con cabecera: P2Rank no halló pocket)
 pockets: 7.683
+media: 4,31 pockets por estructura (máx. 33)
 origen: AFDB
 ```
 
@@ -70,4 +72,31 @@ data/sigma/structures/p2rank_lowcpu/p2rank_lowcpu_pockets.tsv
 data/sigma/structures/p2rank_lowcpu/p2rank_lowcpu_summary.json
 ```
 
+## Validar y agregar
+
+```bash
+.venv/bin/python scripts/sigma/115_aggregate_lowcpu.py
+.venv/bin/python scripts/sigma/122_validate_lowcpu_pockets.py
+```
+
+El validador sólo lee texto (no lanza P2Rank) y comprueba: cobertura de la
+cola, 11 columnas por fila, `rank` consecutivo, `probability` en [0,1],
+`sas_points`/`surf_atoms` positivos, `surf_atom_ids` == `surf_atoms`,
+residuos `chain_seqnum` bien formados, y que el TSV coincide fila a fila con
+los CSV y con el resumen. Informe:
+
+```text
+data/sigma/structures/p2rank_lowcpu/p2rank_lowcpu_validation.json
+```
+
+Sale con código 1 si hay errores. Pruebas sintéticas:
+
+```bash
+.venv/bin/python -m pytest tests/test_p2rank_lowcpu_aggregate.py -q
+```
+
 El supervisor cada 45 min fue eliminado porque el daemon terminó.
+
+---
+
+_Última modificación: 2026-11-27._

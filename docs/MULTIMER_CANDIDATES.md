@@ -63,3 +63,7 @@ Sí, con ColabFold y T4.
 - Coexpresión/operón conservado sí ayuda.
 - AlphaFold-Multimer da una hipótesis de interfaz.
 - No confirma interacción in vivo.
+
+---
+
+_Última modificación: 2026-11-23._

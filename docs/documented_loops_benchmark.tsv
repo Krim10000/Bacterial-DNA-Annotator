@@ -1,0 +1,50 @@
+loop_id	species	genome	tf	closure_status	expected_closed	detected	detected_types	detected_ids
+EC_lac_lacZYA	Escherichia coli K-12	ecoli_k12	LacI	closed_documented	True	False		
+EC_lacI_lacI	Escherichia coli K-12	ecoli_k12	LacI	closed_documented	True	False		
+EC_trpR_trp	Escherichia coli K-12	ecoli_k12	TrpR	closed_documented	True	True	feedback_metabolic	rc:TrpR:16eb12176a
+EC_lexA_regulon	Escherichia coli K-12	ecoli_k12	LexA	closed_documented	True	False		
+EC_lexA_auto	Escherichia coli K-12	ecoli_k12	LexA	closed_documented	True	False		
+EC_fur_iron	Escherichia coli K-12	ecoli_k12	Fur	closed_documented	True	False		
+EC_crp_cAMP	Escherichia coli K-12	ecoli_k12	CRP	open_documented	False	True	incomplete	inc:CRP:555634ba85
+EC_fnr_anaerobic	Escherichia coli K-12	ecoli_k12	FNR	closed_inferred	True	True	redox_sensing	inc:FNR:3733133231
+EC_fnr_auto	Escherichia coli K-12	ecoli_k12	FNR	closed_documented	True	True	redox_sensing	inc:FNR:3733133231
+BS_ccpA_alsSD	Bacillus subtilis	subtilis	CcpA	open_documented	False	True	feedback_metabolic	rc:CcpA:119a7d325d;rc:CcpA:242dbff27e;rc:CcpA:3e2cd95933;rc:CcpA:4c08bae05c;rc:CcpA:5ad1e5dbf8;rc:CcpA:b0fb439899
+BS_ccpA_citZ	Bacillus subtilis	subtilis	CcpA	open_documented	False	True	feedback_metabolic	rc:CcpA:119a7d325d;rc:CcpA:242dbff27e;rc:CcpA:3e2cd95933;rc:CcpA:4c08bae05c;rc:CcpA:5ad1e5dbf8;rc:CcpA:b0fb439899
+BS_sinR_eps	Bacillus subtilis	subtilis	SinR	open_documented	False	False		
+BS_sinR_kinB	Bacillus subtilis	subtilis	SinR	closed_documented	True	False		
+BS_sinR_tapA	Bacillus subtilis	subtilis	SinR	open_documented	False	False		
+BS_spo0A_auto	Bacillus subtilis	subtilis	Spo0A~P	closed_documented	True	False		
+BS_spo0A_sinI	Bacillus subtilis	subtilis	Spo0A~P	closed_documented	True	False		
+BS_perR_regulon	Bacillus subtilis	subtilis	PerR	closed_inferred	True	True	autoregulation;feedback_metabolic;incomplete	rc:PerR:19a3ecdb3f;rc:PerR:b6f117276a;inc:PerR:81efb3db6f;inc:PerR:f72ac85b91;inc:PerR:feb3b4cf68
+BS_perR_auto	Bacillus subtilis	subtilis	PerR	closed_documented	True	True	autoregulation;feedback_metabolic;incomplete	rc:PerR:19a3ecdb3f;rc:PerR:b6f117276a;inc:PerR:81efb3db6f;inc:PerR:f72ac85b91;inc:PerR:feb3b4cf68
+BS_fur_regulon	Bacillus subtilis	subtilis	Fur	closed_documented	True	False		
+PA_lasR_lasI	Pseudomonas aeruginosa	paeruginosa	LasR	closed_documented	True	False		
+PA_lasR_rhlR	Pseudomonas aeruginosa	paeruginosa	LasR	open_documented	False	False		
+PA_rhlR_rhlI	Pseudomonas aeruginosa	paeruginosa	RhlR	closed_documented	True	False		
+PA_algU_algD	Pseudomonas aeruginosa	paeruginosa	AlgU (sigma22/AlgT)	closed_documented	True	False		
+PA_algR_algD	Pseudomonas aeruginosa	paeruginosa	AlgR	open_documented	False	False		
+PA_vfr_lasR	Pseudomonas aeruginosa	paeruginosa	Vfr	open_documented	False	False		
+PA_anr_denit	Pseudomonas aeruginosa	paeruginosa	Anr	closed_inferred	True	False		
+PA_fur_iron	Pseudomonas aeruginosa	paeruginosa	Fur	closed_documented	True	False		
+SA_agrA_auto	Staphylococcus aureus	saureus	AgrA~P	closed_documented	True	False		
+SA_agrA_rnaIII	Staphylococcus aureus	saureus	AgrA~P	open_documented	False	False		
+SA_rnaIII	Staphylococcus aureus	saureus	RNAIII	open_documented	False	False		
+SA_sarA	Staphylococcus aureus	saureus	SarA	open_documented	False	False		
+SA_fur_siderophores	Staphylococcus aureus	saureus	Fur	closed_documented	True	False		
+SA_fur_katA	Staphylococcus aureus	saureus	Fur	open_documented	False	False		
+SA_perR_regulon	Staphylococcus aureus	saureus	PerR	closed_inferred	True	False		
+SA_perR_auto	Staphylococcus aureus	saureus	PerR	closed_documented	True	False		
+MT_dosR	Mycobacterium tuberculosis	mtb_h37rv	DosR (DevR)	open_documented	False	False		
+MT_ideR	Mycobacterium tuberculosis	mtb_h37rv	IdeR	closed_documented	True	False		
+MT_phoPR	Mycobacterium tuberculosis	mtb_h37rv	PhoP~P	closed_documented	True	False		
+VC_toxR_toxT	Vibrio cholerae	vcholerae	ToxR	open_documented	False	False		
+VC_toxT_regulon	Vibrio cholerae	vcholerae	ToxT	open_documented	False	False		
+VC_hapR_virulence	Vibrio cholerae	vcholerae	HapR	open_documented	False	True	autoregulation	rc:HapR:af72a8eb5d
+VC_hapR_toxT	Vibrio cholerae	vcholerae	HapR	open_documented	False	True	autoregulation	rc:HapR:af72a8eb5d
+VC_vpsT_cdiGMP	Vibrio cholerae	vcholerae	VpsT	closed_documented	True	False		
+VC_fur_virulence	Vibrio cholerae	vcholerae	Fur	open_documented	False	False		
+CD_tcdR_auto	Clostridioides difficile	cdifficile	TcdR (sigmaT)	closed_documented	True	False		
+CD_tcdR_toxins	Clostridioides difficile	cdifficile	TcdR (sigmaT)	open_documented	False	False		
+CD_codY	Clostridioides difficile	cdifficile	CodY	open_documented	False	False		
+CD_spo0A	Clostridioides difficile	cdifficile	Spo0A~P	open_documented	False	False		
+CD_ccpA	Clostridioides difficile	cdifficile	CcpA	open_documented	False	False		

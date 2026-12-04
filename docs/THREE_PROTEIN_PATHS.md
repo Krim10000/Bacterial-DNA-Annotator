@@ -158,3 +158,7 @@ esa palabra. Ver [`SUBUNIT_NAMES.md`](SUBUNIT_NAMES.md).
 - Un no-hit no es “sin homología”.
 - Una hipótesis no es `confirmed`.
 - La anotación completa significa evidencia completa, no función inventada.
+
+---
+
+_Última modificación: 2026-11-25._

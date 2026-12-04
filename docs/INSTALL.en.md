@@ -70,10 +70,14 @@ in the repository.
 
 ## Data
 
+Run these **from `dna_poc/`** with the project interpreter (`.venv`); `data`
+is relative to that folder:
+
 ```bash
-python -m webapp.setup_data --data-root data            # Swiss-Prot + Rhea
-python -m webapp.setup_data --data-root data --pfam     # + Pfam (~600 MB)
-python -m webapp.fetch_kegg --data-root data            # catálogo KEGG
+cd dna_poc
+.venv/bin/python -m webapp.setup_data --data-root data            # Swiss-Prot + Rhea
+.venv/bin/python -m webapp.setup_data --data-root data --pfam     # + Pfam (~600 MB)
+.venv/bin/python -m webapp.fetch_kegg --data-root data            # KEGG catalogue
 ```
 
 Without data, the GUI warns you and shows the command. The modes that explore
@@ -97,8 +101,12 @@ includes `webapp` and its interface data (locales, component, samples).
 | symptom | fix |
 |---|---|
 | `streamlit: command not found` | use `.venv/bin/python -m streamlit run …` |
-| Swiss-Prot/Rhea missing | `python -m webapp.setup_data --data-root data` |
+| Swiss-Prot/Rhea missing | `.venv/bin/python -m webapp.setup_data --data-root data` (from `dna_poc/`) |
 | DIAMOND/tRNAscan show up as ❌ | install the system tools or use `--with-tools` |
 | The browser does not open | go to `http://localhost:8501` manually |
 | The menu does not show the app | log out and back in, or run `update-desktop-database ~/.local/share/applications` |
 | GPU/ESMFold error | it is optional; annotation works on CPU |
+
+---
+
+_Última modificación: 2026-11-25._

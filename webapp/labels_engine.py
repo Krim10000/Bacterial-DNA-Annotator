@@ -52,9 +52,9 @@ def ancestors(go, parents, cache):
     cache[go]=out; return out
 
 
-def read_gaf(path: Path, allow_iea: bool = False):
+def read_gaf(path: Path | None, allow_iea: bool = False):
     out=defaultdict(set)
-    if not path.exists(): return out
+    if path is None or not path.is_file(): return out
     with gzip.open(path, "rt", errors="replace") as fh:
         for line in fh:
             if line.startswith("!"): continue
@@ -93,7 +93,7 @@ def _gaf_for(data_root: Path, genome: str):
     for r in read_tsv(data_root/"labels"/"external"/"goa"/"goa_map.tsv"):
         if r.get("genome")==genome and r.get("status")=="ok":
             return data_root/"labels"/"external"/"goa"/"by_code"/r.get("goa_file","")
-    return data_root/"labels"/"external"/"goa"/""
+    return None
 
 
 def _kegg_code(data_root: Path, genome: str):

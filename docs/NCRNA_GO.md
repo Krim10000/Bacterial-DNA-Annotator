@@ -114,3 +114,7 @@ python scripts/annotation/00_annotate_single.py ...
 ```
 
 y luego ejecutar el módulo `ncrna_go`.
+
+---
+
+_Última modificación: 2026-11-26._

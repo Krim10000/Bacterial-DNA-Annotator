@@ -130,3 +130,7 @@ La frase que resume v1.0:
 > relativa** y **qué efector es probable por familia u homología**. No puede decir
 > **cuánto** cambia el efector la unión. Esa segunda mitad es un problema de datos
 > experimentales y de cómputo, no de código, y así queda registrado.
+
+---
+
+_Última modificación: 2026-11-25._

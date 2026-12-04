@@ -156,3 +156,7 @@ Los hits son los mismos (655 genes), así que **no aporta cobertura nueva**.
 
 Resultado válido: 4.010 muestreados, 655 genes.
 El resumen de 8.020 está marcado `mixed_stale_do_not_use`.
+
+---
+
+_Última modificación: 2026-11-26._

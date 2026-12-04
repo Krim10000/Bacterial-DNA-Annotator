@@ -5,7 +5,7 @@
 [![CI](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml/badge.svg)](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Krim10000/Bacterial-DNA-Annotator)](https://github.com/Krim10000/Bacterial-DNA-Annotator/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24469732.svg)](https://doi.org/10.5281/zenodo.24469732)
-[![Versión](https://img.shields.io/badge/versión-1.1.3-blue)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versión-2.22.0-blue)](CHANGELOG.md)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](pyproject.toml)
 [![Idiomas](https://img.shields.io/badge/idiomas-ES%20|%20EN%20|%20ZH-purple)](#-idiomas)
@@ -19,6 +19,10 @@ Pensado para que lo use un estudiante de secundaria sin miedo y un
 investigador con datos propios: cada resultado declara **de dónde sale**, con
 qué **confianza** y qué **no** prueba.
 
+También **audita** las rutas metabólicas paso a paso y comprueba si una célula
+mantiene sus subsistemas con un medio declarado (autopoiesis), con evidencia
+explícita y sin score global.
+
 > **No necesitas GPU.** La anotación, A/B/C, dominios, membrana, complejos,
 > brechas, operones y navegador funcionan en CPU. La GPU es opcional y solo se
 > usa para estructura (ESMFold/AlphaFold-Multimer/Boltz) y coevolución.
@@ -28,6 +32,16 @@ qué **confianza** y qué **no** prueba.
 ![Resultados de anotación](webapp/screenshot_v2_results.png)
 
 ## 🧭 Alcance de un vistazo
+
+> **Autopoiesis:** una bacteria es una red de reacciones que produce sus
+> propios componentes; una brecha en el límite, la información, la energía o un
+> cofactor es una brecha de cierre.
+> [`docs/AUTOPOIESIS.md`](docs/AUTOPOIESIS.md).
+>
+> **Principio:** el ADN, el ARN y las proteínas son tres idiomas; **el contexto
+> es rey**. La secuencia da las palabras; el operón, la estructura y el linaje
+> dan el significado. Nota completa:
+> [`docs/ENFOQUE_IDIOMAS_CONTEXTO.md`](docs/ENFOQUE_IDIOMAS_CONTEXTO.md).
 
 La idea es ir de una secuencia de ADN a la especie, sus proteínas, rutas
 metabólicas, operones y bucles de regulación, siempre con evidencia y límites.
@@ -39,6 +53,8 @@ metabólicas, operones y bucles de regulación, siempre con evidencia y límites
 | Función / EC / UniProt | ✅ automático (caminos A/B/C en `protein_paths.tsv`) |
 | oriC (ORCA + GC skew) | ✅ automático en FASTA nuevo; DoriC opcional con accession |
 | Rutas metabólicas y brechas | ✅ implementado |
+| Auditoría de completitud metabólica | ✅ implementada (K-12 / B. subtilis); tipo de hueco + enzimas candidatas con ≥2 canales independientes |
+| Auditoría de autopoiesis | ✅ implementada (6 subsistemas, 4 estados, sin score global; exige medio/condición) |
 | Operones y promotores | 🟡 precalculado en los 400; automático por reglas en FASTA nuevo (hipótesis) |
 | Membrana/transporte | ✅ automático en FASTA nuevo si HMMER + panel Pfam están instalados |
 | Bucles de regulación | 🟡 parcial: candidatos/operadores; dirección/magnitud bloqueadas por GPU y experimentos |
@@ -110,31 +126,100 @@ Implementación, tasas de éxito y lecciones de oriC: [`docs/ORIC.md`](docs/ORIC
 Estado completo, límites de GPU y política de Kaggle:
 [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
+> **v2.8.0 (2026-12-13):** **ventana de términos por base**: resumen,
+> enlace oficial, casilla de aceptación y descarga automática de las
+> fuentes con licencia (RegulonDB, KEGG, BSGatlas, STRING, PRODORIC,
+> DBTBS, BATTER).
+
+> **v2.7.0 (2026-12-12):** **catálogo NCBI de 400 genomas** con un botón
+> (Linux), instalación reproducible `--locked`, guía de capacidad completa
+> y formulario local de usabilidad.
+
+> **v2.6.0 (2026-12-11):** botones en Estado para **todos los recursos
+> externos** (Pfam, GO, scripts de taxonomía/regulación/PWMs/AFDB, datos)
+> y enlaces a bases con licencia. Sin comandos que copiar.
+
+> **v2.5.0 (2026-12-10):** **bootstrap de LMetalSite con un botón** desde
+> Sistema → Estado: clona el repo, crea el entorno Python 3.8 y descarga
+> ProtT5-XL (~11,3 GB) en una terminal.
+
+> **v2.4.0 (2026-12-09):** la descarga del catálogo KEGG ya es un **botón**
+> en Sistema → Estado (y una comprobación de salud); `ipython-genutils`
+> queda fijado y el visor 3D deja de fallar.
+
+> **v2.3.0 (2026-12-08):** los botones de reparación que necesitan sudo
+> ahora **abren una terminal** para que escribas la contraseña allí; la app
+> nunca la pide. `fastANI` se instala por apt.
+
+> **v2.2.0 (2026-12-07):** el modelo ProtT5-XL de LMetalSite (~11,3 GB)
+> ahora tiene enlaces de descarga visibles en Créditos/Estado y un flag
+> `--download-model`; el modelo no se redistribuye (CC BY-NC-ND 4.0).
+
+> **v2.1.0 (2026-12-06):** **reparación con un botón** desde *Sistema →
+> Estado* (`webapp/repair.py`): instala paquetes Python y paneles que
+> falten, con intento opcional `sudo -n` para herramientas del sistema.
+
+> **v2.0.0 (2026-12-06):** Fase 4 completa el rediseño de la GUI —
+> **navegador 8× más rápido** (caché de TSV + loaders vectorizados),
+> auditoría de accesibilidad con 0 violaciones y protocolo de usabilidad.
+> **Ningún cambio científico.**
+
+> **v1.9.0 (2026-12-05):** Fase 3 — **catálogo con "abrir como mi genoma"**,
+> comparación de 2–8 genomas, descargas unificadas y **modo experto** con
+> benchmarks y API/CLI. **Ningún cambio científico.**
+
+> **v1.8.0 (2026-12-04):** Fase 2 del rediseño de la GUI — **una página por
+> pregunta**: Regulación (sigma, etiquetas, regulón, ciclos) y Estructura
+> (pockets, metales, mecánica, 3D) agrupadas en subvistas, con los enlaces
+> históricos `?modo=` redirigidos. **Ningún cambio científico.**
+
+> **v1.7.0 (2026-12-03):** la GUI estrena **perfil Estudiante / Investigación**,
+> un contexto único visible (Mi genoma / Catálogo), navegación por 7 secciones
+> de tarea, wizard de anotación en 3 pasos, *Mis análisis* y una plantilla de
+> resultado en tres niveles. **Ningún cambio científico:** ver
+> [`docs/GUI_REDESIGN_2026-12.md`](docs/GUI_REDESIGN_2026-12.md).
+
+> **v1.6.0 (2026-12-01):** refactor de arquitectura. GenomeIR es ahora la
+> fuente única de nodos, aristas y circuitos; cada módulo declara un entregable
+> con documentación y créditos generados; la GUI ejecuta *ramas* de módulos y
+> la navegación vive en un solo registro; las salidas se guardan como
+> `out/<módulo>/<genoma>/` con un `run_manifest.json` por ejecución. **Ningún
+> resultado científico cambió:** ver [`docs/REFACTOR_2026-12.md`](docs/REFACTOR_2026-12.md).
+
 ## ⚡ Instalación en Ubuntu (3 pasos)
 
 ```bash
 git clone https://github.com/Krim10000/Bacterial-DNA-Annotator.git DNA_TOKEN_BAC
 cd DNA_TOKEN_BAC
-bash install.sh --with-data
+bash install.sh --full
 ```
 
-`install.sh` crea un entorno virtual, instala las dependencias, descarga
-Swiss-Prot, Rhea y el modelo ORCA (~160 MB) y añade **«Anotador de ADN» al menú de
-aplicaciones**. Después:
+`install.sh --full` crea un entorno virtual, instala las dependencias de Python
+y del sistema, descarga Swiss-Prot, Rhea y el modelo ORCA (~220 MB), instala los
+paneles curados incluidos (offline, ~6 MB) y añade **«Anotador de ADN» al menú
+de aplicaciones**. Después:
 
 - abre **Anotador de ADN** desde Aplicaciones, o
-- ejecuta `./lanzar.sh` (doble clic también funciona).
+- ejecuta `./lanzar.sh` (doble clic también funciona);
+- si quieres el acceso directo en el Escritorio:
+  `bash scripts/install_desktop_launcher.sh`;
+- comprueba que todo está con `bash install.sh --check` o, dentro de la app, en
+  el panel colapsado **🩺 Estado del sistema (primera vez)** del modo *Anotar*.
 
 Opciones del instalador:
 
 | comando | qué hace |
 |---|---|
-| `bash install.sh` | entorno + lanzador (sin descargar datos) |
-| `bash install.sh --with-data` | + Swiss-Prot y Rhea |
-| `bash install.sh --with-tools` | + tRNAscan-SE, barrnap, HMMER, DIAMOND (pide sudo) |
-| `bash install.sh --full` | + todas las dependencias del pipeline |
+| `bash install.sh` | entorno + lanzador (sin herramientas ni datos) |
+| `bash install.sh --full` | **recomendado**: herramientas + datos (~220 MB) + paneles incluidos + lanzador |
+| `bash install.sh --with-tools` | + tRNAscan-SE, barrnap, HMMER, DIAMOND, BLAST+ (pide sudo) |
+| `bash install.sh --with-data` | + Swiss-Prot/base DIAMOND, Rhea y modelo ORCA (~220 MB) |
+| `bash install.sh --with-panels` | + paneles curados incluidos (offline, ~6 MB) |
+| `bash install.sh --check` | solo diagnóstico: qué falta y cómo arreglarlo |
 | `bash install.sh --dry-run` | muestra lo que haría, sin tocar nada |
 | `bash install.sh --uninstall` | quita el lanzador del menú |
+
+Guía completa, verificación y problemas frecuentes: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ¿Windows o macOS? Usa Docker: [`docs/INSTALL_DOCKER.md`](docs/INSTALL_DOCKER.md).
 
@@ -209,16 +294,15 @@ copia `webapp/locales/en.json`, traduce los valores y añade el código en
 
 ## 🖥️ La interfaz
 
-Seis modos en la barra lateral:
+La barra lateral se agrupa por contexto, no por tipo de archivo:
 
-| modo | para qué |
+| grupo | para qué |
 |---|---|
-| 🧬 **Anotar FASTA** | subes uno o varios genomas y descargas GFF3, proteínas, candidatos y desiertos |
-| 🧪 **Rutas metabólicas** | exploras el análisis ya calculado de 400 genomas (brechas, cierres, operones, movilidad, membrana, taxonomía…) |
-| 🧬 **Navegador de genoma** | ves una ventana del genoma con pistas y **haces clic en un gen** para leer su ficha |
-| 📥 **Reportes y descargas** | reúne los TSV/JSON/Markdown disponibles, con tamaño, fuente y licencia, y arma un ZIP de resultados |
-| 🧩 **Módulos** | cada módulo declara sus opciones, estado, tiempo y autoprueba; la interfaz se construye sola |
-| 🙏 **Créditos y herramientas** | quién hizo cada pieza, con enlace, cita y licencia |
+| 🧬 **Anotar** | subes uno o varios FASTA y conviertes uno en la especie activa |
+| 🦠 **Especie activa** | navegador, rutas metabólicas, sigma (con 3D y bolsillos), regulación, estructura y composición del genoma cargado |
+| 📚 **Catálogo de genomas** | los 400 genomas precalculados; navegar no cambia la especie activa |
+| 🛠️ **Herramientas** | 90 módulos, reportes e hipótesis precalculadas |
+| ⚙️ **Sistema** | créditos, licencias y genomas de referencia |
 
 ### El ADN es clicable
 
@@ -250,8 +334,14 @@ FASTA
   ├─ Desiertos de anotación (≥3 kb sin señales)
   ├─ Red metabólica (DIAMOND + Swiss-Prot + Rhea)
   │    └─ brechas, cierres por dominio/homología, transporte
+  ├─ Auditoría de completitud: tipo de hueco + enzimas candidatas
   ├─ Operones: reglas deterministas, promotores, horquillas
-  ├─ Móviles/defensa, membrana, taxonomía, cadenas, alostería
+  ├─ oriC (ORCA), rRNA (Infernal/Rfam), complejos proteicos
+  ├─ Bolsillos, metales en bolsillos, alostería en bolsillos
+  ├─ Coste de aminoácidos, clases de proteína por capas, GO y etiquetas
+  ├─ Factores sigma con estructura 3D y bolsillos
+  ├─ Móviles/defensa, membrana, taxonomía, cadenas
+  ├─ Auditoría de autopoiesis: 6 subsistemas, 4 estados (sin score global)
   └─ Informe + GFF3 + TSV/JSON descargables
 ```
 
@@ -265,22 +355,88 @@ bash run_pipeline.sh hairpins      # horquillas de terminación
 bash run_pipeline.sh closure       # cierres de brecha
 ```
 
+Cadena CPU de estructura (sin GPU; detalle en
+[`docs/PIPELINE_CPU.md`](docs/PIPELINE_CPU.md)):
+
+```bash
+bash run_pipeline.sh sigma_kaggler          # indexa bloques ESMFold/Kaggler
+bash run_pipeline.sh sigma_p2rank           # P2Rank tier A, 4 jobs, reanudable
+bash run_pipeline.sh sigma_complex_scores out/afm/   # ingiere ipTM/PAE
+```
+
 Sin argumentos **no** se ejecuta todo: hay que pedir la etapa.
+
+## 🦠 Especie activa vs catálogo
+
+La GUI mantiene dos contextos separados:
+
+- **Especie activa** — el genoma con el que trabajas: navegador, proteínas,
+  regulación, sigma, estructura, composición y rutas metabólicas.
+- **Catálogo de genomas** — los 400 genomas precalculados. Navegar por él no
+  cambia la especie activa; para trabajar con uno hay que abrirlo explícitamente.
+
+La especie activa se ve siempre con su origen (`Catálogo`, `FASTA subido` o
+`Demo`). Sigma tiene su propia vista **3D y bolsillos**, y al pulsar un gen sigma
+en el navegador se muestran automáticamente el monómero 3D y sus bolsillos.
 
 ## 🧩 Módulos
 
-La vista **Módulos** descubre las carpetas de `modules/` y construye sola el
-selector, las opciones, el estado, el tiempo estimado y el botón de autoprueba.
-Añadir un módulo es dejar `modules/<id>/module.py` con su `MODULE`; no hay que
-editar `app.py`. Cada módulo se puede probar sin GUI:
+Hay **90 módulos autodescubiertos** en `modules/`, todos con contrato,
+autoprueba y créditos. Los **25 módulos de lectura** siguientes responden una
+pregunta cada uno:
+
+- `annotation`, `rrna`, `oric`, `metabolism`, `evidence`, `protein_cost`
+- `tf_candidates`, `protein_class`, `ncrna_go`, `regulation`, `labels`, `go_mf_cc`, `go_bp`
+- `sigma`, `structure`, `pockets`, `pocket_metals`, `pocket_allostery`
+- `complexes`, `mobile`, `ghost`, `taxonomy`, `membrane`, `targets`, `validation`
+- **`metabolic_completeness_audit`**, **`autopoiesis_audit`**, **`metabolic_closure_cycle`**, **`autopoiesis_closure_workflow`** (auditorías, ciclo y flujo de un botón)
+
+Las dos auditorías nuevas (2026-12) son módulos completos, no lectores:
+
+- **`metabolic_completeness_audit`** — paso a paso en rutas KEGG: presente/
+  ausente y tipo de hueco (`enzyme_present`, `missing_enzyme`,
+  `missing_annotation`, `missing_transport`, `environment_supplied`,
+  `auxotrophy_candidate`, `unknown`). Las candidatas exigen **≥2 canales de
+  evidencia independientes**; son prioridades de validación, nunca "función
+  demostrada". K-12: **49 `candidate` / 2.951 weak**; B. subtilis: **127 / 2.873**.
+  Benchmark leave-one-out enmascarado: gen oculto en **rank 1 en 12/12 holdouts**.
+- **`autopoiesis_audit`** — 6 subsistemas con 4 estados (`self_maintaining`,
+  `partial`, `requires_environment`, `unknown`), **sin score único** ni veredicto
+  global sin medio. K-12 20/19/3/6; B. subtilis 19/21/0/8. Créditos y
+  agradecimiento a Maturana y Varela en `CREDITOS.md`.
+
+Detalle: [`docs/METABOLIC_COMPLETENESS.md`](docs/METABOLIC_COMPLETENESS.md) ·
+[`docs/AUTOPOIESIS_AUDIT.md`](docs/AUTOPOIESIS_AUDIT.md).
+
+Los bolsillos están separados por pregunta: **`pockets`** detecta geometría,
+**`pocket_metals`** clasifica evidencia de iones y **`pocket_allostery`**
+clasifica el prior alostérico. No hay un mega-módulo de estructura.
+
+Al anotar un FASTA nuevo se ejecuta primero el pipeline base y después la
+**cadena de módulos derivados** en orden de dependencia:
+
+```text
+protein_cost → tf_candidates → ncrna_go → go_mf_cc → go_bp → labels → sigma
+```
+
+Un módulo no arranca si su dependencia falló; los pasos omitidos declaran el
+motivo. Ver [`docs/FASTA_PIPELINE.md`](docs/FASTA_PIPELINE.md).
+
+- Índice de módulos: [`modules/README.md`](modules/README.md)
+- Benchmarks: [`benchmarks/registry.tsv`](benchmarks/registry.tsv)
+- Procedencia: [`provenance/sources.tsv`](provenance/sources.tsv)
+- Contrato: [`docs/MODULES.md`](docs/MODULES.md)
+
+Cada módulo se puede probar sin GUI:
 
 ```bash
 python -m modules --list
-python -m modules --describe annotation
-python -m modules --selftest annotation
+python -m modules --plan-fasta
+python -m modules --selftest sigma
 ```
 
-Contrato completo en [`docs/MODULES.md`](docs/MODULES.md).
+Los tres idiomas de la interfaz (español, inglés y chino) comparten el mismo
+catálogo; una cadena sin traducir cae al español en vez de romper la interfaz.
 
 ## 📦 Datos: qué incluye el repositorio y qué no
 
@@ -325,7 +481,8 @@ Este proyecto se apoya en programas y bases de datos de terceros: pyrodigal,
 DIAMOND, HMMER, Infernal, tRNAscan-SE, barrnap, ViennaRNA, Streamlit, Rhea,
 RegulonDB, UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, LMetalSite, MIB2, ESM-2 y
 muchos más. Cada uno tiene su autoría, su cita y su licencia en la página
-**Créditos** y en [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+**Créditos**, en el registro central [`CREDITOS.md`](CREDITOS.md) y en
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 ## 📄 Citación y licencia
 
@@ -341,18 +498,26 @@ muchos más. Cada uno tiene su autoría, su cita y su licencia en la página
 ## 📁 Estructura
 
 ```
-modules/           módulos autodescubiertos (opciones, estado, test, run)
-webapp/            interfaz Streamlit, i18n, navegador, créditos
-  locales/         es.json, en.json, zh.json
+modules/           90 módulos autodescubiertos: contrato, entregable y ficha
+  branches.py      ramas declarativas de módulos (orquestador de la GUI)
+webapp/            interfaz Streamlit, navegación (pages.py), i18n, navegador
+  locales/         es.json, en.json, zh.json (+ _source.json)
   components/      componente del genoma clicable (sin build)
   samples/         dos FASTA de demostración
-scripts/           340 scripts por etapa (ver scripts/README.md)
-docs/              instalación, pipeline, GPU, decisiones, fuentes
-tools/             utilidades de desarrollo (extraer textos, índice)
-tests/             pruebas de i18n, imports y GUI
-install.sh         instalador Ubuntu + lanzador
-lanzar.sh          arranque con doble clic
-run_pipeline.sh    orquestador por etapas
+  panels/          paneles Pfam/Rfam incluidos (instalación offline)
+  doctor.py        diagnóstico de instalación (python -m webapp.doctor)
+  onboarding.py    panel de primera vez y capas omitidas
+tools/             utilidades, generadores de docs/créditos y auditorías
+  modules/         docgen, sync_credits, generate_registry, audit_contract
+docs/              arquitectura, contrato, layout de datos, i18n, GPU, decisiones
+data/              catálogo y tablas precalculadas (solo lectura; no se publica)
+out/               salidas derivadas por módulo/genoma + run_manifest.json
+benchmarks/        registro de benchmarks por módulo
+provenance/        registro de fuentes con IDs SRC:...
+scripts/           scripts históricos por etapa (cuarentena; ver scripts/README.md)
+tests/             contrato, i18n, GenomeIR, ramas y GUI
+install.sh / lanzar.sh / run_pipeline.sh   instalación, arranque y pipeline
+docker/            Dockerfile y entrypoint (Windows/macOS vía Docker)
 ```
 
 ## ⚠️ Límites conocidos
@@ -421,3 +586,7 @@ No cuesta nada y ayuda a que otras personas lo encuentren.
 
 Hecho en Chile, con datos y preguntas de biología reales. Si encuentras un
 error, abre un *issue* con el genoma, la etapa y el comando exacto.
+
+---
+
+_Última modificación: 2026-12-04._

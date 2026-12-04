@@ -204,3 +204,7 @@ heredan.
 Estas pruebas solo validan que el Dockerfile y este documento existen y
 contienen los comandos/versiones declarados. No construyen la imagen, no usan
 red y no ejecutan Bakta, Prokka ni DFAST.
+
+---
+
+_Última modificación: 2026-11-25._

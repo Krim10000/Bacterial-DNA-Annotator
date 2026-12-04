@@ -107,3 +107,7 @@ documentadas.
 - **ORCA:** solo cromosoma, no plásmidos; modelos y umbrales deben documentarse.
 
 Ver también [`BENCHMARK.md`](BENCHMARK.md) y [`ROADMAP.md`](ROADMAP.md).
+
+---
+
+_Última modificación: 2026-11-25._

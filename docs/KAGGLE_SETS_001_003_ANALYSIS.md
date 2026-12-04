@@ -103,3 +103,7 @@ Identidad baja: solo hipótesis de familia.
 - La estructura ayuda a agruparlas, no a nombrarlas.
 - No usar los pLDDT bajos para conclusiones finas.
 - La señal más sólida es la conservación de secuencia, no la estructura.
+
+---
+
+_Última modificación: 2026-11-24._

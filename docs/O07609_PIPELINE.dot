@@ -1,0 +1,38 @@
+digraph G {
+ rankdir=LR; graph [fontname="Helvetica", bgcolor="white", nodesep=0.3, ranksep=0.5];
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, margin=0.1];
+ edge [color="#555555", arrowsize=0.65, fontname="Helvetica", fontsize=8];
+
+ Q [label="O07609\nRubrivirga halophila", fillcolor="#E8F0FE"];
+ QC [label="QC del genoma\n1 contig | 4,17 Mb\nGC 72,75% | gen 70,63%\nmarcadores validados", fillcolor="#E6F4EA"];
+ CONT [label="¿Contaminación?", shape=diamond, fillcolor="#FFF4E5"];
+ HGT [label="HGT candidato\n100% Pelodictyon\nsintenía distinta", fillcolor="#FDE7E9"];
+ ORTH [label="Ortólogo vertical\nmisma sintenía", fillcolor="#E6F4EA"];
+ DROP [label="Descartar\ncontig contaminante", fillcolor="#F2F2F2"];
+ FAM [label="Familia\n80 homólogos | 48 genomas\n26:1 | 14:2 | 6:3 | 2:4", fillcolor="#E8F0FE"];
+ TREE [label="Árbol NJ\n81 secuencias | 14 filos\nCyanobacteriota + Chlorobiota", fillcolor="#E8F0FE"];
+ STR [label="Estructura\nRossmann/NAD(P)\nP2Rank P1=15,3 | P2=9,2", fillcolor="#E6F4EA"];
+ CONS [label="Conservación de bolsillo\nP2 > P1\nP1: G15, G18, R40\nP2: K139, P162, L165", fillcolor="#E6F4EA"];
+ FUNC [label="Hipótesis funcional\ncofactor NAD(P)/FAD\nsustrato en P2", fillcolor="#FFF4E5"];
+ EXP [label="Validación\nclonar/expresar\nITC/UV-vis/ensayo", fillcolor="#FDE7E9"];
+ OUT [label="Salidas\nQC | sintenía | árbol\nfilos | copias | bolsillos\nconservación | caso", fillcolor="#E8F0FE"];
+ GRANT [label="Piloto para fondos\nsi HGT/contaminación\nse resuelve", fillcolor="#FDE7E9"];
+
+ Q -> QC;
+ QC -> CONT;
+ CONT -> DROP [label="sí"];
+ CONT -> HGT [label="no: GC normal"];
+ HGT -> ORTH [label="si misma sintenía"];
+ HGT -> FAM [label="si sintenía distinta"];
+ QC -> FAM [label="familia"];
+ FAM -> TREE;
+ FAM -> STR;
+ STR -> CONS;
+ CONS -> FUNC;
+ FUNC -> EXP;
+ HGT -> OUT;
+ TREE -> OUT;
+ CONS -> OUT;
+ EXP -> OUT;
+ OUT -> GRANT;
+}

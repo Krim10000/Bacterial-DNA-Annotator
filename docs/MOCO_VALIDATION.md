@@ -45,3 +45,7 @@ Total: **18**, no 13.
 | MoCF aislado | `candidate_weak` |
 
 Ninguno `confirmed`.
+
+---
+
+_Última modificación: 2026-11-23._

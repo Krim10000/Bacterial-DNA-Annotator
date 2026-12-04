@@ -83,3 +83,7 @@ Categorías de los 110:
 - set_004 es de mejor calidad que los sets 001–003.
 - Tiene reguladores HTH y enzimas pequeñas interesantes.
 - Las identidades son moderadas: familia, no función.
+
+---
+
+_Última modificación: 2026-11-24._

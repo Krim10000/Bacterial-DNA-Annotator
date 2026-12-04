@@ -1,0 +1,14 @@
+digraph G {
+ rankdir=TB; graph [fontname="Helvetica", bgcolor="white", nodesep=0.3, ranksep=0.45];
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+ edge [color="#555555", arrowsize=0.6, fontname="Helvetica", fontsize=8];
+ IN [label="Proteína\nsecuencia + estructura + contexto", fillcolor="#E8F0FE"];
+ R [label="Router de clase\nHTH | TM | dominio | vecindad | Foldseek", fillcolor="#E6F4EA"];
+ ENZ [label="Enzima\nF2 M-CSA\nF3 score >=2\nF4/F5", fillcolor="#FFF4E5"];
+ SIG [label="Sigma / regulador\nHTH + ADN\nsin F2/F3 enzima", fillcolor="#FDE7E9"];
+ TRA [label="Transportador\nTM + Foldseek\nsin F3 enzima", fillcolor="#FDE7E9"];
+ RIB [label="Ribosomal / estructural\nhomología + contexto", fillcolor="#FDE7E9"];
+ UNK [label="Desconocida\narchivar / revisar", fillcolor="#F2F2F2"];
+ OUT [label="Salida por rama\nclase + confianza + límites", fillcolor="#E8F0FE"];
+ IN->R; R->ENZ; R->SIG; R->TRA; R->RIB; R->UNK; ENZ->OUT; SIG->OUT; TRA->OUT; RIB->OUT; UNK->OUT;
+}

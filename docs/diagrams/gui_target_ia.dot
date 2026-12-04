@@ -1,0 +1,24 @@
+digraph target_ia {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.75,
+         label="Arquitectura de información propuesta: 7 secciones por TAREA, no por modulo interno\nEl perfil Estudiante / Investigación cambia densidad y controles, no la ciencia", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#8a94a3", arrowsize=0.7];
+
+  shell [label="SHELL GLOBAL\n[ Inicio ] [ Contexto: Mi genoma / Catálogo ] [ Perfil ] [ Idioma ] [ Estado ] [ Ayuda ]",
+         fillcolor="#dfe9f3", color="#3d5a80", fontsize=10.5];
+  home [label="INICIO\n¿Qué quieres hacer?\n· continuar un análisis\n· estado / primera vez", fillcolor="#f2f7fb", color="#3d5a80"];
+
+  empezar [label="1 · EMPEZAR\n\n· Analizar FASTA (guia de 3 pasos)\n· Analizar lote", fillcolor="#e7f3e8", color="#3a7d44"];
+  genoma [label="2 · MI GENOMA (contexto abierto)\n\n· Resumen del genoma\n· Genes y proteínas / navegador\n· Regulación: operones · sigma · TF · circuitos\n· Metabolismo: red · brechas · transporte\n· Estructura: pockets · metales · 3D\n· Composición: coste · GC", fillcolor="#e7f3e8", color="#3a7d44"];
+  descubrir [label="3 · DESCUBRIR (no cambia el contexto)\n\n· Catálogo de 400 genomas\n· Comparar genomas\n· Árbol y origen / taxonomía", fillcolor="#fdf3e1", color="#a06a1f"];
+  resultados [label="4 · RESULTADOS\n\n· Mis análisis (jobs + manifiestos)\n· Descargas por contexto", fillcolor="#eef3fa", color="#3d5a80"];
+  avanzado [label="5 · AVANZADO (perfil Investigación)\n\n· Módulos y ramas (orquestador)\n· Benchmarks\n· Hipótesis estructurales", fillcolor="#f0ecf7", color="#7a3d8f"];
+  sistema [label="6 · SISTEMA\n\n· Estado / instalacion (doctor)\n· Ayuda y glosario\n· Creditos y citas", fillcolor="#f4f6f8", color="#555555"];
+
+  resultado [label="PLANTILLA UNICA DE RESULTADO\nNivel 1 Hallazgos\nNivel 2 Evidencia\nNivel 3 Técnico y reproducible",
+             shape=note, style="filled", fillcolor="#fff5d6", color="#a06a1f", fontsize=10];
+  shell -> home;
+  home -> empezar; home -> genoma; home -> descubrir; home -> resultados; home -> sistema;
+  home -> avanzado [style=dashed, label="solo investigación"];
+  empezar -> resultado; genoma -> resultado; descubrir -> resultado; resultados -> resultado; avanzado -> resultado;
+}

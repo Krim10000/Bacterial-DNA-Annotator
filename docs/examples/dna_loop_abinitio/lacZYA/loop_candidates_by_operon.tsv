@@ -1,0 +1,2 @@
+rank_operon	operon_id	operon_label	candidate_tf	tf_family	tf_source	tf_distance	motif_a	motif_b	distance_bp	orientation	phase_class	phase_deg	phase_score	phase_score_ensemble	phase_classes	best_period	score	tier	status	claim_level	loop_demonstrated	reason
+224	ecoli_k12:NC_000913.3:361249:-	lacZYA	lacI	other	neighbor	123	abinitio:3	abinitio:4	449	inverted	intermediate	274.3	0.607	0.824	intermediate/opposite_face	11.1	12.253	A_tf_context	candidate	abinitio_motif_pair_hypothesis	no	motivo de novo + par dentro de distancia; hipótesis, no unión ni loop demostrado

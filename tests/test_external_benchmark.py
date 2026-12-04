@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("Bio")
+
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_DIR = ROOT / "benchmarks" / "external"
 if str(MODULE_DIR) not in sys.path:

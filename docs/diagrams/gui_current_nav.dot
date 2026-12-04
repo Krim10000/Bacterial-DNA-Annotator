@@ -1,0 +1,19 @@
+digraph current_nav {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.6,
+         label="GUI actual: 17 modos en 5 grupos y un coordinador de 2.890 líneas\n(103 archivos en webapp/, 30 vistas con render(), 4 secciones de opciónes en la barra lateral)", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#8a94a3", arrowsize=0.7];
+
+  app [label="app.py\ncoordinador unico\n(2890 líneas)\n+ 35 referencias sueltas\nal contexto de genoma",
+       fillcolor="#dfe9f3", color="#3d5a80", fontsize=11];
+  anotar [label="ANOTAR\n\nAnotar FASTA\n- sidebar con 4 secciones\n- resultado con 11 pestañas\n- opciónes y parámetros juntos",
+          fillcolor="#e7f3e8", color="#3a7d44"];
+  especie [label="ESPECIE ACTIVA (9 modos)\n\nNavegador (4089 líneas, 8 pestañas)\nSigma (2 vistas)\nEtiquetas\nRegulación (3 pestañas)\nCiclos regulatorios (7 pestañas)\nMetabolismo\nEstructura (4 pestañas)\nComposición\nÁrbol de vida",
+           fillcolor="#e7f3e8", color="#3a7d44"];
+  catálogo [label="CATALOGO (2 modos)\n\nRutas metabolicas (catálogo)\nReferencias",
+            fillcolor="#fdf3e1", color="#a06a1f"];
+  herr [label="HERRAMIENTAS (4 modos)\n\nMódulos + ramas (+ tabla de contrato)\nReportes\nHipótesis ya calculadas\nMetales",
+         fillcolor="#f0ecf7", color="#7a3d8f"];
+  sist [label="SISTEMA (1 modo)\n\nCreditos", fillcolor="#f4f6f8", color="#555555"];
+  app -> anotar; app -> especie; app -> catálogo; app -> herr; app -> sist;
+}

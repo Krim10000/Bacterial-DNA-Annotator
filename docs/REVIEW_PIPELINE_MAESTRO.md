@@ -367,3 +367,7 @@ contrato de datos.
 pocos, y tener rutas de rescate. Lo que hay que evitar es convertir heurísticas
 útiles (bits, spacer, choque, Fisher) en verdades binarias. El pipeline debe
 producir hipótesis jerarquizadas con incertidumbre, no etiquetas definitivas.**
+
+---
+
+_Última modificación: 2026-11-25._

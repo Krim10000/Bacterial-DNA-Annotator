@@ -50,3 +50,7 @@ Sets iniciales:
 - Los sets grandes iniciales siguen dando ~20 min.
 - Los sets finales tienen pocas proteínas largas.
 - Se evita un bloque gigante de 1.983.
+
+---
+
+_Última modificación: 2026-11-24._

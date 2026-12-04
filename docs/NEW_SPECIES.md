@@ -60,3 +60,7 @@ No depende de que la especie esté en los 400, pero sí de las bases de datos.
 - metabolismo reconstruido ≠ metabolismo validado;
 - complejo candidato ≠ interacción física;
 - no hay cierre de brechas.
+
+---
+
+_Última modificación: 2026-11-25._

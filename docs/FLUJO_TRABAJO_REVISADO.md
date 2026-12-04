@@ -11,7 +11,7 @@
 > [`CENSUS_REPRESSORES.md`](CENSUS_REPRESSORES.md),
 > [`K12_BACKTEST.md`](K12_BACKTEST.md),
 > [`K12_ATLAS_SUBCASOS.md`](K12_ATLAS_SUBCASOS.md),
-> [`SIGMA_AUDIT.md`](SIGMA_AUDIT.md),
+> [`archivo/sigma/SIGMA_AUDIT.md`](archivo/sigma/SIGMA_AUDIT.md),
 > [`REVIEW_PIPELINE_MAESTRO.md`](REVIEW_PIPELINE_MAESTRO.md).
 
 ---
@@ -128,7 +128,7 @@ Todos los TF anotados, clasificados:
 ### 3.4 Sigma
 
 La asignación de sigma es una capa aparte, no un default. Ver
-[`SIGMA_AUDIT.md`](SIGMA_AUDIT.md) y el módulo ejecutable
+[`archivo/sigma/SIGMA_AUDIT.md`](archivo/sigma/SIGMA_AUDIT.md) y el módulo ejecutable
 [`SIGMA_MODULE.md`](SIGMA_MODULE.md).
 
 - σ70: −35/−10, espaciador 15–19, −10 extendida, UP.
@@ -317,3 +317,7 @@ Los umbrales son propuestos; se congelan antes de correr.
 **El flujo revisado es: K-12 para calibrar, secuencia y contexto para enumerar,
 evolución para filtrar, estructura solo para el top N, y rescates solo cuando
 hacen falta. Todo con `evidence`, `confidence`, `status` y sin cristalizar.**
+
+---
+
+_Última modificación: 2026-11-25._

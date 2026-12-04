@@ -168,6 +168,35 @@ _LIST_ARG0 = {"tabs"}
 _KW_LABEL = {"help", "label", "text", "placeholder"}
 
 
+#: Textos del chrome propio de Streamlit que sí se pueden sustituir.
+PLACEHOLDER_SELECT = "Elige una opción"
+PLACEHOLDER_MULTISELECT = "Elige una o más opciones"
+
+
+def _inject_placeholder(name: str, kwargs: dict) -> None:
+    """Inyecta ``placeholder`` traducido en select/multiselect vacíos.
+
+    Streamlit pinta su propio chrome en inglés (``Choose an option`` /
+    ``Choose options``). El llamador puede pasar ``placeholder=``; si no lo
+    hace y no hay selección por defecto, se usa la clave del catálogo:
+
+    - ``selectbox``: solo cuando ``index=None`` (sin selección inicial);
+    - ``multiselect``: solo cuando ``default`` está vacío o no se pasa.
+
+    Es una inyección acotada: nunca toca los valores del widget, solo el texto
+    del marcador de posición. ``file_uploader`` no admite esta sustitución
+    (su chrome vive en el frontend); ver ``docs/I18N.md``.
+    """
+    if "placeholder" in kwargs:
+        return
+    if name == "selectbox":
+        if kwargs.get("index", 0) is None:
+            kwargs["placeholder"] = tr(PLACEHOLDER_SELECT)
+    elif name == "multiselect":
+        if not kwargs.get("default"):
+            kwargs["placeholder"] = tr(PLACEHOLDER_MULTISELECT)
+
+
 def _translate_args(args: tuple, kwargs: dict, *, list_arg0: bool) -> tuple:
     args = list(args)
     if args and isinstance(args[0], str):
@@ -199,8 +228,9 @@ def install_streamlit_i18n() -> None:
         if original is None:
             continue
 
-        def make(orig, list_arg0: bool):
+        def make(orig, list_arg0: bool, name: str):
             def wrapper(self, *args, **kwargs):
+                _inject_placeholder(name, kwargs)
                 args = _translate_args(args, kwargs, list_arg0=list_arg0)
                 return orig(self, *args, **kwargs)
 
@@ -208,7 +238,8 @@ def install_streamlit_i18n() -> None:
             wrapper.__doc__ = getattr(orig, "__doc__", None)
             return wrapper
 
-        setattr(DeltaGenerator, name, make(original, name in _LIST_ARG0))
+        setattr(DeltaGenerator, name,
+                make(original, name in _LIST_ARG0, name))
 
     # ``st.header`` y compañía son métodos ya ligados guardados como atributos
     # del módulo: cambiar la clase no los afecta. Se parchean también aquí.
@@ -220,28 +251,35 @@ def install_streamlit_i18n() -> None:
             if original is None or not callable(original):
                 continue
 
-            def make_module(orig, list_arg0: bool):
+            def make_module(orig, list_arg0: bool, name: str):
                 def wrapper(*args, **kwargs):
+                    _inject_placeholder(name, kwargs)
                     args = _translate_args(args, kwargs, list_arg0=list_arg0)
                     return orig(*args, **kwargs)
 
                 wrapper.__name__ = getattr(orig, "__name__", "wrapper")
                 return wrapper
 
-            setattr(st, name, make_module(original, name in _LIST_ARG0))
+            setattr(st, name,
+                    make_module(original, name in _LIST_ARG0, name))
     except Exception:
         pass
     _PATCHED = True
 
 
 # ------------------------------------------------------------ menú de idioma
-def language_selector() -> str:
-    """Dibuja el selector de idioma en la barra lateral y devuelve el código."""
+def language_selector(container=None) -> str:
+    """Dibuja el selector de idioma y devuelve el código.
+
+    ``container`` permite ponerlo en la cabecera (``st``) o en la barra
+    lateral (por defecto, ``st.sidebar``).
+    """
     import streamlit as st
 
+    target = container if container is not None else st.sidebar
     codes = list(LANGUAGES)
     current = get_language()
-    chosen = st.sidebar.selectbox(
+    chosen = target.selectbox(
         "🌐 " + tr("Idioma"),
         codes,
         index=codes.index(current),

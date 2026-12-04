@@ -79,3 +79,7 @@ Columnas (19):
 - L3 bloqueado hasta `GATE.md`.
 - La interfaz puede cambiar: verificar con `head -1` antes de un join en
   producción.
+
+---
+
+_Última modificación: 2026-11-25._

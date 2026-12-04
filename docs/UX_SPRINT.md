@@ -47,3 +47,7 @@
   por módulo.
 - El contenido de los reportes de auditoría está en español.
 - La vista circular estima la longitud desde la anotación.
+
+---
+
+_Última modificación: 2026-11-25._

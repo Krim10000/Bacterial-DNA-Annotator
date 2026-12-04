@@ -126,3 +126,7 @@ límites
 - `DUF` no es enzima.
 - `no evidencia` no es `no existe`.
 - `complejo predicho` no es interacción confirmada.
+
+---
+
+_Última modificación: 2026-11-24._

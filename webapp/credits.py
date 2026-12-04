@@ -9,6 +9,9 @@ Regla de honestidad: si una referencia no se pudo verificar, se escribe
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from i18n import tr
 from repo import REPO_URL
 
@@ -369,8 +372,23 @@ CREDITS: list[dict[str, str]] = [
         author="Meta AI (Fundamental AI Research)",
         url="https://github.com/facebookresearch/esm",
         cite="Lin Z. et al., Science 2023;379:1123-1130",
-        use="Puntuación de ORFs candidatos en genomas subidos.",
+        use=("Puntuación de ORFs candidatos en genomas subidos; ESMFold1 "
+             "también se usa localmente en CPU para plegar 50–400 aa."),
         license="Código MIT; pesos ESM-2 MIT (verificar antes de redistribuir); pesos ESMFold con condiciones no comerciales",
+    ),
+    dict(
+        group="tools", name="Folding Everywhere (ESMFold1 CPU)",
+        what=("Reimplementación en Rust puro de ESMFold1: pliega proteínas en "
+              "CPU sin GPU, PyTorch ni Python. Un binario y los pesos "
+              "originales de ESMFold1."),
+        author="Bin Shao",
+        url="https://github.com/lingxusb/folding-everywhere",
+        cite=("Shao B., Folding Everywhere v2 (software, 2026); modelo original "
+              "Lin Z. et al., Science 2023;379:1123-1130"),
+        use=("Backend opcional de plegado local para 50–400 aa y análisis de "
+             "aminoácidos en la GUI."),
+        license=("Código MIT; pesos ESMFold1 © Meta AI con condiciones propias "
+                 "(uso no comercial); no se redistribuyen"),
     ),
     dict(
         group="tools", name="Foldseek",
@@ -382,6 +400,15 @@ CREDITS: list[dict[str, str]] = [
         license="GPL-3.0",
     ),
     dict(
+    dict(
+        group="tools", name="PROSITE",
+        what="Patrones y perfiles de familias, dominios y sitios funcionales de proteínas.",
+        author="Sigrist C.J.A. et al.; SIB Swiss Institute of Bioinformatics",
+        url="https://prosite.expasy.org/",
+        cite="Sigrist C.J.A. et al., PROSITE: a protein domain database for functional characterization and annotation. Nucleic Acids Research 2010;38:D161-D166",
+        use="Patrones/motivos de secuencia en el análisis por lotes (`prosite`).",
+        license="Uso académico; revisar condiciones de ExPASy/PROSITE. Datos no redistribuidos.",
+    ),
         group="tools", name="EnzyMM / PyJess",
         what="Busca arreglos geométricos de residuos catalíticos con plantillas M-CSA.",
         author="Raymund Hackett; Zeller Group (LUMC); PyJess de Martin Larralde",
@@ -532,6 +559,12 @@ CREDITS: list[dict[str, str]] = [
             "No sube el score.",
         license="CC BY-NC-ND 4.0: uso interno no comercial y sin redistribución; "
                 "el código se usa sin modificarlo.",
+        download=("**ProtT5-XL-UniRef50** (~11,3 GB): "
+                  "[huggingface.co/Rostlab/prot_t5_xl_uniref50]"
+                  "(https://huggingface.co/Rostlab/prot_t5_xl_uniref50) · "
+                  "guía [ProtTrans](https://github.com/agemagician/ProtTrans). "
+                  "El modelo no se redistribuye con este repositorio; "
+                  "ver `docs/LMETALSITE.md`."),
     ),
     dict(
         group="tools", name="MIB2",
@@ -662,7 +695,101 @@ CREDITS: list[dict[str, str]] = [
         use="Criterio de BSL; no sustituye la evaluación local de riesgo.",
         license="Guías públicas; citar la edición consultada.",
     ),
+    dict(
+        group="data", name="MEROPS",
+        what="Base curada de peptidasas, sustratos y sitios de corte "
+             "(P4–P4′).",
+        author="Rawlings N.D. et al. — EMBL-EBI",
+        url="https://www.ebi.ac.uk/merops/",
+        cite="Rawlings N.D. et al., MEROPS: the peptidase database. Nucleic "
+             "Acids Research 2018;46:D624-D632 (referencia por confirmar).",
+        use="PWM y especificidad de proteasas para el adaptador del módulo 141.",
+        license="Uso académico; consultar términos y no redistribuir en bloque.",
+    ),
 ]
+
+# --------------------------------------------------------------------------
+# Créditos por módulo (generados por tools/modules/sync_credits.py)
+# --------------------------------------------------------------------------
+#: JSON generado con el vínculo módulo → fuentes. Si no existe (checkout
+#: antiguo o sin `--write`), se cae a `modules.credits` y al TSV de procedencia.
+MODULE_CREDITS_PATH = (
+    Path(__file__).resolve().parents[1] / "docs" / "CREDITS_MODULES.json")
+_MODULE_CREDITS: dict[str, list[dict[str, str]]] | None = None
+
+
+def _load_module_credits() -> dict[str, list[dict[str, str]]]:
+    """Carga ``docs/CREDITS_MODULES.json`` una vez; tolerante a fallos."""
+    global _MODULE_CREDITS
+    if _MODULE_CREDITS is not None:
+        return _MODULE_CREDITS
+    data: dict[str, list[dict[str, str]]] = {}
+    try:
+        raw = json.loads(MODULE_CREDITS_PATH.read_text(encoding="utf-8"))
+        for row in raw.get("modules", []):
+            mid = str(row.get("id") or "").strip()
+            if not mid:
+                continue
+            data[mid] = [dict(item) for item in row.get("sources", [])
+                         if isinstance(item, dict)]
+    except (OSError, ValueError, AttributeError, TypeError):
+        data = {}
+    _MODULE_CREDITS = data
+    return data
+
+
+def module_sources(module_id: str) -> list[dict[str, str]]:
+    """Fuentes acreditadas de un módulo, con nombre y rol.
+
+    Cadena de respaldo: JSON generado → ``modules.credits`` (decoradores
+    ``@credit`` + ``provenance/sources.tsv``) → lectura directa del TSV. Nunca
+    lanza: la página de créditos debe renderizarse aunque falte el archivo.
+    """
+    mid = str(module_id or "").strip()
+    if not mid:
+        return []
+    generated = _load_module_credits().get(mid)
+    if generated is not None:
+        return [dict(item) for item in generated]
+    try:
+        from modules.credits import credits_for
+
+        rows = credits_for(mid)
+        if rows:
+            return [{
+                "source_id": item.get("source_id", ""),
+                "name": item.get("name", ""),
+                "role": item.get("role", ""),
+                "origin": item.get("origin", ""),
+                "url": item.get("url", ""),
+                "license": item.get("license", ""),
+            } for item in rows]
+    except Exception:  # noqa: BLE001 - sin backend de módulos se sigue
+        pass
+    # Respaldo directo al registro de procedencia.
+    root = Path(__file__).resolve().parents[1]
+    try:
+        with (root / "provenance" / "sources.tsv").open(
+                newline="", encoding="utf-8") as fh:
+            import csv as _csv
+
+            rows = []
+            for row in _csv.DictReader(fh, delimiter="\t"):
+                modules = [m.strip() for m in
+                           (row.get("module") or "").split(",") if m.strip()]
+                if mid in modules:
+                    rows.append({
+                        "source_id": (row.get("source_id") or "").strip(),
+                        "name": (row.get("name") or "").strip(),
+                        "role": "",
+                        "origin": "provenance",
+                        "url": (row.get("url") or "").strip(),
+                        "license": (row.get("license") or "").strip(),
+                    })
+            return rows
+    except OSError:
+        return []
+
 
 LICENSES_NOTE = [
     ("Uso libre", "Streamlit, pandas, NumPy, scikit-learn, NetworkX, SciPy, HMMER, "
@@ -724,6 +851,22 @@ def render() -> None:
                 st.markdown(f"📄 {c['cite']}")
                 st.markdown(f"🧭 **{tr('En este proyecto:')}** {tr(c['use'])}")
                 st.caption(f"⚖️ {tr('Licencia:')} {tr(c['license'])}")
+                if c.get("download"):
+                    st.markdown(f"⬇️ **{tr('Descarga del modelo:')}** "
+                                f"{c['download']}")
+
+    by_module = _load_module_credits()
+    if by_module:
+        st.subheader(tr("Módulos"))
+        for mid in sorted(by_module):
+            rows = by_module[mid]
+            names = ", ".join(
+                f"**{item.get('name') or item.get('source_id')}**"
+                + (f" ({item.get('role')})" if item.get("role") else "")
+                for item in rows[:12])
+            more = f" (+{len(rows) - 12})" if len(rows) > 12 else ""
+            line = f"- `{mid}`: {names}{more}"
+            st.markdown(line)
 
     st.subheader("⚖️ Nota sobre licencias")
     st.caption(

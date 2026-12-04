@@ -1,0 +1,1 @@
+"""Detección geométrica de bolsillos."""

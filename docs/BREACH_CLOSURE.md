@@ -1,5 +1,12 @@
 # Criterio de cierre e interpretación de brechas (frente CPU)
 
+> **Marco:** el cierre se interpreta como autopoiesis: qué capa de la red
+> (límite, información, energía, cofactor) impide que la bacteria se produzca.
+> Ver [`AUTOPOIESIS.md`](AUTOPOIESIS.md) y
+> [`AUTOPOIETIC_GAP_ANALYSIS.md`](AUTOPOIETIC_GAP_ANALYSIS.md).
+> Gen diana: [`GAP_TARGET_GENE.md`](GAP_TARGET_GENE.md).
+> Contexto de operón/complejo: [`GAP_OPERON_COMPLEX_CONTEXT.md`](GAP_OPERON_COMPLEX_CONTEXT.md).
+
 Este documento define **cuándo una brecha metabólica puede considerarse
 asociada, candidata o no cerrable**, y cuándo —nunca— puede considerarse
 cerrada. Acompaña a `tools/audit_gap_closure.py`, que audita de solo lectura
@@ -338,3 +345,7 @@ genoma. El Markdown es el resumen legible.
   `frac_mapped >= 0.8`.
 - [`COMPLEX_CPU.md`](COMPLEX_CPU.md): estados de completitud de complejos.
 - [`CPU_GPU_LIMITS.md`](CPU_GPU_LIMITS.md): qué puede y no puede CPU.
+
+---
+
+_Última modificación: 2026-11-25._

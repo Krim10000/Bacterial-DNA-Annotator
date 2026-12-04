@@ -298,7 +298,7 @@ SIGMA_BENCHMARK.md
 SIGMA_400_PLAN.md
 SIGMA_META_CLASSIFICATION.md
 LABELS_MODULE.md
-literature/README.md
+../literatura/literatura_sigma.md
 ```
 
 Históricos o parciales: no usar como fuente de verdad sin contrastar.
@@ -315,3 +315,7 @@ límite
 ```
 
 Si no hay fuente, se marca `hipótesis`.
+
+---
+
+_Última modificación: 2026-11-26._

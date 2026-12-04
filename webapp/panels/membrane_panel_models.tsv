@@ -1,0 +1,256 @@
+pfam_name	pfam_acc	role	subgroup	tc	note
+ABC_tran	PF00005.34	transporter	ABC	3.A.1	ATPase de sistemas ABC
+ABC_tran_2	PF16949.13	transporter	ABC	3.A.1	ATPasa ABC putativa
+ABC_membrane	PF00664.29	transporter	ABC	3.A.1	Permeasa de sistemas ABC
+ABC2_membrane	PF01061.31	transporter	ABC	3.A.1	Permeasa ABC tipo 2
+ABC_export	PF16962.13	transporter	T1SS/ABC	3.A.1	Exportador ABC (posible T1SS)
+ABC_trans_aux	PF03886.20	lipoprotein	ABC-aux	3.A.1	Lipoproteina auxiliar de transporte ABC
+MFS_1	PF07690.23	transporter	MFS	2.A.1	Major facilitator superfamily
+MFS_2	PF13347.14	transporter	MFS	2.A.1	MFS/sugar transport
+Sugar_tr	PF00083.31	transporter	MFS	2.A.1	Transportador de azucares MFS
+LacY_symp	PF01306.26	transporter	MFS	2.A.1	Simportador proton/azucar LacY
+AA_permease	PF00324.28	transporter	APC	2.A.3	Permeasa de aminoacidos APC
+AA_permease_2	PF13520.14	transporter	APC	2.A.3	Permeasa de aminoacidos APC
+AA_permease_C	PF13906.14	transporter	APC	2.A.3	Dominio C-terminal APC
+BCCT	PF02028.26	transporter	BCCT	2.A.15	Betaina/carnitina/colina
+SSF	PF00474.24	transporter	SSS	2.A.21	Simportador sodio:soluto
+Sulfate_transp	PF00916.27	transporter	SulP	2.A.53	Permeasa de sulfato
+PHO4	PF01384.27	transporter	PiT	2.A.20	Transportador de fosfato
+Ammonium_transp	PF00909.27	transporter	Amt	2.A.49	Transportador de amonio
+MIP	PF00230.26	transporter	MIP	1.A.8	Acuaporina/canal de agua
+Form_Nir_trans	PF01226.26	transporter	FNT	2.A.44	Formiato/nitrito
+Nramp	PF01566.27	transporter	NRAMP	2.A.55	Metales divalentes
+Cation_efflux	PF01545.28	transporter	CDF	2.A.4	Eflujo de cationes
+Na_H_Exchanger	PF00999.28	transporter	CPA	2.A.36	Antiporte Na+/H+
+TrkH	PF02386.23	transporter	Trk	2.A.38	Transporte de K+
+K_trans	PF02705.24	transporter	KUP	.	Transportador de K+
+CorA	PF01544.24	transporter	CorA	1.A.35	Canal de Mg2+
+MgtE	PF01769.23	transporter	MgtE	2.A.19	Transportador de Mg2+
+Zip	PF02535.29	transporter	ZIP	2.A.5	Transportador de zinc
+FeoB_N	PF02421.26	transporter	FeoB	2.A.68	Transporte ferroso
+FeoB_C	PF07664.19	transporter	FeoB	2.A.68	Transporte ferroso, dominio C
+ACR_tran	PF00873.26	transporter	RND	2.A.6	Eflujo RND (AcrB/AcrD/AcrF)
+MatE	PF01554.24	transporter	MATE	2.A.66	Eflujo MATE
+EmrE	PF13536.15	transporter	SMR	2.A.7	Eflujo SMR
+Multi_Drug_Res	PF00893.26	transporter	SMR	2.A.7	Resistencia a multiples drogas, SMR
+DcuA_DcuB	PF03605.23	transporter	DASS	2.A.13	Transportador anaerobio C4-dicarboxilato
+DcuC	PF03606.22	transporter	DASS	2.A.13	Transportador C4-dicarboxilato
+DctM	PF06808.19	transporter	TRAP	2.A.56	Componente M de TRAP
+DctQ	PF04290.20	transporter	TRAP	2.A.56	Componente Q de TRAP
+TctA	PF01970.23	transporter	TTT	2.A.80	Tripartito tricarboxilato
+TctB	PF07331.18	transporter	TTT	2.A.80	Tripartito tricarboxilato
+TctC	PF03401.19	sbp	TTT	2.A.80	Receptor periplasmico tripartito
+PUNUT	PF16913.12	transporter	NCS2	.	Purinas/nucleobases
+Xan_ur_permease	PF00860.27	transporter	NCS2	2.A.40	Xantina/uracilo
+Nucleoside_tran	PF01733.25	transporter	NCS1	2.A.41	Nucleosidos
+Nuc_H_symport	PF03825.23	transporter	NCS1	2.A.41	Nucleosidos/H+
+PTR2	PF00854.28	transporter	POT	2.A.17	Oligopeptidos/dipeptidos
+oligo_HPY	PF08352.19	transporter	POT	2.A.17	Oligopeptidos/dipeptidos
+OmpC-like	PF12911.14	transporter	POT	2.A.17	Permeasa de oligopeptidos
+OPT	PF03169.22	transporter	OPT	2.A.67	Transportador de oligopeptidos
+FecCD	PF01032.25	transporter	Fe3+	2.A.54	Transporte de hierro ferrichromo
+TonB_dep_Rec_b-barrel	PF00593.32	transporter	TonB	1.B.14	Receptor dependiente de TonB
+Porin_1	PF00267.28	transporter	porin	1.B.1	Porina general Gram-negativa
+Porin_2	PF02530.22	transporter	porin	1.B.1	Porina
+Porin_4	PF13609.14	transporter	porin	1.B.1	Porina Gram-negativa
+Porin_7	PF16956.12	transporter	porin	1.B.1	Porina general bacteriana
+Porin_OmpG	PF09381.18	transporter	porin	1.B.1	Porina OmpG
+Porin_OmpL1	PF11389.16	transporter	porin	1.B.1	Porina de Leptospira
+LamB	PF02264.24	transporter	porin	1.B.1	Maltoporina
+OmpW	PF03922.22	transporter	porin	.	Porina OmpW
+MscL	PF01741.25	transporter	channel	1.A.22	Canal mecano-sensible MscL
+MscS_TM	PF12794.14	transporter	channel	1.A.23	Canal mecano-sensible MscS
+MscS_porin	PF12795.14	transporter	channel	1.A.23	Canal mecano-sensible MscS
+E1-E2_ATPase	PF00122.27	transporter	P-type	3.A.3	ATPasa tipo P (bomba de cationes)
+LptF_LptG	PF03739.21	transporter	Lpt	.	Permeasa de exportacion de LPS
+LptD	PF04453.22	transporter	Lpt	.	Translocon LptD
+LptD_2	PF19838.7	transporter	Lpt	.	LptD
+LptC	PF06835.19	membrane	Lpt	.	LptC
+LptE	PF04390.19	lipoprotein	Lpt	.	Lipoproteina LptE
+FtsX	PF02687.29	transporter	ABC-like	.	Permeasa FtsX
+FtsX_ECD	PF18075.10	transporter	ABC-like	.	Dominio extracelular FtsX
+ExbD	PF02472.23	transporter	TonB	.	Complejo ExbB/ExbD
+MotA_ExbB	PF01618.23	membrane	Mot	.	Canal MotA/TolQ/ExbB
+MotB_plug	PF13677.13	membrane	Mot	.	MotB
+SBP_bac_1	PF01547.32	sbp	SBP	.	Proteina de union a solutos bacteriana
+SBP_bac_3	PF00497.27	sbp	SBP	.	Proteina de union a solutos bacteriana
+SBP_bac_5	PF00496.29	sbp	SBP	.	Proteina de union a solutos bacteriana
+SBP_bac_6	PF13343.13	sbp	SBP	.	Proteina de union a solutos bacteriana
+SBP_bac_8	PF13416.13	sbp	SBP	.	Proteina de union a solutos bacteriana
+SBP_bac_11	PF13531.13	sbp	SBP	.	Proteina de union a solutos bacteriana
+ABC_sub_bind	PF04392.19	sbp	SBP	.	SBP de transportador ABC
+Bmp	PF02608.21	sbp	SBP	.	SBP tipo PnrA
+ZnuA	PF01297.24	sbp	SBP	.	Componente periplasmico de captacion de zinc
+SecY	PF00344.27	membrane	Sec	3.A.5	Translocon SecY
+SecE	PF00584.27	membrane	Sec	3.A.5	Translocon SecE
+SecG	PF03840.22	membrane	Sec	3.A.5	Translocon SecG
+SecD_SecF_C	PF02355.23	membrane	Sec	3.A.5	SecD/SecF
+SecD-TM1	PF13721.13	membrane	Sec	3.A.5	SecD TM1
+SecD_1st	PF21760.5	membrane	Sec	3.A.5	SecDF P1
+SecDF_P1_head	PF22599.4	membrane	Sec	3.A.5	SecDF P1
+YajC	PF02699.23	membrane	Sec	3.A.5	Subunidad YajC
+SecA_PP_bind	PF01043.28	secretion	Sec	3.A.5	ATPasa SecA
+SecA_DEAD	PF07517.22	secretion	Sec	3.A.5	ATPasa SecA
+SecA_C	PF33108.1	secretion	Sec	3.A.5	ATPasa SecA C-terminal
+60KD_IMP	PF02096.28	membrane	YidC	.	Insertasa YidC/Oxa1
+YidC_periplas	PF14849.14	membrane	YidC	.	Dominio periplasmico YidC
+YidC_C	PF32778.1	membrane	YidC	.	Dominio C-terminal YidC
+TatA_B_E	PF02416.23	secretion	Tat	2.A.64	Translocasa TatA
+TatC	PF00902.25	secretion	Tat	2.A.64	Translocasa TatC
+TatB_TM	PF31779.1	secretion	Tat	2.A.64	TatB
+LGT	PF01790.25	membrane	lipoprotein-biogenesis	.	Lgt: transferasa diacilglicerol
+Peptidase_A8	PF01252.25	membrane	lipoprotein-biogenesis	.	LspA: peptidasa senal II
+Peptidase_S26	PF10502.15	membrane	SPase-I	.	Peptidasa senal I
+LNT_N	PF20154.6	membrane	lipoprotein-biogenesis	.	Lnt: aciltransferasa de lipoproteinas
+LntA_helical	PF22390.3	membrane	lipoprotein-biogenesis	.	Lnt
+LolA	PF03548.23	lipoprotein	Lol	.	Transportador de lipoproteinas LolA
+LolB	PF03550.23	lipoprotein	Lol	.	Lipoproteina LolB
+LptM_cons	PF13627.14	lipoprotein	Lpt	.	Lipoproteina LptM
+MlaA	PF04333.20	lipoprotein	Mla	.	Lipoproteina MlaA
+RcsF	PF16358.13	lipoprotein	Rcs	.	Lipoproteina RcsF
+Slp	PF03843.20	lipoprotein	Slp	.	Lipoproteina de membrana externa Slp
+SusD-like	PF12741.15	lipoprotein	SusD	.	Lipoproteina SusD/RagB
+Lipoprotein_1	PF00820.26	lipoprotein	lipoprotein	.	Familia de lipoproteinas
+Lipoprotein_2	PF00921.24	lipoprotein	lipoprotein	.	Familia de lipoproteinas
+Lipoprotein_3	PF00938.24	lipoprotein	lipoprotein	.	Familia de lipoproteinas
+Lipoprotein_6	PF01441.27	lipoprotein	lipoprotein	.	Familia de lipoproteinas
+Lipoprotein_7	PF01540.22	lipoprotein	lipoprotein	.	Adhesina lipoproteina
+Lipoprotein_8	PF02030.20	lipoprotein	lipoprotein	.	Lipoproteina hipotetica
+Lipoprotein_9	PF03180.21	lipoprotein	lipoprotein	.	Lipoproteina NlpA
+Lipoprotein_10	PF03202.20	lipoprotein	lipoprotein	.	Lipoproteina de micoplasma
+Lipoprotein_16	PF03923.20	lipoprotein	lipoprotein	.	Lipoproteina no caracterizada
+Lipoprotein_17	PF04200.19	lipoprotein	lipoprotein	.	Dominio asociado a lipoproteina
+Lipoprotein_19	PF13617.13	lipoprotein	lipoprotein	.	Lipoproteina YnbE
+Lipoprotein_20	PF13942.13	lipoprotein	lipoprotein	.	Lipoproteina YfhG
+Lipoprotein_21	PF14041.13	lipoprotein	lipoprotein	.	Lipoproteina LppP/LprE
+Lipoprotein_22	PF17294.9	lipoprotein	lipoprotein	.	Familia de lipoproteinas
+Lipoprotein_23	PF18966.7	lipoprotein	lipoprotein	.	Lipoproteina no caracterizada
+LPP	PF04728.19	lipoprotein	lipoprotein	.	Lipoproteina con cremallera de leucina
+LppA	PF16708.12	lipoprotein	lipoprotein	.	Lipoproteina de Mycobacterium
+Lpp-LpqN	PF10738.17	lipoprotein	lipoprotein	.	Lipoproteina LpqN
+LppX_LprAFG	PF07161.21	lipoprotein	lipoprotein	.	Lipoproteina LppX/LprA
+LpqE-like	PF04314.20	lipoprotein	lipoprotein	.	Lipoproteina LpqE
+LpqS	PF26327.2	lipoprotein	lipoprotein	.	Lipoproteina LpqS
+LpqV	PF17301.10	lipoprotein	lipoprotein	.	Lipoproteina LpqV
+LprD	PF37845.1	lipoprotein	lipoprotein	.	Lipoproteina LprD
+Lpr_N	PF43875.1	lipoprotein	lipoprotein	.	Lipoproteina Lpr
+Lipoprotein_Ltp	PF07553.18	lipoprotein	lipoprotein	.	Lipoproteina de superficie
+Lipl32	PF12103.17	lipoprotein	lipoprotein	.	Lipoproteina de Spirochaetales
+Lepto_lipo	PF27868.2	lipoprotein	lipoprotein	.	Lipoproteina de Leptospira
+Mollicu_LP	PF27873.2	lipoprotein	lipoprotein	.	Lipoproteina de Mollicutes
+Mlp	PF03304.19	lipoprotein	lipoprotein	.	Familia de lipoproteinas Mlp
+LPP20	PF02169.22	lipoprotein	lipoprotein	.	Lipoproteina LPP20
+MapA_lipoprotein	PF28194.2	lipoprotein	lipoprotein	.	Lipoproteina MapA
+InvH	PF04741.20	lipoprotein	lipoprotein	.	Lipoproteina InvH
+LPAM_1	PF08139.19	lipoprotein	lipobox	.	Sitio de union lipidica de lipoproteinas
+Secretin	PF00263.28	secretion	T2SS/T3SS	.	Secretina
+Secretin_N	PF03958.24	secretion	T2SS/T3SS	.	Secretina, dominio N
+Secretin_N_2	PF07655.20	secretion	T2SS/T3SS	.	Secretina, dominio N
+T2SSB	PF16537.13	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSC	PF11356.15	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSE	PF00437.27	secretion	T2SS/T4SS	.	ATPasa de T2SS/T4SS
+T2SSE_N	PF30792.2	secretion	T2SS	.	ATPasa T2SS, dominio N
+T2SSF	PF00482.30	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSG	PF08334.18	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSI	PF02501.24	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSJ	PF11612.16	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSK	PF03934.21	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSL	PF05134.20	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSM	PF04612.19	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSM_N	PF28880.1	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSN	PF01203.27	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SSppdC	PF12528.15	secretion	T2SS	.	Sistema de secrecion tipo II
+T2SS_GspG	PF41010.1	secretion	T2SS	.	Pseudopilina GspG
+T2SS_PulS_OutS	PF09691.17	secretion	T2SS	.	Pilotina lipoproteina
+GspD_N	PF31913.1	secretion	T2SS	.	Secretina GspD, dominio N
+GspE_helical	PF49858.1	secretion	T2SS	.	ATPasa GspE
+GSPE_N1E	PF22341.3	secretion	T2SS	.	ATPasa GspE
+GspH	PF12019.15	secretion	T2SS	.	Pseudopilina GspH
+GspL_M	PF28903.1	secretion	T2SS	.	GspL transmembrana
+GspL_C	PF12693.14	secretion	T2SS	.	GspL periplasmico
+Bac_export_2	PF01312.26	secretion	T3SS	.	FlhB/HrpN/YscU/SpaS
+T3SS_needle_E	PF08988.16	secretion	T3SS	.	Componente de aguja T3SS
+T3SS_needle_F	PF09392.18	secretion	T3SS	.	Aguja T3SS
+T3SS_needle_reg	PF09025.16	secretion	T3SS	.	Regulador de aguja T3SS
+T3SS_ATPase_C	PF18269.8	secretion	T3SS	.	ATPasa EscN
+T3SS_SCTL	PF06635.17	secretion	T3SS	.	Proteina estator T3SS
+T3SS_TC	PF06511.18	secretion	T3SS	.	Componente del complejo de punta
+T3SS_LEE_assoc	PF13327.13	secretion	T3SS	.	Subunidad asociada a LEE
+PrgH	PF09480.17	secretion	T3SS	.	PrgH/EprH
+OrgA_MxiK	PF09482.17	secretion	T3SS	.	OrgA/MxiK
+HrpE	PF06188.18	secretion	T3SS	.	HrpE/YscL/FliH
+HrpB1_HrpK	PF09613.18	secretion	T3SS	.	HrpB1/HrpK
+HrpB2	PF09487.18	secretion	T3SS	.	HrpB2
+HrpB4	PF09502.17	secretion	T3SS	.	HrpB4
+HrpB7	PF09486.17	secretion	T3SS	.	HrpB7
+YscW	PF09619.18	secretion	T3SS	.	Chaperona lipoproteina YscW
+Chaperone_III	PF07824.18	secretion	T3SS	.	Chaperona T3SS
+T4SS	PF07996.18	secretion	T4SS	.	Sistema de secrecion tipo IV
+T4SS-DNA_transf	PF02534.21	secretion	T4SS	.	Transferencia de ADN T4SS
+T4SS_pilin	PF18895.7	secretion	T4SS	.	Pilina T4SS
+CagE_TrbE_VirB	PF03135.20	secretion	T4SS	.	Componente T4SS
+CagX	PF03524.23	secretion	T4SS	.	Proteina de transferencia conjugal
+VirB8	PF04335.21	secretion	T4SS	.	VirB8
+VirB4_C	PF32570.1	secretion	T4SS	.	ATPasa VirB4
+VirB4_TrbE_N	PF27097.2	secretion	T4SS	.	ATPasa VirB4/TrbE
+VirD4_N	PF31909.1	secretion	T4SS	.	Proteina de acoplamiento VirD4
+TrbL	PF04610.21	secretion	T4SS	.	TrbL/VirB6
+TrbL_2	PF19478.6	secretion	T4SS	.	TrbL/VirB6
+TrbL_3	PF19590.6	secretion	T4SS	.	TrbL/VirB6
+TrbL_4	PF19597.6	secretion	T4SS	.	TrbL/VirB6
+TrbL_5	PF19511.6	secretion	T4SS	.	TrbL/VirB6
+TraD	PF06412.18	secretion	T4SS	.	Transferencia conjugal TraD
+TraG_hel	PF32998.1	secretion	T4SS	.	TraG helicoidal
+Autotransporter	PF03797.27	secretion	T5SS	.	Autotransportador
+Omp_AT	PF11557.17	secretion	T5SS	.	Autotransportador de membrana externa
+IAT_beta	PF11924.16	secretion	T5SS	.	Autotransportador inverso
+Pertactin	PF03212.22	secretion	T5SS	.	Pertactina
+ShlB	PF03865.21	secretion	T5SS	.	ShlB/FhaC/HecB
+AIDA	PF16168.13	secretion	T5SS	.	Adhesina autotransportadora AIDA
+Autotransptr-assoc	PF50852.1	secretion	T5SS	.	Dominio asociado a autotransportador
+TssC	PF17541.10	secretion	T6SS	.	TssC/VipB
+TssC_VipB_N	PF29554.2	secretion	T6SS	.	TssC/VipB
+TssC_VipB_C	PF29553.2	secretion	T6SS	.	TssC/VipB
+TssD	PF17642.8	secretion	T6SS	.	Hcp/TssD
+T6SS-SciN	PF12790.15	secretion	T6SS	.	Lipoproteina TssJ
+TssM_N_TM	PF41786.1	secretion	T6SS	.	TssM
+IcmF-related	PF06761.19	secretion	T6SS	.	IcmF
+IcmF-related_N	PF14331.13	secretion	T6SS	.	IcmF
+IcmF_C	PF06744.20	secretion	T6SS	.	IcmF
+DotU	PF09850.16	secretion	T6SS	.	DotU
+T6SS_VipA	PF05591.19	secretion	T6SS	.	VipA
+VipB	PF05943.19	secretion	T6SS	.	VipB
+VipB_2	PF18945.7	secretion	T6SS	.	VipB
+T6SS_HCP	PF05638.20	secretion	T6SS	.	Hcp
+T6SS_TssF	PF05947.19	secretion	T6SS	.	TssF
+T6SS_TssG	PF06996.18	secretion	T6SS	.	TssG
+T6SS_VasE	PF05936.19	secretion	T6SS	.	VasE
+T6SS_VasJ	PF16989.12	secretion	T6SS	.	VasJ
+TssN	PF17555.9	secretion	T6SS	.	TssN
+TssO	PF17561.9	secretion	T6SS	.	TssO
+VasL	PF12486.15	secretion	T6SS	.	VasL
+TssR	PF17643.9	secretion	T6SS	.	TssR
+EssA	PF10661.16	secretion	T7SS	.	EssA/Wss
+EccC_N	PF32329.1	secretion	T7SS	.	EccC
+EccC_2nd	PF32236.1	secretion	T7SS	.	EccC
+EccD	PF19053.8	secretion	T7SS	.	EccD
+EccE	PF11203.15	secretion	T7SS	.	EccE
+T7SS_ESX1_EccB	PF05108.20	secretion	T7SS	.	EccB
+YukC	PF10140.17	secretion	T7SS	.	YukC
+YukD	PF08817.18	secretion	T7SS	.	YukD
+CsgG	PF03783.22	secretion	T8SS	.	CsgG
+CsgF	PF10614.15	secretion	T8SS	.	CsgF
+CHU_C	PF13585.14	secretion	T9SS-substrate	.	Senal de secrecion tipo IX
+Por_Secre_tail	PF18962.9	secretion	T9SS-substrate	.	Cola de secrecion T9SS
+PorP_SprF	PF11751.16	secretion	T9SS	.	PorP/SprF
+PorV	PF19572.6	secretion	T9SS	.	PorV
+PorU_2nd	PF44085.1	secretion	T9SS	.	PorU
+PorD	PF16119.12	secretion	T9SS	.	PorD
+Sortase	PF04203.20	secretion	sortase	.	Sortasa
+Gram_pos_anchor	PF00746.28	secretion	sortase-substrate	.	Motivo LPXTG
+LPXTG_assoc	PF32799.1	secretion	sortase-substrate	.	Dominio asociado a LPXTG
+YSIRK_signal	PF04650.24	signal	SP-Gram+	.	Signal peptide YSIRK
+ESPR	PF13018.13	signal	SP-T5SS	.	Signal peptide extendido T5SS
+Class_IIIsignal	PF04021.18	signal	SP-arquea	.	Signal peptide clase III
+KxYKxGKxW_sig	PF19258.6	signal	SP-Gram+	.	Signal peptide KxYKxGKxW
+TAT_signal	PF10518.16	signal	Tat-signal	.	Senal de translocacion Tat

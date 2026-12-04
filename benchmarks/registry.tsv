@@ -1,0 +1,91 @@
+module	status	dataset	metric	value	source
+annotation	partial	40 genomas de referencia RefSeq	paridad de conteos/coordenadas CDS/tRNA/rRNA	diagnóstico; no precisión absoluta	docs/ANNOTATION_PARITY.md
+rrna	partial	genomas de referencia RefSeq	coordenadas/conteos 16S/23S/5S	paridad por clase	docs/ANNOTATION_PARITY.md
+oric	partial	DoriC (verdad curada)	estado y distancia a DoriC	271 validated / 77 consensus de 400	docs/ORIC.md
+metabolism	partial	Rhea + esencialidad curada	completitud de ruta y brechas	sin gold completo por especie	docs/PATHWAY_STATE_MODEL.md
+evidence	partial	500 brechas del lote	estado homología+dominio	143 homolog_present+domain_present	docs/BREACH_CLOSURE.md
+protein_cost	descriptive	401 proteomas	contraste conocidas vs desconocidas	Δcoste +0,53 ~P; Δlongitud -108 aa	docs/PROTEIN_COST.md
+protein_class	partial	12 enzimas + 12 no enzimas	piloto emparejado por longitud	no es calibración	docs/BENCHMARK_V2.md
+ncrna_go	no_gold	features Rfam/tipo	cobertura GO de ARN	sin gold experimental	docs/NCRNA_GO.md
+regulation	partial	RegulonDB K-12	F1 de operones	0,798 (gen) / 0,771 (intervalo)	docs/OPERON_BENCHMARK.md
+go_mf_cc	partial	GOA por accesión	cobertura de MF/CC	sin gold independiente	docs/GO_MF_CC.md
+labels	partial	auditoría de etiquetas	cobertura y precisión de muestra	sin gold completo	docs/LABEL_AUDIT.md
+go_bp	partial	go.obo (MF→BP)	cobertura de propagación	sin gold independiente	docs/GO_BP.md
+sigma	partial	RegulonDB K-12	TSS top-1 / top-3	52,22 % / 87,69 %	docs/SIGMA_BENCHMARK.md
+structure	partial	V4 AFDB 92+/97-	F1 Foldseek / consenso	0,644 / 0,650	docs/BENCHMARK_V4_RESULTS.md
+pockets	no_gold	P2Rank/fpocket	geometría; sin verdad biológica	sin gold de sitio	docs/POCKET_DICTIONARY.md
+pocket_metals	partial	BioMetAll 72 estructuras + curado	discriminación metal vs control	45,0 % vs 42,9 % (nula)	docs/POCKET_METAL_STATUS.md
+pocket_allostery	partial	PASSer/AlloPred 275 estructuras	consenso alostérico	33 pockets distintos	docs/POCKET_ALLOSTERIC.md
+complexes	partial	K-12 / ComplexPortal	holdout por complejo	no independiente por genoma	docs/COMPLEX_HOLDOUT.md
+mobile	partial	400 genomas / 44.832 filas	validación de contrato	pass, 0 errores	docs/MOBILE_COVERAGE.md
+ghost	partial	K CDS ocultos	recuperación de CDS	holdout interno	scripts/ghost/README.md
+taxonomy	partial	panel de referencia ANI	ANI/especie más cercana	18 genomas piloto	docs/AGENT_TAXONOMY_BUILDER.md
+membrane	partial	22 genomas piloto	validación de contrato	pass	scripts/membrane/05_validate_outputs.py
+targets	no_gold	esencialidad curada KEGG/Rhea	prioridad P1/P2/P3	sin gold experimental por especie	docs/PATHWAY_STATE_MODEL.md
+validation	validated	RegulonDB / DBTBS	acuerdo con gold curado	el módulo es la capa de validación	scripts/validation/README.md
+tf_candidates	partial	K-12 + B. subtilis + P. aeruginosa; negativos fáciles/difíciles	precision/recall/F1	K-12 0,969; B. subtilis 0,974; P. aeruginosa 0,974 (con DeepTFactor)	docs/TF_DETECTION_BENCHMARK.md
+gap_context	no_gold	309 genomas con brecha; 131 genes diana mapeados	cobertura de gen diana/operón/complejo	317/8.655 con operón; 0 complejo; sin F1	docs/GAP_OPERON_COMPLEX_CONTEXT.md
+control_loops	no_gold	K-12: 7 casos; 401 genomas con resumen	frases con evidencia; cobertura 401	401/401 con aristas; 376 con TF; 1 con lazos (K-12); 134/227 GT; operón F1 0,808; sin F1 de lazos	docs/CONTROL_LOOPS_401.md
+gap_evidence	partial	500 brechas del lote	estado homolog+dominio	143 homolog_present+domain_present; sin F1 global	docs/BREACH_CLOSURE.md
+gap_target	no_gold	8.655 brechas; 131 genes diana	cobertura gen diana/operón	131 mapeados; sin F1	docs/GAP_TARGET_GENE.md
+mobile_typing	partial	23 genomas piloto	validación de contrato	pass; no 400	scripts/mobile/README.md
+taxonomy_assign	partial	18 genomas piloto	ANI/especie más cercana	18 piloto; no 400	docs/AGENT_TAXONOMY_BUILDER.md
+target_map	no_gold	catálogo P1/P2/P3	prioridad de targets	sin gold experimental por especie	docs/PATHWAY_STATE_MODEL.md
+regulon	partial	K-12 RegulonDB GT	aristas TF→operón	validación del script; no F1 universal	scripts/regulation/13_build_regulon.py
+structure_fetch	no_gold	2.187 estructuras/12.371 pockets	cobertura de estructura/bolsillo	geometría; sin F1 de función	docs/POCKET_PIPELINE_V2.md
+pocket_evidence	partial	12.371 pockets	cobertura/tiers de evidencia	72/423 metal; 275/1.767 alostería; 555/999 TF separado	docs/POCKET_CANDIDATES_V3.md
+pocket_pipeline	partial	2.187 estructuras/12.371 pockets	cadena base de pockets	contrato; 72/423 metal, 275/1.767 alostería; TF555 separado	docs/POCKET_PIPELINE_V2.md
+go_orthology	partial	K-12 y GCF_000010305	cobertura GO directa/transferida	K-12 16.047 filas GO; GCF 4.696; transferidos 0 en esta corrida	docs/GO_ORTHOLOGY_COVERAGE.md
+curated_pathways	partial	GCF_000010305 + plantillas P1/P2/P3	estado de ruta por especie	17 pasos; 12 complete; 5 no_homolog; cobertura 0,7059	docs/CURATED_PATHWAYS_COVERAGE.md
+sigma_general	partial	K-12 + motivos sintéticos; FIMO 5.5.9	descubrimiento promotor/TFBS y convergencia	FIMO sintético P 0,971/R 1,000; sin gold de sitios	docs/SIGMA_TOOLS.md
+dna_topology	partial	regiones regulatorias sintéticas/descritas	features de arquitectura y candidatos	proxies; sin gold de torsión ni loop	docs/DNA_TOPOLOGY_PLAN.md
+dna_architectural	partial	regiones/NAPs descritas	presencia/ocupación/uníón separadas	no gold de unión; H-NS/Fis/IHF/HU no operadores discretos	docs/DNA_TOPOLOGY_PLAN.md
+dna_loop	no_gold	geometría sintética/regiones	fase/orientación/distancia	LacI caso de estudio; no gold de loops	docs/DNA_TOPOLOGY_PLAN.md
+effector_curated	partial	PRODORIC/RegulonDB	TF→efector curado	252 filas; 171 TF; 3 conflictos; sin gold	docs/EFFECTOR_PHASE1_RESULTS.md
+effector_orthology	partial	TF candidates + PRODORIC	ortología TF→efector	K-12 64/298 TF mapeados; 110 transferred	docs/EFFECTOR_PHASE1_RESULTS.md
+effector_context	no_gold	regulón/operón/ruta	contexto TF→metabolito	K-12 8 TF; 0 context_candidate	docs/EFFECTOR_PHASE1_RESULTS.md
+effector_consensus	partial	curado+ortología+contexto	consenso/conflicto	K-12 63 consensus/73 conflict; no gold	docs/EFFECTOR_PHASE1_RESULTS.md
+effector_structure	partial	pocket_metals/estructuras	prioridad metal/ligando	K-12 298 TF sin pockets; catálogo limitado	docs/EFFECTOR_STRUCTURE.md
+metal_regulatory_elements	partial	motivos metal + promotores	candidatos TFBS metal	no gold de sitios; no ChIP	docs/METAL_REGULATORY_ELEMENTS.md
+regulatory_cycles	no_gold	regulón/operón/efectores	ciclos genéricos	no CASES; sin gold de ciclos	docs/REGULATORY_CYCLES.md
+structure_catalog	partial	estructuras locales	catálogo/cache	7 K-12 + 562 AFDB + PDBs; no gold	docs/STRUCTURE_CATALOG_FETCH.md
+metabolic_edges	partial	Rhea	productos reacción→metabolito	3.219 aristas K-12; sin gold	docs/METABOLIC_TRANSPORT_EDGES.md
+transport_edges	partial	tablas transporte + consenso	importe/transporte	44 aristas K-12; cobertura limitada	docs/METABOLIC_TRANSPORT_EDGES.md
+pocket_catalog	no_gold	71 P2Rank K-12	contrato/cobertura	pockets ya calculados; sin gold	docs/POCKET_CATALOG.md
+substrate_scan	no_gold	M16 + proteoma	sustratos candidatos	exploratory; sin docking ni peptidómica	docs/SUBSTRATE_SCAN.md
+tf_ligand_evidence	partial	pocket_catalog + effector_consensus + metal	ligando/metal TF	K-12 17 ligand_candidate/9 pocket_only; no unión	docs/TF_LIGAND_EVIDENCE.md
+regulatory_network	partial	artefactos existentes	nodos/aristas/procedencia	K-12 con tablas reutilizadas; sin gold	docs/REGULATORY_NETWORK.md
+substrate_search	partial	M16/M13	adaptador de sustrato	M16/M13; otros stubs; sin docking	docs/SUBSTRATE_SEARCH.md
+de_novo_tfbs	partial	TREEMM/sigma_general	clases por promotor	no gold de sitios	docs/DE_NOVO_TFBS.md
+transport_inference	partial	transportadores+consumo	import/export soft	K-12 697 import_candidate; no reviewed	docs/TRANSPORT_INFERENCE.md
+motif_tf_assignment	partial	TREEMM+PWM	TF assignment soft	K-12 1/5 assigned; no gold	docs/MOTIF_TF_ASSIGNMENT.md
+esmfold_queue	partial	catálogo estructural	selección de plegado	cola sin gold	docs/ESMFOLD_QUEUE.md
+esmfold_results	partial	lotes ESMFold	actualización de catálogo	pLDDT/pTM; sin gold	docs/ESMFOLD_RESULTS.md
+next_analysis	partial	catálogo+pockets	recomendación por proteína	regla; sin gold	docs/NEXT_ANALYSIS.md
+functional_prior	partial	anotación funcional/GO	rol/efector/signo	K-12 243 candidate/70 not_checked; sin gold	docs/FUNCTIONAL_PRIOR.md
+holo_ligand_evidence	partial	PDB/mmCIF HETATM	ligando holo	K-12 21 holo/9 no_ligand/288 not_checked	docs/HOLO_LIGAND_EVIDENCE.md
+sign_normalization	partial	regulón+consenso+prior	sign_target/sign_effector	K-12 8 normalized/148 partial	docs/SIGN_NORMALIZATION.md
+soft_evidence_consensus	partial	transporte/motivo/ligando/prior/signo	score suave	K-12 2 supported/685 insufficient; never_closed	docs/SOFT_EVIDENCE_CONSENSUS.md
+prodoric_pwms	partial	PRODORIC matrices	PWMs por especie	184 PWMs; saureus 0	docs/PRODORIC_PWMS.md
+effector_regprecise	partial	RegPrecise	efectores curados	352 filas catálogo; 0 de 7 especies	docs/EFFECTOR_REGPRECISE.md
+effector_uniprot	partial	UniProt/GO	efectores funcionales	K-12 1/Bsub 4 filas; cobertura mínima	docs/EFFECTOR_UNIPROT.md
+dna_loop_abinitio	partial	K-12 7 casos / TREEMM	pares de sitios	no es loop demostrado; benchmark 46 pb	docs/DNA_LOOP_LITERATURE_CASES.md
+dna_binding_proteins	partial	genes/tf/sigma	clasificación ADN	K-12 507 clasificadas; sin gold	docs/DNA_BINDING_PROTEINS.md
+dna_supercoiling	no_gold	desarrollo	topología	módulo en desarrollo; no usar como gold	docs/DNA_TOPOLOGY_PLAN.md
+ligand_pathway_match	partial	tf_ligand+metabolic_edges	calce ligando–operón	K-12 86 candidate/152 insufficient	docs/LIGAND_PATHWAY_MATCH.md
+gene_symbols	partial	GFF local	símbolos genes	K-12 corrección de nombres; sin gold	docs/
+sigma_pwm_learning	partial	sigma_general/TREEMM	PWM de novo por clase	K-12 4 learned/1 not_checked; no gold	docs/SIGMA_PWM_LEARNING.md
+catalog_protein_classifier	partial	catálogo 442 genomas	clasificador proteínas	macro-F1 0.9957; consistencia con etiquetas, no generalización	docs/CATALOG_PROTEIN_CLASSIFIER.md
+evidence_vector_consensus	partial	ciclos+evidencia	vector neto	K-12 4 ciclos; no gold	docs/EVIDENCE_VECTOR_CONSENSUS.md
+condition_edges	partial	tabla curada+TF locales	condición→TF	K-12 5 reference; Bsub 5 candidate	docs/CONDITION_EDGES.md
+ptm_evidence	partial	HMMER REC/HisKA	fosforilación	K-12 30 candidates; no gold	docs/PTM_EVIDENCE.md
+dna_interface_dictionary	partial	PDB local	contactos proteína–ADN	23 complejos; 7047 contactos; no gold	docs/DNA_INTERFACE_DICTIONARY.md
+dna_interface_mapping	partial	PDB ampliado + proteoma	mapeo PDB→TF	K-12 499, Bsub 118 filas; no gold	docs/DNA_INTERFACE_MAPPING.md
+closure_audit	partial	cycles+edge provenance	cierre auditado	K-12 AraC documented; Bsub LexA documented	modules/closure_audit/README.md
+operon_regulator_candidates	partial	metabolic_edges+tf_candidates	reguladores teóricos	K-12 997 operones/968 filas; Bsub 520/278	docs/OPERON_REGULATOR_CANDIDATES.md
+genome_ir	partial	red/control_loops/cycles	IR y circuitos	K-12 9959 nodos/140 circuitos; Bsub 6653/65	modules/genome_ir/README.md
+case_template_transfer	partial	documented_loops+genes/operons	plantillas	K-12 12 instancias/2 completas; Bsub 7/3	modules/case_template_transfer/README.md
+metabolic_completeness_audit	partial	leave-one-out con entorno enmascarado (K-12 y B. subtilis; max-holdouts=6)	recall@1 con el entorno enmascarado	K-12 6/6 y B. subtilis 6/6 en rank 1 (R@1=1.0) tras reordenar por prioridad; antes 2/6 y 2/6	modules/metabolic_completeness_audit/README.md
+autopoiesis_audit	partial	K-12 y B. subtilis con datos locales	estado por subsistema	K-12 20 self/19 partial/3 requires_env/6 unknown; Bsub 19/21/0/8 (48 componentes)	modules/autopoiesis_audit/README.md
+metabolic_closure_cycle	no_gold	pruebas sintéticas de las etapas 1–3	estados y recomendaciones	pruebas unitarias; sin gold de cierre experimental	modules/metabolic_closure_cycle/README.md
+autopoiesis_closure_workflow	no_gold	flujo sintético con auditorías y cierre simulados	estado por etapa y recomendaciones	pruebas unitarias; sin gold de cierre experimental	modules/autopoiesis_closure_workflow/README.md

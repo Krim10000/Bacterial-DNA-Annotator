@@ -375,3 +375,7 @@ todos los sitios posibles de todos los represores, puntuarlos con el motivo de
 su familia, filtrarlos por conservación evolutiva y contexto génico, y publicar
 el censo completo con confianza y procedencia. La estructura existente ayuda,
 pero no es el motor; el motor es la evolución leída como conservación.**
+
+---
+
+_Última modificación: 2026-11-25._

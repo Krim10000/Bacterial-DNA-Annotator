@@ -125,3 +125,7 @@ no inferencia desde MF.
 - GO_REF:0000003 (EC→MF): https://geneontology.org/GO_REF/0000003
 - GO_REF:0000116 (Rhea→MF): https://geneontology.org/GO_REF/0000116
 - GAF 2.2: https://geneontology.org/docs/go-annotation-file-gaf-format-2.2/
+
+---
+
+_Última modificación: 2026-11-26._

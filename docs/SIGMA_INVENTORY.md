@@ -67,3 +67,7 @@ Los conteos de este inventario son **candidatos por anotación**, no el número
 final de sigma validados. La literatura da, por ejemplo, 17–18 sigma en
 *B. subtilis*; nuestro inventario por nombre puede sobrecontar. La detección
 por dominios/ortología es la que debe fijar el número final.
+
+---
+
+_Última modificación: 2026-11-26._

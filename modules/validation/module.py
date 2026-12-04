@@ -5,6 +5,7 @@ from pathlib import Path
 
 from modules._summary import read_tsv, write_summary
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -15,6 +16,7 @@ def _status(data_root: Path):
                                 "Genera con `python scripts/validation/regulondb_gt.py`."))
 
 
+@credit("SRC:regulondb", "SRC:dbtbs", "SRC:bsgatlas", "SRC:ncbi", role="gold curado y genomas")
 def _run(ctx: RunContext, _inputs=None) -> ModuleResult:
     gt = ctx.data_root / "regulondb" / "gt"
     files = {
@@ -41,6 +43,8 @@ MODULE = Module(
             "internos.",
     order=100,
     category="validación",
+    scope="benchmark",
+    modes=('benchmark',),
     options=(
         Option("regulondb", "RegulonDB (K-12)", "bool", True,
                help="Verdad curada de operones/promotores de E. coli."),
@@ -51,8 +55,11 @@ MODULE = Module(
         Option("strict", "Solo coincidencias estrictas", "bool", False,
                help="Excluye coincidencias parciales; reduce la cobertura."),
     ),
-    docs="scripts/validation/README.md",
+    docs="modules/validation/README.md",
     run_label="Resumir validación",
+    consumes=("regulondb_gt", "dbtbs_gt"),
+    produces=("validation_summary",),
+    deliverable="validation_summary",
     run_fn=_run,
     status_fn=_status,
     estimate_fn=lambda cfg: "2–10 min según el conjunto",

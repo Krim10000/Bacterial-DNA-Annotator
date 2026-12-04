@@ -42,3 +42,7 @@ Esto reduce el trabajo estructural de 25k a ~1,2k.
 - `UNCHAR_25K_MANIFEST.tsv`
 - `UNCHAR_UNIQUE_3931.tsv`
 - `UNCHAR_AFDB_PRESENT.tsv`
+
+---
+
+_Última modificación: 2026-11-22._

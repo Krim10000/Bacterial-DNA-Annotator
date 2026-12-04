@@ -420,3 +420,7 @@ cuantificable, sin necesidad de validación experimental.**
 
 La evaluación detallada, con números y prioridades, está en
 [`FRAMEWORK_GAP_ANALYSIS.md`](FRAMEWORK_GAP_ANALYSIS.md).
+
+---
+
+_Última modificación: 2026-11-25._

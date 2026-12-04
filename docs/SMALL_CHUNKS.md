@@ -63,3 +63,7 @@ if target.exists() and target.stat().st_size > 1000:
 - máximo 25 proteínas perdidas;
 - descarga frecuente;
 - Kaggle no se queda 4 h sin checkpoint.
+
+---
+
+_Última modificación: 2026-11-23._

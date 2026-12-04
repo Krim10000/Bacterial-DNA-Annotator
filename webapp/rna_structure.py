@@ -417,9 +417,11 @@ def arc_svg(sequence: str, dot_bracket: str, *, width: int = 900,
         return ""
     margin_x, base_y = 30, height - 42
     step = (width - 2 * margin_x) / max(1, n - 1)
+    _aria = f"Estructura secundaria de ARN: {n} nucleótidos y {len(pairs)} pares"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
            f'height="{height}" viewBox="0 0 {width} {height}" '
-           'font-family="ui-monospace,monospace">']
+           f'font-family="ui-monospace,monospace" role="img" '
+           f'aria-label="{_aria}"><title>{_aria}</title>']
     # Bases en una fila.
     for i, base in enumerate(seq):
         x = margin_x + i * step

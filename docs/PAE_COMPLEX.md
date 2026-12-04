@@ -561,3 +561,7 @@ resúmenes por residuo/par de `pae_utils`. Este documento añade solo la capa de
 complejos: mapeo de subunidades, dos direcciones por par y agregación. Las
 limitaciones de `PAE.md` siguen aplicando; las de esta página las extienden al
 caso de subunidades y estequiometría.
+
+---
+
+_Última modificación: 2026-11-25._

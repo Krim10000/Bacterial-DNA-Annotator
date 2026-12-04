@@ -427,3 +427,7 @@ líneas inválidas, filtrado de status, agregado micro, escritura de TSV/Markdow
 y no modificación de las entradas. La llamada de rRNA (parsers `cmsearch`/
 `barrnap`, deduplicación, subconjuntos de modelos y reescritura selectiva del
 GFF) se prueba en `tests/test_rrna_calling.py`.
+
+---
+
+_Última modificación: 2026-11-26._

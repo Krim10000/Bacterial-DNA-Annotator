@@ -42,3 +42,7 @@
 `candidate` para el aislado.
 
 Ninguno es `confirmed`.
+
+---
+
+_Última modificación: 2026-11-22._

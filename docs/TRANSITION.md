@@ -46,3 +46,7 @@ Si un cambio altera una capacidad:
 Son evidencia de la campaña de los 400. Sus conclusiones vigentes están
 resumidas en [`ORIC.md`](ORIC.md); no se incluyen en el release porque `data/`
 no se distribuye.
+
+---
+
+_Última modificación: 2026-11-25._

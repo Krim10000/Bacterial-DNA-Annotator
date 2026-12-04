@@ -504,3 +504,7 @@ directorios de Bakta DB sintéticos y binarios ausentes. **No usan red, no
 descargan imágenes/bases y no ejecutan Bakta/Prokka/DFAST reales.** También
 validan estáticamente la receta Docker, el compose, el script de preparación,
 el gold y este documento.
+
+---
+
+_Última modificación: 2026-11-25._

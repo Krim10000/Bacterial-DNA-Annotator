@@ -13,38 +13,71 @@ import app
 # --------------------------------------------------------------------------
 # Bloques del menú y claves de modo
 # --------------------------------------------------------------------------
-def test_menu_has_five_blocks_in_order():
+def test_menu_has_task_sections_in_order():
+    # Rediseño 2026-12: 7 secciones por tarea (no por módulo interno).
     assert [g["title"] for g in app.MENU_GROUPS] == [
-        "Anotar", "Explorar genoma", "Catálogo", "Reportes", "Créditos",
+        "Inicio", "Empezar", "Mi genoma", "Descubrir", "Resultados",
+        "Avanzado", "Sistema",
     ]
     assert len({g["id"] for g in app.MENU_GROUPS}) == len(app.MENU_GROUPS)
 
 
-def test_menu_covers_every_mode_once():
+def test_menu_covers_every_visible_mode_once():
     modes = app.flat_menu_modes()
+    visible = {k for k in app.MODE_LABELS if k not in app.LEGACY_REDIRECTS}
     assert len(modes) == len(set(modes))
-    assert set(modes) == set(app.MODE_LABELS)
+    assert set(modes) == visible
     for mode in modes:
         assert app.menu_group_for(mode) is not None
+    for old in app.LEGACY_REDIRECTS:
+        assert app.menu_group_for(old) is None
 
 
 def test_menu_group_for_each_mode():
-    assert app.menu_group_for("annotate") == "anotar"
-    assert app.menu_group_for("browser") == "explorar"
-    assert app.menu_group_for("sigma") == "explorar"
-    assert app.menu_group_for("tree") == "explorar"
-    assert app.menu_group_for("pathways") == "catalogo"
-    assert app.menu_group_for("modules") == "catalogo"
-    assert app.menu_group_for("reports") == "reportes"
-    assert app.menu_group_for("hypotheses") == "reportes"
-    assert app.menu_group_for("credits") == "creditos"
+    # Sección de cada página visible según el registro declarativo.
+    assert app.menu_group_for("home") == "inicio"
+    assert app.menu_group_for("annotate") == "empezar"
+    assert app.menu_group_for("resumen") == "mi_genoma"
+    assert app.menu_group_for("browser") == "mi_genoma"
+    assert app.menu_group_for("metabolism") == "mi_genoma"
+    assert app.menu_group_for("regulacion") == "mi_genoma"
+    assert app.menu_group_for("structure") == "mi_genoma"
+    assert app.menu_group_for("composition") == "mi_genoma"
+    assert app.menu_group_for("tree") == "descubrir"
+    assert app.menu_group_for("pathways") == "descubrir"
+    assert app.menu_group_for("catalogo") == "descubrir"
+    assert app.menu_group_for("runs") == "resultados"
+    assert app.menu_group_for("modules") == "avanzado"
+    assert app.menu_group_for("hypotheses") == "avanzado"
+    assert app.menu_group_for("status") == "sistema"
+    assert app.menu_group_for("credits") == "sistema"
+    # Fase 3
+    assert app.menu_group_for("catalogo") == "descubrir"
+    assert app.menu_group_for("descargas") == "resultados"
+    assert app.menu_group_for("benchmarks") == "avanzado"
+    assert app.menu_group_for("api") == "avanzado"
+    # Fase 2: modos antiguos consolidados, ocultos y redirigidos.
+    for old in ("sigma", "labels", "regulatory", "control", "metals",
+                "references", "reports"):
+        assert app.menu_group_for(old) is None
     assert app.menu_group_for("no-existe") is None
 
 
-def test_catalog_block_says_it_does_not_change_species():
-    catalog = next(g for g in app.MENU_GROUPS if g["id"] == "catalogo")
-    assert "especie activa" in catalog["caption"].lower()
-    assert "no cambian" in catalog["caption"].lower()
+def test_active_species_origin():
+    # ``active_species_origin`` se mantiene por compatibilidad de API.
+    assert app.active_species_origin("GCF_1", ["GCF_1"]) == "Catálogo"
+    assert app.active_species_origin("nuevo", ["GCF_1"]) == "FASTA subido"
+    assert app.active_species_origin("demo", ["demo"]) == "Demo"
+    assert app.active_species_origin("", []) == "sin especie"
+
+
+def test_catalog_section_is_separate_from_my_genome():
+    # Descubrir (catálogo) es una sección distinta de Mi genoma; el contexto
+    # solo cambia con una acción explícita (lo cubre tests/test_context.py).
+    discover = next(g for g in app.MENU_GROUPS if g["id"] == "descubrir")
+    assert "catálogo" in discover["caption"].lower()
+    assert "400" in discover["caption"]
+    assert any(mode in discover["modes"] for mode in ("pathways", "tree"))
 
 
 # --------------------------------------------------------------------------
@@ -60,7 +93,7 @@ def test_catalog_block_says_it_does_not_change_species():
     ("creditos", "credits"),
     ("créditos", "credits"),
     ("reportes", "reports"),
-    ("descargas", "reports"),
+    ("descargas", "descargas"),
     ("modulos", "modules"),
     ("módulos", "modules"),
     ("modules", "modules"),
@@ -257,3 +290,11 @@ def test_pathway_scope_groups_drop_empty_groups(pathway_items):
     assert [label for label, _ in catalog[0][1]] == [
         "Brechas", "Completitud", "Taxonomía",
     ]
+
+
+def test_mode_labels_are_not_tree_fallback():
+    labels = app._mode_labels()
+    assert labels["metabolism"] not in {"metabolism", labels["tree"]}
+    assert labels["tree"] not in {"tree", labels["metabolism"]}
+    assert labels["regulatory"] not in {"regulatory", labels["tree"]}
+    assert labels["control"] not in {"control", labels["tree"]}

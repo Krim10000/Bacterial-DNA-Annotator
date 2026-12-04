@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Visor 2D de topología del ADN</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1f2937}
+main{max-width:1240px;margin:0 auto;padding:24px}
+section{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin:18px 0}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 4px}
+.caption{font-size:11px;color:#6b7280;margin:4px 0 10px}
+details{font-size:11px;color:#4b5563}
+code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+footer{font-size:10px;color:#6b7280;margin:24px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+h3{font-size:12px;color:#4b5563;margin:8px 0 4px}
+</style></head><body><main>
+<h1>Visor 2D de topología del ADN</h1>
+<p class="caption">Prototipo de visualización 2D por capas. No es un modelo físico de bending/twisting. Los estados <code>candidate</code>, <code>no_evidence</code> y <code>not_checked</code> se muestran separados.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="150" viewBox="0 0 560 150" font-family="system-ui, sans-serif" role="img" aria-label="Escala logarítmica de loop, región y cromosoma">
+<title>Escala logarítmica</title>
+<desc>No se puede ver un loop de decenas de pb y un cromosoma de Mb a la misma escala lineal; se usa una escala logarítmica.</desc>
+<rect width="560" height="150" fill="#ffffff"/>
+<text x="18" y="24" font-size="13" font-weight="700" fill="#1f2937">Escala logarítmica: loop, región y cromosoma</text>
+<text x="18" y="40" font-size="9" fill="#6b7280">Un loop de 21 pb y un cromosoma de 4,641,652 pb no se ven a la misma escala lineal.</text>
+<line x1="44" y1="82" x2="540" y2="82" stroke="#9ca3af" stroke-width="2"/>
+<line x1="44.0" y1="78" x2="44.0" y2="86" stroke="#9ca3af"/>
+<text x="44.0" y="100" font-size="7" text-anchor="middle" fill="#6b7280">1 pb</text>
+<line x1="114.9" y1="78" x2="114.9" y2="86" stroke="#9ca3af"/>
+<text x="114.9" y="100" font-size="7" text-anchor="middle" fill="#6b7280">10 pb</text>
+<line x1="185.7" y1="78" x2="185.7" y2="86" stroke="#9ca3af"/>
+<text x="185.7" y="100" font-size="7" text-anchor="middle" fill="#6b7280">100 pb</text>
+<line x1="256.6" y1="78" x2="256.6" y2="86" stroke="#9ca3af"/>
+<text x="256.6" y="100" font-size="7" text-anchor="middle" fill="#6b7280">1 kb</text>
+<line x1="327.4" y1="78" x2="327.4" y2="86" stroke="#9ca3af"/>
+<text x="327.4" y="100" font-size="7" text-anchor="middle" fill="#6b7280">10 kb</text>
+<line x1="398.3" y1="78" x2="398.3" y2="86" stroke="#9ca3af"/>
+<text x="398.3" y="100" font-size="7" text-anchor="middle" fill="#6b7280">100 kb</text>
+<line x1="469.1" y1="78" x2="469.1" y2="86" stroke="#9ca3af"/>
+<text x="469.1" y="100" font-size="7" text-anchor="middle" fill="#6b7280">1 Mb</text>
+<line x1="540.0" y1="78" x2="540.0" y2="86" stroke="#9ca3af"/>
+<text x="540.0" y="100" font-size="7" text-anchor="middle" fill="#6b7280">10 Mb</text>
+<line x1="137.7" y1="48" x2="137.7" y2="86" stroke="#1b7f3a" stroke-width="2"/>
+<circle cx="137.7" cy="82" r="3" fill="#1b7f3a"/>
+<text x="137.7" y="56" font-size="8" text-anchor="middle" fill="#1b7f3a">loop 21 pb</text>
+<line x1="207.0" y1="48" x2="207.0" y2="86" stroke="#4a7ebb" stroke-width="2"/>
+<circle cx="207.0" cy="82" r="3" fill="#4a7ebb"/>
+<text x="207.0" y="122" font-size="8" text-anchor="middle" fill="#4a7ebb">región 200 pb</text>
+<line x1="516.4" y1="48" x2="516.4" y2="86" stroke="#8a8f98" stroke-width="2"/>
+<circle cx="516.4" cy="82" r="3" fill="#8a8f98"/>
+<text x="512.4" y="56" font-size="8" text-anchor="end" fill="#8a8f98">cromosoma 4,641,652 pb</text>
+<text x="18" y="138" font-size="8" fill="#6b7280">Escala logarítmica; no es una distancia lineal ni una simulación.</text>
+</svg>
+<section>
+<h2>Mecanismo LacI: unión, loop y liberación</h2>
+<p class="caption">Esquema de puente proteico; no es loop extrusion (cohesina/CTCF) ni una simulación 3D.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" font-family="system-ui, sans-serif" role="img" aria-label="Estados de LacI: unión, loop y liberación">
+<title>Estados de LacI: unión, loop y liberación</title>
+<desc>Esquema de puente proteico de LacI. No es loop extrusion ni una simulación 3D.</desc>
+<rect width="1080" height="600" fill="#ffffff"/>
+<text x="18" y="26" font-size="16" font-weight="700" fill="#1f2937">LacI: unión, loop y liberación</text>
+<text x="18" y="44" font-size="10" fill="#6b7280">Puente proteico entre operadores (no loop extrusion). Esquema; no es una simulación.</text>
+<g transform="translate(18,64)">
+<rect x="0" y="0" width="330" height="430" rx="10" fill="#fbfcfe" stroke="#e5e7eb"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#1f2937">1. LacI se une a O1</text>
+<line x1="18" y1="300" x2="312" y2="300" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+<rect x="47" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="56" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O2</text>
+<rect x="143" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="152" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O1</text>
+<rect x="261" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="270" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O3</text>
+<rect x="176" y="291" width="58" height="18" rx="4" fill="#fde68a" stroke="#b45309"/>
+<text x="205" y="286" font-size="8" text-anchor="middle" fill="#92400e">P_lac</text>
+<ellipse cx="205" cy="272" rx="22" ry="13" fill="#86efac" stroke="#15803d"/>
+<text x="205" y="275" font-size="8" text-anchor="middle" fill="#14532d">RNAP</text>
+<line x1="234" y1="278" x2="234" y2="316" stroke="#dc2626" stroke-dasharray="3,3"/>
+<text x="234" y="272" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="234" y1="344" x2="72" y2="344" stroke="#15803d" stroke-width="2"/>
+<path d="M 72 344 l 8 -4 l 0 8 Z" fill="#15803d"/>
+<text x="153" y="358" font-size="8" text-anchor="middle" fill="#15803d">transcripción activa</text>
+<rect x="20" y="372" width="105" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="72" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="278" y="372" width="34" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="295" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacI</text>
+<ellipse cx="152" cy="270" rx="16" ry="12" fill="#6d28d9"/>
+<ellipse cx="164" cy="270" rx="12" ry="10" fill="#7c3aed"/>
+<text x="168" y="252" font-size="8" fill="#5b21b6">LacI</text>
+</g>
+<path d="M 354.0 284 l 16 0 l -5 -5 m 5 5 l -5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<g transform="translate(376,64)">
+<rect x="0" y="0" width="330" height="430" rx="10" fill="#fbfcfe" stroke="#e5e7eb"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#1f2937">2. Puente O1–O3: loop</text>
+<line x1="18" y1="300" x2="312" y2="300" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+<rect x="47" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="56" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O2</text>
+<rect x="143" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="152" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O1</text>
+<rect x="261" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="270" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O3</text>
+<rect x="176" y="291" width="58" height="18" rx="4" fill="#fde68a" stroke="#b45309"/>
+<text x="205" y="286" font-size="8" text-anchor="middle" fill="#92400e">P_lac</text>
+<ellipse cx="205" cy="272" rx="22" ry="13" fill="#86efac" stroke="#15803d"/>
+<text x="205" y="275" font-size="8" text-anchor="middle" fill="#14532d">RNAP</text>
+<line x1="234" y1="278" x2="234" y2="316" stroke="#dc2626" stroke-dasharray="3,3"/>
+<text x="234" y="272" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="234" y1="344" x2="72" y2="344" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4,3"/>
+<path d="M 72 344 l 8 -4 l 0 8 Z" fill="#9ca3af"/>
+<text x="153" y="358" font-size="8" text-anchor="middle" fill="#9ca3af">transcripción bloqueada</text>
+<rect x="20" y="372" width="105" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="72" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="278" y="372" width="34" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="295" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacI</text>
+<ellipse cx="211" cy="145" rx="64" ry="40" fill="#7c3aed" opacity="0.12" stroke="#6d28d9" stroke-width="2.5"/>
+<path d="M 152 300 C 158 235 160 205 170 200" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<path d="M 270 300 C 264 235 258 205 252 200" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<ellipse cx="152" cy="272" rx="15" ry="11" fill="#6d28d9"/>
+<ellipse cx="270" cy="272" rx="15" ry="11" fill="#6d28d9"/>
+<text x="211" y="150" font-size="9" text-anchor="middle" fill="#5b21b6">LacI (represor)</text>
+<text x="211" y="93" font-size="8" text-anchor="middle" fill="#5b21b6">loop</text>
+<line x1="152" y1="258" x2="196" y2="258" stroke="#dc2626" stroke-dasharray="4,3"/>
+<text x="174" y="250" font-size="7" text-anchor="middle" fill="#dc2626">bloquea RNAP</text>
+<line x1="190" y1="264" x2="220" y2="282" stroke="#dc2626" stroke-width="2"/>
+<line x1="220" y1="264" x2="190" y2="282" stroke="#dc2626" stroke-width="2"/>
+</g>
+<path d="M 712.0 284 l 16 0 l -5 -5 m 5 5 l -5 5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<g transform="translate(734,64)">
+<rect x="0" y="0" width="330" height="430" rx="10" fill="#fbfcfe" stroke="#e5e7eb"/>
+<text x="14" y="24" font-size="12" font-weight="700" fill="#1f2937">3. Inductor: liberación</text>
+<line x1="18" y1="300" x2="312" y2="300" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+<rect x="47" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="56" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O2</text>
+<rect x="143" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="152" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O1</text>
+<rect x="261" y="292" width="18" height="16" rx="3" fill="#7c3aed" opacity="0.9"/>
+<text x="270" y="324" font-size="8" text-anchor="middle" fill="#5b21b6">O3</text>
+<rect x="176" y="291" width="58" height="18" rx="4" fill="#fde68a" stroke="#b45309"/>
+<text x="205" y="286" font-size="8" text-anchor="middle" fill="#92400e">P_lac</text>
+<ellipse cx="205" cy="272" rx="22" ry="13" fill="#86efac" stroke="#15803d"/>
+<text x="205" y="275" font-size="8" text-anchor="middle" fill="#14532d">RNAP</text>
+<line x1="234" y1="278" x2="234" y2="316" stroke="#dc2626" stroke-dasharray="3,3"/>
+<text x="234" y="272" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="234" y1="344" x2="72" y2="344" stroke="#15803d" stroke-width="2"/>
+<path d="M 72 344 l 8 -4 l 0 8 Z" fill="#15803d"/>
+<text x="153" y="358" font-size="8" text-anchor="middle" fill="#15803d">transcripción activa</text>
+<rect x="20" y="372" width="105" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="72" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="278" y="372" width="34" height="10" rx="2" fill="#93c5fd" opacity="0.8"/>
+<text x="295" y="394" font-size="8" text-anchor="middle" fill="#1d4ed8">lacI</text>
+<ellipse cx="152" cy="268" rx="15" ry="11" fill="#6d28d9"/>
+<circle cx="168" cy="262" r="7" fill="#f59e0b"/>
+<text x="178" y="256" font-size="8" fill="#b45309">inductor</text>
+<text x="152" y="250" font-size="8" fill="#5b21b6">LacI</text>
+</g>
+<rect x="18" y="541" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="32" y="550" font-size="8" fill="#374151">ADN</text>
+<rect x="153" y="541" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="167" y="550" font-size="8" fill="#374151">operador/LacI</text>
+<rect x="288" y="541" width="10" height="10" rx="2" fill="#fde68a"/>
+<text x="302" y="550" font-size="8" fill="#374151">promotor</text>
+<rect x="423" y="541" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="437" y="550" font-size="8" fill="#374151">RNAP</text>
+<rect x="558" y="541" width="10" height="10" rx="2" fill="#f59e0b"/>
+<text x="572" y="550" font-size="8" fill="#374151">inductor</text>
+<rect x="693" y="541" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="707" y="550" font-size="8" fill="#374151">TSS/bloqueo</text>
+<text x="18" y="578" font-size="8" fill="#6b7280">Esquema de puente proteico; no es loop extrusion (cohesina/CTCF) ni una simulación 3D. O1 verificado; O2/O3/promotor aproximados.</text>
+</svg>
+</section>
+<section>
+<h2>Geometría a escala: O1–O2 vs O1–O3</h2>
+<p class="caption">Misma escala horizontal; la circunferencia del círculo idealizado es la distancia genómica. La fase es el ángulo helicoidal módulo 10.5 pb; no se calculan ángulos de bending.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" font-family="system-ui, sans-serif" role="img" aria-label="Geometría a escala de los loops LacI">
+<title>Geometría a escala de los loops LacI</title>
+<desc>Comparación a escala de distancia, circunferencia, giros y fase helicoidal. No es una simulación 3D.</desc>
+<rect width="1200" height="810" fill="#ffffff"/>
+<text x="18" y="26" font-size="16" font-weight="700" fill="#1f2937">Loops LacI a escala: distancia, giros y fase</text>
+<text x="18" y="44" font-size="10" fill="#6b7280">Misma escala horizontal para todos los loops; la circunferencia del círculo idealizado = distancia genómica. No se calculan ángulos de bending.</text>
+<text x="18" y="88" font-size="12" font-weight="700" fill="#1f2937">lacO1–lacO2 · 401 pb · 38.19 giros · fase 68.6° · intermediate</text>
+<text x="18" y="146" font-size="8" fill="#6b7280">distancia lineal</text>
+<line x1="70.0" y1="162" x2="711.6" y2="162" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<rect x="63.0" y="155" width="14" height="14" rx="2" fill="#7c3aed"/>
+<text x="70.0" y="182" font-size="8" text-anchor="middle" fill="#5b21b6">lacO2</text>
+<rect x="704.6" y="155" width="14" height="14" rx="2" fill="#7c3aed"/>
+<text x="711.6" y="182" font-size="8" text-anchor="middle" fill="#5b21b6">lacO1</text>
+<rect x="715.6" y="140" width="44" height="18" rx="4" fill="#fde68a" stroke="#b45309"/>
+<text x="737.6" y="134" font-size="7" text-anchor="middle" fill="#92400e">RNAP/P</text>
+<line x1="70.0" y1="196" x2="711.6" y2="196" stroke="#6b7280"/>
+<line x1="70.0" y1="192" x2="70.0" y2="200" stroke="#6b7280"/>
+<line x1="711.6" y1="192" x2="711.6" y2="200" stroke="#6b7280"/>
+<text x="390.8" y="212" font-size="8" text-anchor="middle" fill="#4b5563">401 pb</text>
+<text x="930.0" y="88" font-size="8" text-anchor="middle" fill="#6b7280">loop idealizado · circunferencia = 401 pb</text>
+<circle cx="930.0" cy="205" r="102.11" fill="#7c3aed" opacity="0.10" stroke="#6d28d9" stroke-width="2"/>
+<line x1="930.0" y1="107.9" x2="930.0" y2="97.9" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="946.0" y1="109.2" x2="947.6" y2="99.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="961.5" y1="113.1" x2="964.8" y2="103.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="976.2" y1="119.6" x2="981.0" y2="110.8" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="989.6" y1="128.4" x2="995.8" y2="120.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1001.4" y1="139.2" x2="1008.8" y2="132.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1011.3" y1="151.9" x2="1019.7" y2="146.4" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1018.9" y1="166.0" x2="1028.1" y2="162.0" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1024.1" y1="181.2" x2="1033.8" y2="178.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1026.8" y1="197.0" x2="1036.7" y2="196.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1026.8" y1="213.0" x2="1036.7" y2="213.8" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1024.1" y1="228.8" x2="1033.8" y2="231.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1018.9" y1="244.0" x2="1028.1" y2="248.0" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1011.3" y1="258.1" x2="1019.7" y2="263.6" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="1001.4" y1="270.8" x2="1008.8" y2="277.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="989.6" y1="281.6" x2="995.8" y2="289.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="976.2" y1="290.4" x2="981.0" y2="299.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="961.5" y1="296.9" x2="964.8" y2="306.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="946.0" y1="300.8" x2="947.6" y2="310.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="930.0" y1="302.1" x2="930.0" y2="312.1" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="914.0" y1="300.8" x2="912.4" y2="310.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="898.5" y1="296.9" x2="895.2" y2="306.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="883.8" y1="290.4" x2="879.0" y2="299.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="870.4" y1="281.6" x2="864.2" y2="289.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="858.6" y1="270.8" x2="851.2" y2="277.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="848.7" y1="258.1" x2="840.3" y2="263.6" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="841.1" y1="244.0" x2="831.9" y2="248.0" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="835.9" y1="228.8" x2="826.2" y2="231.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="833.2" y1="213.0" x2="823.3" y2="213.8" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="833.2" y1="197.0" x2="823.3" y2="196.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="835.9" y1="181.2" x2="826.2" y2="178.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="841.1" y1="166.0" x2="831.9" y2="162.0" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="848.7" y1="151.9" x2="840.3" y2="146.4" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="858.6" y1="139.2" x2="851.2" y2="132.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="870.4" y1="128.4" x2="864.2" y2="120.5" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="883.8" y1="119.6" x2="879.0" y2="110.8" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="898.5" y1="113.1" x2="895.2" y2="103.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="914.0" y1="109.2" x2="912.4" y2="99.3" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<rect x="922.0" y="301.1" width="16" height="12" rx="2" fill="#7c3aed"/>
+<ellipse cx="916.0" cy="319.1" rx="9" ry="7" fill="#6d28d9"/>
+<ellipse cx="944.0" cy="319.1" rx="9" ry="7" fill="#6d28d9"/>
+<text x="930.0" y="337.1" font-size="7" text-anchor="middle" fill="#5b21b6">LacI une los extremos</text>
+<circle cx="1130.0" cy="205" r="28.0" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="1130.0" y1="205" x2="1154.0" y2="205" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+<line x1="1130.0" y1="205" x2="1151.4" y2="196.6" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="1151.4" cy="196.6" r="3" fill="#1d4ed8"/>
+<text x="1130.0" y="249.0" font-size="8" text-anchor="middle" fill="#1d4ed8">fase 68.6°</text>
+<text x="1130.0" y="261.0" font-size="7" text-anchor="middle" fill="#6b7280">intermediate</text>
+<text x="18" y="418" font-size="12" font-weight="700" fill="#1f2937">lacO1–lacO3 · 92 pb · 8.76 giros · fase 274.3° · intermediate</text>
+<text x="18" y="476" font-size="8" fill="#6b7280">distancia lineal</text>
+<line x1="70.0" y1="492" x2="217.20000000000002" y2="492" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+<rect x="63.0" y="485" width="14" height="14" rx="2" fill="#7c3aed"/>
+<text x="70.0" y="512" font-size="8" text-anchor="middle" fill="#5b21b6">lacO1</text>
+<rect x="210.20000000000002" y="485" width="14" height="14" rx="2" fill="#7c3aed"/>
+<text x="217.20000000000002" y="512" font-size="8" text-anchor="middle" fill="#5b21b6">lacO3</text>
+<rect x="97.60000000000001" y="470" width="44" height="18" rx="4" fill="#fde68a" stroke="#b45309"/>
+<text x="119.60000000000001" y="464" font-size="7" text-anchor="middle" fill="#92400e">RNAP/P</text>
+<line x1="70.0" y1="526" x2="217.20000000000002" y2="526" stroke="#6b7280"/>
+<line x1="70.0" y1="522" x2="70.0" y2="530" stroke="#6b7280"/>
+<line x1="217.20000000000002" y1="522" x2="217.20000000000002" y2="530" stroke="#6b7280"/>
+<text x="143.6" y="542" font-size="8" text-anchor="middle" fill="#4b5563">92 pb</text>
+<text x="930.0" y="418" font-size="8" text-anchor="middle" fill="#6b7280">loop idealizado · circunferencia = 92 pb</text>
+<circle cx="930.0" cy="535" r="23.43" fill="#7c3aed" opacity="0.10" stroke="#6d28d9" stroke-width="2"/>
+<line x1="930.0" y1="516.6" x2="930.0" y2="506.6" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="941.8" y1="520.9" x2="948.3" y2="513.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="948.1" y1="531.8" x2="958.0" y2="530.1" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="946.0" y1="544.2" x2="954.6" y2="549.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="936.3" y1="552.3" x2="939.7" y2="561.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="923.7" y1="552.3" x2="920.3" y2="561.7" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="914.0" y1="544.2" x2="905.4" y2="549.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="911.9" y1="531.8" x2="902.0" y2="530.1" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<line x1="918.2" y1="520.9" x2="911.7" y2="513.2" stroke="#6d28d9" stroke-width="0.8" opacity="0.8"/>
+<rect x="922.0" y="552.4" width="16" height="12" rx="2" fill="#7c3aed"/>
+<ellipse cx="916.0" cy="570.4" rx="9" ry="7" fill="#6d28d9"/>
+<ellipse cx="944.0" cy="570.4" rx="9" ry="7" fill="#6d28d9"/>
+<text x="930.0" y="588.4" font-size="7" text-anchor="middle" fill="#5b21b6">LacI une los extremos</text>
+<circle cx="1130.0" cy="535" r="28.0" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="1130.0" y1="535" x2="1154.0" y2="535" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+<line x1="1130.0" y1="535" x2="1107.1" y2="533.3" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="1107.1" cy="533.3" r="3" fill="#1d4ed8"/>
+<text x="1130.0" y="579.0" font-size="8" text-anchor="middle" fill="#1d4ed8">fase 274.3°</text>
+<text x="1130.0" y="591.0" font-size="7" text-anchor="middle" fill="#6b7280">intermediate</text>
+<line x1="18" y1="780" x2="178.0" y2="780" stroke="#374151" stroke-width="2"/>
+<text x="98.0" y="772" font-size="8" text-anchor="middle" fill="#374151">100 pb</text>
+<text x="18" y="786" font-size="8" fill="#6b7280">Relación de tamaños: 401/92 = 4.36×.</text>
+<text x="18" y="800" font-size="8" fill="#6b7280">Círculo idealizado (bending total 360°); la circunferencia = distancia; la fase es el ángulo helicoidal módulo 10.5 pb. La distribución local de bending no se calcula; no hay trayectoria 3D.</text>
+</svg>
+</section>
+<nav><strong>Casos:</strong> <a href="#case-0">Caso sintético controlado</a> · <a href="#case-1">Caso documentado LacI O1/O2/O3</a> · <a href="#case-2">LacI O1–O2/O1–O3: loop documentado</a></nav>
+<section id="case-0">
+<h2>Caso sintético controlado</h2>
+<p class="caption">Datos inventados para mostrar el visor; no son una medición biológica.</p>
+<h3>Detalle lineal por capas</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="system-ui, sans-serif" role="img" aria-label="Caso sintético controlado">
+<title>Caso sintético controlado</title>
+<desc>Esquema 2D por capas. No es un modelo físico de bending o twisting; presencia no es unión; loop candidato no es loop demostrado.</desc>
+<rect x="0" y="0" width="1200" height="620" fill="#ffffff"/>
+<text x="18" y="26" font-size="17" font-weight="700" fill="#1f2937">Caso sintético controlado</text>
+<text x="18" y="45" font-size="11" fill="#6b7280">chr_demo · demo_genome · ventana 1,900–2,300 pb</text>
+<line x1="170" y1="78" x2="1176" y2="78" stroke="#9ca3af" stroke-width="1"/>
+<line x1="170.0" y1="78" x2="170.0" y2="84" stroke="#9ca3af"/>
+<text x="170.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">1,900</text>
+<line x1="295.8" y1="78" x2="295.8" y2="84" stroke="#9ca3af"/>
+<text x="295.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">1,950</text>
+<line x1="421.5" y1="78" x2="421.5" y2="84" stroke="#9ca3af"/>
+<text x="421.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,000</text>
+<line x1="547.2" y1="78" x2="547.2" y2="84" stroke="#9ca3af"/>
+<text x="547.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,050</text>
+<line x1="673.0" y1="78" x2="673.0" y2="84" stroke="#9ca3af"/>
+<text x="673.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,100</text>
+<line x1="798.8" y1="78" x2="798.8" y2="84" stroke="#9ca3af"/>
+<text x="798.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,150</text>
+<line x1="924.5" y1="78" x2="924.5" y2="84" stroke="#9ca3af"/>
+<text x="924.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,200</text>
+<line x1="1050.2" y1="78" x2="1050.2" y2="84" stroke="#9ca3af"/>
+<text x="1050.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,250</text>
+<line x1="1176.0" y1="78" x2="1176.0" y2="84" stroke="#9ca3af"/>
+<text x="1176.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">2,300</text>
+<rect x="421.5" y="90" width="503.0" height="4" fill="#c7d2fe"/>
+<text x="14" y="122" font-size="11" font-weight="600" fill="#374151">Genes</text>
+<rect x="44.2" y="111" width="327.0" height="14" fill="#4a7ebb" rx="2"/>
+<text x="44.2" y="106" font-size="9" fill="#374151">genA</text>
+<rect x="974.8" y="111" width="402.4" height="14" fill="#b07a3a" rx="2"/>
+<text x="974.8" y="106" font-size="9" fill="#374151">genB</text>
+<text x="14" y="174" font-size="11" font-weight="600" fill="#374151">Arquitectura</text>
+<rect x="421.5" y="162" width="503.0" height="16" fill="#1b7f3a" opacity="0.22" rx="3"/>
+<text x="425.5" y="174" font-size="10" fill="#1b7f3a">candidate · proxy de secuencia</text>
+<text x="170" y="194" font-size="9" fill="#4b5563">curvature_proxy=0.82 · bendability_proxy=0.41 · thresholds=a_tract_phase_coherence,inverted_repeat_pairs</text>
+<text x="14" y="220" font-size="11" font-weight="600" fill="#374151">NAPs</text>
+<rect x="421.5" y="208" width="503.0" height="15" fill="#b7791f" opacity="0.20" rx="3"/>
+<text x="170" y="220" font-size="10" fill="#374151">H-NS</text>
+<text x="425.5" y="220" font-size="9" fill="#b7791f">presence=candidate · occupancy=candidate · binding=no_evidence</text>
+<rect x="421.5" y="234" width="503.0" height="15" fill="#8a8f98" opacity="0.20" rx="3"/>
+<text x="170" y="246" font-size="10" fill="#374151">Fis</text>
+<text x="425.5" y="246" font-size="9" fill="#8a8f98">presence=candidate · occupancy=not_checked · binding=not_checked</text>
+<rect x="421.5" y="260" width="503.0" height="15" fill="#8a8f98" opacity="0.20" rx="3"/>
+<text x="170" y="272" font-size="10" fill="#374151">HU</text>
+<text x="425.5" y="272" font-size="9" fill="#8a8f98">presence=no_evidence · occupancy=not_checked · binding=not_checked</text>
+<text x="14" y="314" font-size="11" font-weight="600" fill="#374151">Torsión</text>
+<path d="M 673.0 303.0 L 680.0 310.0 L 673.0 317.0 L 666.0 310.0 Z" fill="#1b7f3a" stroke="#ffffff" stroke-width="1"/>
+<text x="685.0" y="314" font-size="9" fill="#1b7f3a">ΔLk=-6.0 · delta_lk_measured</text>
+<text x="14" y="348" font-size="11" font-weight="600" fill="#374151">Ocupación</text>
+<rect x="421.5" y="336" width="503.0" height="14" fill="#b7791f" opacity="0.20" rx="3"/>
+<text x="170" y="348" font-size="10" fill="#374151">RNAP</text>
+<text x="425.5" y="348" font-size="9" fill="#b7791f">no_evidence · ocupación ChIP sintética; roadblock no demostrado</text>
+<text x="14" y="474" font-size="11" font-weight="600" fill="#374151">Loops</text>
+<path d="M 547.2 470 Q 573.7 410.0 600.1 470" fill="none" stroke="#1b7f3a" stroke-width="2"/>
+<circle cx="547.2" cy="470" r="3" fill="#1b7f3a"/>
+<circle cx="600.1" cy="470" r="3" fill="#1b7f3a"/>
+<text x="547.2" y="484" font-size="9" fill="#1b7f3a" text-anchor="middle">s1</text>
+<text x="600.1" y="484" font-size="9" fill="#1b7f3a" text-anchor="middle">s2</text>
+<text x="573.7" y="422.0" font-size="9" text-anchor="middle" fill="#1b7f3a">s1–s2: candidate · 21.0 pb · 0.0°</text>
+<line x1="170" y1="536" x2="421.5" y2="536" stroke="#374151" stroke-width="2"/>
+<line x1="170" y1="531" x2="170" y2="541" stroke="#374151" stroke-width="2"/>
+<line x1="421.5" y1="531" x2="421.5" y2="541" stroke="#374151" stroke-width="2"/>
+<text x="295.8" y="528" font-size="9" text-anchor="middle" fill="#374151">100 pb · escala lineal</text>
+<rect x="18" y="555" width="12" height="12" fill="#1b7f3a" rx="2"/>
+<text x="35" y="565" font-size="10" fill="#374151">candidate</text>
+<rect x="148" y="555" width="12" height="12" fill="#b7791f" rx="2"/>
+<text x="165" y="565" font-size="10" fill="#374151">no_evidence</text>
+<rect x="278" y="555" width="12" height="12" fill="#8a8f98" rx="2"/>
+<text x="295" y="565" font-size="10" fill="#374151">not_checked</text>
+<text x="18" y="587" font-size="9" fill="#6b7280">Esquema 2D: no es bending/twisting físico; los arcos son distancia genómica, no una trayectoria 3D. Presencia ≠ unión. Loop candidato ≠ loop demostrado. claim_level=geometry_only; azul = loop documentado en literatura.</text>
+<text x="18" y="603" font-size="8" fill="#9ca3af">Datos inventados para mostrar el visor; no son una medición biológica.</text>
+</svg>
+<div class="grid">
+<div><h3>Vista circular general</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" font-family="system-ui, sans-serif" role="img" aria-label="Caso sintético controlado · vista circular">
+<title>Caso sintético controlado · vista circular general</title>
+<desc>Mapa circular del contig. No es un cromosoma físico doblado ni una simulación de supercoiling; la posición angular es genómica.</desc>
+<rect width="560" height="560" fill="#ffffff"/>
+<text x="18" y="26" font-size="15" font-weight="700" fill="#1f2937">Caso sintético controlado · vista circular</text>
+<text x="18" y="44" font-size="10" fill="#6b7280">chr_demo · 5,000 pb · mapa genómico, no simulación física</text>
+<circle cx="280.0" cy="280.0" r="168.0" fill="none" stroke="#d1d5db" stroke-width="14"/>
+<line x1="280.0" y1="121.0" x2="280.0" y2="103.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="88.0" font-size="9" text-anchor="middle" fill="#6b7280">0</text>
+<line x1="439.0" y1="280.0" x2="457.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="472.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">1,250</text>
+<line x1="280.0" y1="439.0" x2="280.0" y2="457.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="472.0" font-size="9" text-anchor="middle" fill="#6b7280">2,500</text>
+<line x1="121.0" y1="280.0" x2="103.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="88.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">3,750</text>
+<path d="M 378.7 415.9 A 168.0 168.0 0 0 1 341.8 436.2" fill="none" stroke="#1b7f3a" stroke-width="14"/>
+<path d="M 389.3 430.5 A 186.0 186.0 0 0 1 348.5 452.9" fill="none" stroke="#b7791f" stroke-width="6" stroke-dasharray="4,3"/>
+<path d="M 394.6 437.8 A 195.0 195.0 0 0 1 351.8 461.3" fill="none" stroke="#8a8f98" stroke-width="6" stroke-dasharray="4,3"/>
+<path d="M 399.9 445.0 A 204.0 204.0 0 0 1 355.1 469.7" fill="none" stroke="#8a8f98" stroke-width="6" stroke-dasharray="4,3"/>
+<text x="18" y="486" font-size="10" fill="#374151">NAPs exteriores: H-NS, Fis, HU (binding por color)</text>
+<path d="M 389.8 472.8 L 396.8 479.8 L 389.8 486.8 L 382.8 479.8 Z" fill="#1b7f3a" stroke="#ffffff" stroke-width="1"/>
+<text x="400.8" y="483.8" font-size="9" fill="#1b7f3a">ΔLk=-6.0</text>
+<path d="M 423.4 477.4 A 244.0 244.0 0 0 1 369.8 506.9" fill="none" stroke="#b7791f" stroke-width="6" stroke-dasharray="2,3"/>
+<path d="M 357.4 402.0 Q 307.3 324.3 354.2 404.0" fill="none" stroke="#1b7f3a" stroke-width="2"/>
+<circle cx="357.4" cy="402.0" r="3" fill="#1b7f3a"/>
+<circle cx="354.2" cy="404.0" r="3" fill="#1b7f3a"/>
+<text x="280.0" y="272.0" font-size="12" font-weight="700" text-anchor="middle" fill="#374151">region_demo</text>
+<text x="280.0" y="290.0" font-size="9" text-anchor="middle" fill="#1b7f3a">arquitectura=candidate</text>
+<text x="280.0" y="306.0" font-size="8" text-anchor="middle" fill="#6b7280">mapa circular; no simulación</text>
+<rect x="18" y="514" width="11" height="11" fill="#1b7f3a" rx="2"/>
+<text x="33" y="524" font-size="9" fill="#374151">candidate</text>
+<rect x="138" y="514" width="11" height="11" fill="#b7791f" rx="2"/>
+<text x="153" y="524" font-size="9" fill="#374151">no_evidence</text>
+<rect x="258" y="514" width="11" height="11" fill="#8a8f98" rx="2"/>
+<text x="273" y="524" font-size="9" fill="#374151">not_checked</text>
+<text x="18" y="546" font-size="8" fill="#6b7280">Posición angular = coordenada genómica. No es un cromosoma doblado ni una trayectoria 3D.</text>
+</svg>
+</div>
+<div><h3>Esquema de torsión</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="system-ui, sans-serif" role="img" aria-label="Esquema de torsión">
+<title>Esquema de torsión</title>
+<desc>Loop superenrollado esquemático. No es una simulación física ni una trayectoria 3D calculada.</desc>
+<rect width="560" height="300" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Esquema de torsión (plectonema)</text>
+<text x="18" y="42" font-size="10" fill="#6b7280">Ilustración de un loop superenrollado; no es una simulación.</text>
+<path d="M 459.2 144.0 L 460.5 145.7 L 461.6 147.5 L 462.6 149.4 L 463.3 151.2 L 463.8 153.2 L 464.0 155.1 L 463.9 157.0 L 463.5 158.9 L 462.8 160.8 L 461.7 162.7 L 460.3 164.4 L 458.6 166.1 L 456.6 167.6 L 454.3 169.1 L 451.8 170.4 L 449.1 171.7 L 446.2 172.8 L 443.2 173.8 L 440.1 174.8 L 437.0 175.6 L 433.8 176.5 L 430.7 177.3 L 427.6 178.1 L 424.6 178.9 L 421.6 179.7 L 418.8 180.7 L 416.1 181.7 L 413.5 182.8 L 411.0 184.1 L 408.5 185.5 L 406.2 187.0 L 403.9 188.6 L 401.6 190.4 L 399.3 192.3 L 397.0 194.3 L 394.6 196.3 L 392.1 198.4 L 389.5 200.5 L 386.8 202.6 L 383.9 204.7 L 380.9 206.6 L 377.6 208.4 L 374.2 210.1 L 370.7 211.6 L 366.9 212.9 L 363.0 213.9 L 358.9 214.7 L 354.6 215.3 L 350.3 215.6 L 345.9 215.6 L 341.4 215.4 L 336.8 215.0 L 332.3 214.5 L 327.7 213.7 L 323.1 212.9 L 318.6 212.0 L 314.1 211.0 L 309.7 210.0 L 305.3 209.1 L 301.0 208.2 L 296.7 207.5 L 292.5 206.8 L 288.3 206.4 L 284.1 206.1 L 280.0 206.0 L 275.9 206.1 L 271.7 206.4 L 267.5 206.8 L 263.3 207.5 L 259.0 208.2 L 254.7 209.1 L 250.3 210.0 L 245.9 211.0 L 241.4 212.0 L 236.9 212.9 L 232.3 213.7 L 227.7 214.5 L 223.2 215.0 L 218.6 215.4 L 214.1 215.6 L 209.7 215.6 L 205.4 215.3 L 201.1 214.7 L 197.0 213.9 L 193.1 212.9 L 189.3 211.6 L 185.8 210.1 L 182.4 208.4 L 179.1 206.6 L 176.1 204.7 L 173.2 202.6 L 170.5 200.5 L 167.9 198.4 L 165.4 196.3 L 163.0 194.3 L 160.7 192.3 L 158.4 190.4 L 156.1 188.6 L 153.8 187.0 L 151.5 185.5 L 149.0 184.1 L 146.5 182.8 L 143.9 181.7 L 141.2 180.7 L 138.4 179.7 L 135.4 178.9 L 132.4 178.1 L 129.3 177.3 L 126.2 176.5 L 123.0 175.6 L 119.9 174.8 L 116.8 173.8 L 113.8 172.8 L 110.9 171.7 L 108.2 170.4 L 105.7 169.1 L 103.4 167.6 L 101.4 166.1 L 99.7 164.4 L 98.3 162.7 L 97.2 160.8 L 96.5 158.9 L 96.1 157.0 L 96.0 155.1 L 96.2 153.2 L 96.7 151.2 L 97.4 149.4 L 98.4 147.5 L 99.5 145.7 L 100.8 144.0 L 102.2 142.3 L 103.7 140.7 L 105.1 139.2 L 106.6 137.7 L 108.1 136.3 L 109.4 134.9 L 110.7 133.5 L 111.8 132.1 L 112.8 130.6 L 113.7 129.1 L 114.5 127.6 L 115.2 126.0 L 115.7 124.4 L 116.2 122.6 L 116.7 120.8 L 117.2 118.9 L 117.6 116.9 L 118.2 114.8 L 118.8 112.7 L 119.6 110.6 L 120.6 108.4 L 121.8 106.3 L 123.1 104.2 L 124.8 102.2 L 126.7 100.2 L 128.9 98.4 L 131.3 96.7 L 134.0 95.2 L 137.0 93.8 L 140.3 92.6 L 143.7 91.6 L 147.4 90.8 L 151.2 90.2 L 155.2 89.8 L 159.3 89.5 L 163.5 89.3 L 167.7 89.3 L 171.9 89.3 L 176.1 89.4 L 180.3 89.5 L 184.5 89.5 L 188.5 89.5 L 192.5 89.4 L 196.5 89.2 L 200.3 88.9 L 204.1 88.4 L 207.8 87.7 L 211.5 86.9 L 215.2 85.9 L 218.8 84.7 L 222.4 83.4 L 226.1 81.9 L 229.8 80.3 L 233.5 78.7 L 237.3 77.0 L 241.2 75.3 L 245.2 73.6 L 249.3 72.0 L 253.5 70.6 L 257.8 69.2 L 262.1 68.1 L 266.5 67.2 L 271.0 66.5 L 275.5 66.1 L 280.0 66.0 L 284.5 66.1 L 289.0 66.5 L 293.5 67.2 L 297.9 68.1 L 302.2 69.2 L 306.5 70.6 L 310.7 72.0 L 314.8 73.6 L 318.8 75.3 L 322.7 77.0 L 326.5 78.7 L 330.2 80.3 L 333.9 81.9 L 337.6 83.4 L 341.2 84.7 L 344.8 85.9 L 348.5 86.9 L 352.2 87.7 L 355.9 88.4 L 359.7 88.9 L 363.5 89.2 L 367.5 89.4 L 371.5 89.5 L 375.5 89.5 L 379.7 89.5 L 383.9 89.4 L 388.1 89.3 L 392.3 89.3 L 396.5 89.3 L 400.7 89.5 L 404.8 89.8 L 408.8 90.2 L 412.6 90.8 L 416.3 91.6 L 419.7 92.6 L 423.0 93.8 L 426.0 95.2 L 428.7 96.7 L 431.1 98.4 L 433.3 100.2 L 435.2 102.2 L 436.9 104.2 L 438.2 106.3 L 439.4 108.4 L 440.4 110.6 L 441.2 112.7 L 441.8 114.8 L 442.4 116.9 L 442.8 118.9 L 443.3 120.8 L 443.8 122.6 L 444.3 124.4 L 444.8 126.0 L 445.5 127.6 L 446.3 129.1 L 447.2 130.6 L 448.2 132.1 L 449.3 133.5 L 450.6 134.9 L 451.9 136.3 L 453.4 137.7 L 454.9 139.2 L 456.3 140.7 L 457.8 142.3 L 459.2 144.0" fill="none" stroke="#1b7f3a" stroke-width="2.2"/>
+<path d="M 459.2 144.0 L 457.8 145.7 L 456.3 147.3 L 454.9 148.8 L 453.4 150.3 L 451.9 151.7 L 450.6 153.1 L 449.3 154.5 L 448.2 155.9 L 447.2 157.4 L 446.3 158.9 L 445.5 160.4 L 444.8 162.0 L 444.3 163.6 L 443.8 165.4 L 443.3 167.2 L 442.8 169.1 L 442.4 171.1 L 441.8 173.2 L 441.2 175.3 L 440.4 177.4 L 439.4 179.6 L 438.2 181.7 L 436.9 183.8 L 435.2 185.8 L 433.3 187.8 L 431.1 189.6 L 428.7 191.3 L 426.0 192.8 L 423.0 194.2 L 419.7 195.4 L 416.3 196.4 L 412.6 197.2 L 408.8 197.8 L 404.8 198.2 L 400.7 198.5 L 396.5 198.7 L 392.3 198.7 L 388.1 198.7 L 383.9 198.6 L 379.7 198.5 L 375.5 198.5 L 371.5 198.5 L 367.5 198.6 L 363.5 198.8 L 359.7 199.1 L 355.9 199.6 L 352.2 200.3 L 348.5 201.1 L 344.8 202.1 L 341.2 203.3 L 337.6 204.6 L 333.9 206.1 L 330.2 207.7 L 326.5 209.3 L 322.7 211.0 L 318.8 212.7 L 314.8 214.4 L 310.7 216.0 L 306.5 217.4 L 302.2 218.8 L 297.9 219.9 L 293.5 220.8 L 289.0 221.5 L 284.5 221.9 L 280.0 222.0 L 275.5 221.9 L 271.0 221.5 L 266.5 220.8 L 262.1 219.9 L 257.8 218.8 L 253.5 217.4 L 249.3 216.0 L 245.2 214.4 L 241.2 212.7 L 237.3 211.0 L 233.5 209.3 L 229.8 207.7 L 226.1 206.1 L 222.4 204.6 L 218.8 203.3 L 215.2 202.1 L 211.5 201.1 L 207.8 200.3 L 204.1 199.6 L 200.3 199.1 L 196.5 198.8 L 192.5 198.6 L 188.5 198.5 L 184.5 198.5 L 180.3 198.5 L 176.1 198.6 L 171.9 198.7 L 167.7 198.7 L 163.5 198.7 L 159.3 198.5 L 155.2 198.2 L 151.2 197.8 L 147.4 197.2 L 143.7 196.4 L 140.3 195.4 L 137.0 194.2 L 134.0 192.8 L 131.3 191.3 L 128.9 189.6 L 126.7 187.8 L 124.8 185.8 L 123.1 183.8 L 121.8 181.7 L 120.6 179.6 L 119.6 177.4 L 118.8 175.3 L 118.2 173.2 L 117.6 171.1 L 117.2 169.1 L 116.7 167.2 L 116.2 165.4 L 115.7 163.6 L 115.2 162.0 L 114.5 160.4 L 113.7 158.9 L 112.8 157.4 L 111.8 155.9 L 110.7 154.5 L 109.4 153.1 L 108.1 151.7 L 106.6 150.3 L 105.1 148.8 L 103.7 147.3 L 102.2 145.7 L 100.8 144.0 L 99.5 142.3 L 98.4 140.5 L 97.4 138.6 L 96.7 136.8 L 96.2 134.8 L 96.0 132.9 L 96.1 131.0 L 96.5 129.1 L 97.2 127.2 L 98.3 125.3 L 99.7 123.6 L 101.4 121.9 L 103.4 120.4 L 105.7 118.9 L 108.2 117.6 L 110.9 116.3 L 113.8 115.2 L 116.8 114.2 L 119.9 113.2 L 123.0 112.4 L 126.2 111.5 L 129.3 110.7 L 132.4 109.9 L 135.4 109.1 L 138.4 108.3 L 141.2 107.3 L 143.9 106.3 L 146.5 105.2 L 149.0 103.9 L 151.5 102.5 L 153.8 101.0 L 156.1 99.4 L 158.4 97.6 L 160.7 95.7 L 163.0 93.7 L 165.4 91.7 L 167.9 89.6 L 170.5 87.5 L 173.2 85.4 L 176.1 83.3 L 179.1 81.4 L 182.4 79.6 L 185.8 77.9 L 189.3 76.4 L 193.1 75.1 L 197.0 74.1 L 201.1 73.3 L 205.4 72.7 L 209.7 72.4 L 214.1 72.4 L 218.6 72.6 L 223.2 73.0 L 227.7 73.5 L 232.3 74.3 L 236.9 75.1 L 241.4 76.0 L 245.9 77.0 L 250.3 78.0 L 254.7 78.9 L 259.0 79.8 L 263.3 80.5 L 267.5 81.2 L 271.7 81.6 L 275.9 81.9 L 280.0 82.0 L 284.1 81.9 L 288.3 81.6 L 292.5 81.2 L 296.7 80.5 L 301.0 79.8 L 305.3 78.9 L 309.7 78.0 L 314.1 77.0 L 318.6 76.0 L 323.1 75.1 L 327.7 74.3 L 332.3 73.5 L 336.8 73.0 L 341.4 72.6 L 345.9 72.4 L 350.3 72.4 L 354.6 72.7 L 358.9 73.3 L 363.0 74.1 L 366.9 75.1 L 370.7 76.4 L 374.2 77.9 L 377.6 79.6 L 380.9 81.4 L 383.9 83.3 L 386.8 85.4 L 389.5 87.5 L 392.1 89.6 L 394.6 91.7 L 397.0 93.7 L 399.3 95.7 L 401.6 97.6 L 403.9 99.4 L 406.2 101.0 L 408.5 102.5 L 411.0 103.9 L 413.5 105.2 L 416.1 106.3 L 418.8 107.3 L 421.6 108.3 L 424.6 109.1 L 427.6 109.9 L 430.7 110.7 L 433.8 111.5 L 437.0 112.4 L 440.1 113.2 L 443.2 114.2 L 446.2 115.2 L 449.1 116.3 L 451.8 117.6 L 454.3 118.9 L 456.6 120.4 L 458.6 121.9 L 460.3 123.6 L 461.7 125.3 L 462.8 127.2 L 463.5 129.1 L 463.9 131.0 L 464.0 132.9 L 463.8 134.8 L 463.3 136.8 L 462.6 138.6 L 461.6 140.5 L 460.5 142.3 L 459.2 144.0" fill="none" stroke="#1b7f3a" stroke-width="2.2"/>
+<line x1="459.2" y1="144.0" x2="459.2" y2="144.0" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="458.6" y1="166.1" x2="444.8" y2="162.0" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="424.6" y1="178.9" x2="435.2" y2="185.8" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="394.6" y1="196.3" x2="396.5" y2="198.7" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="354.6" y1="215.3" x2="348.5" y2="201.1" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="301.0" y1="208.2" x2="302.2" y2="218.8" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="250.3" y1="210.0" x2="249.3" y2="216.0" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="197.0" y1="213.9" x2="204.1" y2="199.6" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="160.7" y1="192.3" x2="155.2" y2="198.2" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="129.3" y1="177.3" x2="121.8" y2="181.7" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="98.3" y1="162.7" x2="113.7" y2="158.9" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="103.7" y1="140.7" x2="98.4" y2="140.5" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="116.2" y1="122.6" x2="105.7" y2="118.9" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="128.9" y1="98.4" x2="141.2" y2="107.3" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="171.9" y1="89.3" x2="170.5" y2="87.5" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="218.8" y1="84.7" x2="214.1" y2="72.4" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="266.5" y1="67.2" x2="267.5" y2="81.2" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="318.8" y1="75.3" x2="318.6" y2="76.0" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="363.5" y1="89.2" x2="370.7" y2="76.4" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="412.6" y1="90.8" x2="403.9" y2="99.4" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="440.4" y1="110.6" x2="437.0" y2="112.4" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<line x1="448.2" y1="132.1" x2="463.5" y2="129.1" stroke="#1b7f3a" opacity="0.35" stroke-width="1"/>
+<text x="18" y="256" font-size="11" fill="#1b7f3a">Estado: candidate · ΔLk=-6.0</text>
+<text x="18" y="276" font-size="9" fill="#6b7280">Para mecánica real: oxDNA/cgDNA/3SPN2. Para 3D desde Hi-C: Pastis/TADbit/3D-DNA + NGL/Mol*.</text>
+</svg>
+</div>
+</div>
+<h3>Sub-ventana de plegado del loop</h3><div class="grid"><div><svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" role="img" aria-label="Sub-ventana regulatoria del loop">
+<title>Sub-ventana regulatoria del loop</title>
+<desc>Esquema de promotor/RNAP, operadores, represor y loop. No es una simulación 3D.</desc>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Sub-ventana: s1–s2 · interpretación regulatoria</text>
+<text x="18" y="42" font-size="9" fill="#6b7280">s1 2040–2060 · s2 2061–2081 · 21 pb · 0.0° · candidate</text>
+<line x1="56" y1="270" x2="616" y2="270" stroke="#9ca3af" stroke-width="2"/>
+<rect x="253.4" y="262" width="20" height="16" rx="3" fill="#1b7f3a" opacity="0.9"/>
+<text x="263.4" y="288" font-size="8" text-anchor="middle" fill="#1b7f3a">s1</text>
+<rect x="398.6" y="262" width="20" height="16" rx="3" fill="#1b7f3a" opacity="0.9"/>
+<text x="408.6" y="288" font-size="8" text-anchor="middle" fill="#1b7f3a">s2</text>
+<path d="M 263.4 270 C 285.4 210.0 294.0 230.0 286.0 184.0" fill="none" stroke="#1b7f3a" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 408.6 270 C 386.6 210.0 378.0 230.0 386.0 184.0" fill="none" stroke="#1b7f3a" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="336.0" cy="120.0" rx="50.0" ry="64.0" fill="#1b7f3a" opacity="0.10" stroke="#1b7f3a" stroke-width="2.6"/>
+<text x="336.0" y="70.0" font-size="9" text-anchor="middle" fill="#1b7f3a">loop (esquema)</text>
+<rect x="18" y="377" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="32" y="386" font-size="8" fill="#374151">RNAP/P (aprox.)</text>
+<rect x="163" y="377" width="10" height="10" rx="2" fill="#1b7f3a"/>
+<text x="177" y="386" font-size="8" fill="#374151">operador/loop</text>
+<rect x="308" y="377" width="10" height="10" rx="2" fill="#6d28d9"/>
+<text x="322" y="386" font-size="8" fill="#374151">represor</text>
+<rect x="453" y="377" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="467" y="386" font-size="8" fill="#374151">TSS/transcripción</text>
+<text x="18" y="398" font-size="8" fill="#6b7280">Horizontal = distancia genómica; vertical arbitraria. No es una simulación 3D.</text>
+<text x="18" y="410" font-size="8" fill="#6b7280">O1 verificado; O2/O3 y promotor aproximados; no se calcula la longitud física del loop.</text>
+</svg></div></div>
+<details><summary>Fuentes y límites</summary><p>Caso sintético generado por view2d.demo_case()<br/>Estados y límites de dna_topology/dna_architectural/dna_loop</p><p>No se afirma loop demostrado, unión de NAPs ni medición de supercoiling. Un <code>candidate</code> es una hipótesis con un criterio declarado.</p></details>
+</section>
+<section id="case-1">
+<h2>Caso documentado LacI O1/O2/O3</h2>
+<p class="caption">O1 tiene coordenada verificada; O2/O3 no están localizados en este repositorio. No se inventan.</p>
+<h3>Detalle lineal por capas</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="system-ui, sans-serif" role="img" aria-label="Caso documentado LacI O1/O2/O3">
+<title>Caso documentado LacI O1/O2/O3</title>
+<desc>Esquema 2D por capas. No es un modelo físico de bending o twisting; presencia no es unión; loop candidato no es loop demostrado.</desc>
+<rect x="0" y="0" width="1200" height="620" fill="#ffffff"/>
+<text x="18" y="26" font-size="17" font-weight="700" fill="#1f2937">Caso documentado LacI O1/O2/O3</text>
+<text x="18" y="45" font-size="11" fill="#6b7280">NC_000913.3 · ecoli_k12 · ventana 366,150–366,550 pb</text>
+<line x1="170" y1="78" x2="1176" y2="78" stroke="#9ca3af" stroke-width="1"/>
+<line x1="170.0" y1="78" x2="170.0" y2="84" stroke="#9ca3af"/>
+<text x="170.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,150</text>
+<line x1="295.8" y1="78" x2="295.8" y2="84" stroke="#9ca3af"/>
+<text x="295.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,200</text>
+<line x1="421.5" y1="78" x2="421.5" y2="84" stroke="#9ca3af"/>
+<text x="421.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,250</text>
+<line x1="547.2" y1="78" x2="547.2" y2="84" stroke="#9ca3af"/>
+<text x="547.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,300</text>
+<line x1="673.0" y1="78" x2="673.0" y2="84" stroke="#9ca3af"/>
+<text x="673.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,350</text>
+<line x1="798.8" y1="78" x2="798.8" y2="84" stroke="#9ca3af"/>
+<text x="798.8" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,400</text>
+<line x1="924.5" y1="78" x2="924.5" y2="84" stroke="#9ca3af"/>
+<text x="924.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,450</text>
+<line x1="1050.2" y1="78" x2="1050.2" y2="84" stroke="#9ca3af"/>
+<text x="1050.2" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,500</text>
+<line x1="1176.0" y1="78" x2="1176.0" y2="84" stroke="#9ca3af"/>
+<text x="1176.0" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,550</text>
+<rect x="421.5" y="90" width="503.0" height="4" fill="#c7d2fe"/>
+<text x="14" y="122" font-size="11" font-weight="600" fill="#374151">Genes</text>
+<rect x="559.8" y="111" width="238.9" height="14" fill="#b07a3a" rx="2"/>
+<text x="559.8" y="106" font-size="9" fill="#374151">lacZ</text>
+<text x="14" y="174" font-size="11" font-weight="600" fill="#374151">Arquitectura</text>
+<rect x="421.5" y="162" width="503.0" height="16" fill="#8a8f98" opacity="0.22" rx="3"/>
+<text x="425.5" y="174" font-size="10" fill="#8a8f98">not_checked · proxy de secuencia</text>
+<text x="170" y="194" font-size="9" fill="#4b5563">curvature_proxy=NA · bendability_proxy=NA · thresholds=—</text>
+<text x="14" y="220" font-size="11" font-weight="600" fill="#374151">NAPs</text>
+<text x="170" y="220" font-size="10" fill="#8a8f98">sin datos de NAPs</text>
+<text x="14" y="236" font-size="11" font-weight="600" fill="#374151">Torsión</text>
+<path d="M 673.0 225.0 L 680.0 232.0 L 673.0 239.0 L 666.0 232.0 Z" fill="#8a8f98" stroke="#ffffff" stroke-width="1"/>
+<text x="685.0" y="236" font-size="9" fill="#8a8f98">sin medición</text>
+<text x="14" y="270" font-size="11" font-weight="600" fill="#374151">Ocupación</text>
+<text x="170" y="270" font-size="10" fill="#8a8f98">sin datos</text>
+<text x="14" y="474" font-size="11" font-weight="600" fill="#374151">Loops</text>
+<text x="170" y="474" font-size="10" fill="#8a8f98">sin pares evaluados o sitios insuficientes</text>
+<text x="170" y="496" font-size="9" fill="#b7791f">No localizados: lacO2 (coordenada no verificada), lacO3 (coordenada no verificada)</text>
+<line x1="170" y1="536" x2="421.5" y2="536" stroke="#374151" stroke-width="2"/>
+<line x1="170" y1="531" x2="170" y2="541" stroke="#374151" stroke-width="2"/>
+<line x1="421.5" y1="531" x2="421.5" y2="541" stroke="#374151" stroke-width="2"/>
+<text x="295.8" y="528" font-size="9" text-anchor="middle" fill="#374151">100 pb · escala lineal</text>
+<rect x="18" y="555" width="12" height="12" fill="#1b7f3a" rx="2"/>
+<text x="35" y="565" font-size="10" fill="#374151">candidate</text>
+<rect x="148" y="555" width="12" height="12" fill="#b7791f" rx="2"/>
+<text x="165" y="565" font-size="10" fill="#374151">no_evidence</text>
+<rect x="278" y="555" width="12" height="12" fill="#8a8f98" rx="2"/>
+<text x="295" y="565" font-size="10" fill="#374151">not_checked</text>
+<text x="18" y="587" font-size="9" fill="#6b7280">Esquema 2D: no es bending/twisting físico; los arcos son distancia genómica, no una trayectoria 3D. Presencia ≠ unión. Loop candidato ≠ loop demostrado. claim_level=geometry_only; azul = loop documentado en literatura.</text>
+<text x="18" y="603" font-size="8" fill="#9ca3af">O1 tiene coordenada verificada; O2/O3 no están localizados en este repositorio. No se inventan.</text>
+</svg>
+<div class="grid">
+<div><h3>Vista circular general</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" font-family="system-ui, sans-serif" role="img" aria-label="Caso documentado LacI O1/O2/O3 · vista circular">
+<title>Caso documentado LacI O1/O2/O3 · vista circular general</title>
+<desc>Mapa circular del contig. No es un cromosoma físico doblado ni una simulación de supercoiling; la posición angular es genómica.</desc>
+<rect width="560" height="560" fill="#ffffff"/>
+<text x="18" y="26" font-size="15" font-weight="700" fill="#1f2937">Caso documentado LacI O1/O2/O3 · vista circular</text>
+<text x="18" y="44" font-size="10" fill="#6b7280">NC_000913.3 · 4,641,652 pb · mapa genómico, no simulación física</text>
+<circle cx="280.0" cy="280.0" r="168.0" fill="none" stroke="#d1d5db" stroke-width="14"/>
+<line x1="280.0" y1="121.0" x2="280.0" y2="103.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="88.0" font-size="9" text-anchor="middle" fill="#6b7280">0</text>
+<line x1="439.0" y1="280.0" x2="457.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="472.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">1,160,413</text>
+<line x1="280.0" y1="439.0" x2="280.0" y2="457.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="472.0" font-size="9" text-anchor="middle" fill="#6b7280">2,320,826</text>
+<line x1="121.0" y1="280.0" x2="103.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="88.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">3,481,239</text>
+<path d="M 359.9 132.2 A 168.0 168.0 0 0 1 360.0 132.2" fill="none" stroke="#8a8f98" stroke-width="14"/>
+<path d="M 359.9 122.2 L 367.9 132.2 L 359.9 142.2 L 351.9 132.2 Z" fill="#8a8f98"/>
+<text x="373.9" y="136.2" font-size="9" fill="#8a8f98">región 366,250–366,450</text>
+<path d="M 388.5 72.5 L 395.5 79.5 L 388.5 86.5 L 381.5 79.5 Z" fill="#8a8f98" stroke="#ffffff" stroke-width="1"/>
+<text x="399.5" y="83.5" font-size="9" fill="#8a8f98">torsión no medida</text>
+<text x="280.0" y="272.0" font-size="12" font-weight="700" text-anchor="middle" fill="#374151">lacZYA</text>
+<text x="280.0" y="290.0" font-size="9" text-anchor="middle" fill="#8a8f98">arquitectura=not_checked</text>
+<text x="280.0" y="306.0" font-size="8" text-anchor="middle" fill="#6b7280">mapa circular; no simulación</text>
+<rect x="18" y="514" width="11" height="11" fill="#1b7f3a" rx="2"/>
+<text x="33" y="524" font-size="9" fill="#374151">candidate</text>
+<rect x="138" y="514" width="11" height="11" fill="#b7791f" rx="2"/>
+<text x="153" y="524" font-size="9" fill="#374151">no_evidence</text>
+<rect x="258" y="514" width="11" height="11" fill="#8a8f98" rx="2"/>
+<text x="273" y="524" font-size="9" fill="#374151">not_checked</text>
+<text x="18" y="546" font-size="8" fill="#6b7280">Posición angular = coordenada genómica. No es un cromosoma doblado ni una trayectoria 3D.</text>
+</svg>
+</div>
+<div><h3>Esquema de torsión</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="system-ui, sans-serif" role="img" aria-label="Esquema de torsión">
+<title>Esquema de torsión</title>
+<desc>Loop superenrollado esquemático. No es una simulación física ni una trayectoria 3D calculada.</desc>
+<rect width="560" height="300" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Esquema de torsión (plectonema)</text>
+<text x="18" y="42" font-size="10" fill="#6b7280">Ilustración de un loop superenrollado; no es una simulación.</text>
+<path d="M 459.2 144.0 L 460.5 145.7 L 461.6 147.5 L 462.6 149.4 L 463.3 151.2 L 463.8 153.2 L 464.0 155.1 L 463.9 157.0 L 463.5 158.9 L 462.8 160.8 L 461.7 162.7 L 460.3 164.4 L 458.6 166.1 L 456.6 167.6 L 454.3 169.1 L 451.8 170.4 L 449.1 171.7 L 446.2 172.8 L 443.2 173.8 L 440.1 174.8 L 437.0 175.6 L 433.8 176.5 L 430.7 177.3 L 427.6 178.1 L 424.6 178.9 L 421.6 179.7 L 418.8 180.7 L 416.1 181.7 L 413.5 182.8 L 411.0 184.1 L 408.5 185.5 L 406.2 187.0 L 403.9 188.6 L 401.6 190.4 L 399.3 192.3 L 397.0 194.3 L 394.6 196.3 L 392.1 198.4 L 389.5 200.5 L 386.8 202.6 L 383.9 204.7 L 380.9 206.6 L 377.6 208.4 L 374.2 210.1 L 370.7 211.6 L 366.9 212.9 L 363.0 213.9 L 358.9 214.7 L 354.6 215.3 L 350.3 215.6 L 345.9 215.6 L 341.4 215.4 L 336.8 215.0 L 332.3 214.5 L 327.7 213.7 L 323.1 212.9 L 318.6 212.0 L 314.1 211.0 L 309.7 210.0 L 305.3 209.1 L 301.0 208.2 L 296.7 207.5 L 292.5 206.8 L 288.3 206.4 L 284.1 206.1 L 280.0 206.0 L 275.9 206.1 L 271.7 206.4 L 267.5 206.8 L 263.3 207.5 L 259.0 208.2 L 254.7 209.1 L 250.3 210.0 L 245.9 211.0 L 241.4 212.0 L 236.9 212.9 L 232.3 213.7 L 227.7 214.5 L 223.2 215.0 L 218.6 215.4 L 214.1 215.6 L 209.7 215.6 L 205.4 215.3 L 201.1 214.7 L 197.0 213.9 L 193.1 212.9 L 189.3 211.6 L 185.8 210.1 L 182.4 208.4 L 179.1 206.6 L 176.1 204.7 L 173.2 202.6 L 170.5 200.5 L 167.9 198.4 L 165.4 196.3 L 163.0 194.3 L 160.7 192.3 L 158.4 190.4 L 156.1 188.6 L 153.8 187.0 L 151.5 185.5 L 149.0 184.1 L 146.5 182.8 L 143.9 181.7 L 141.2 180.7 L 138.4 179.7 L 135.4 178.9 L 132.4 178.1 L 129.3 177.3 L 126.2 176.5 L 123.0 175.6 L 119.9 174.8 L 116.8 173.8 L 113.8 172.8 L 110.9 171.7 L 108.2 170.4 L 105.7 169.1 L 103.4 167.6 L 101.4 166.1 L 99.7 164.4 L 98.3 162.7 L 97.2 160.8 L 96.5 158.9 L 96.1 157.0 L 96.0 155.1 L 96.2 153.2 L 96.7 151.2 L 97.4 149.4 L 98.4 147.5 L 99.5 145.7 L 100.8 144.0 L 102.2 142.3 L 103.7 140.7 L 105.1 139.2 L 106.6 137.7 L 108.1 136.3 L 109.4 134.9 L 110.7 133.5 L 111.8 132.1 L 112.8 130.6 L 113.7 129.1 L 114.5 127.6 L 115.2 126.0 L 115.7 124.4 L 116.2 122.6 L 116.7 120.8 L 117.2 118.9 L 117.6 116.9 L 118.2 114.8 L 118.8 112.7 L 119.6 110.6 L 120.6 108.4 L 121.8 106.3 L 123.1 104.2 L 124.8 102.2 L 126.7 100.2 L 128.9 98.4 L 131.3 96.7 L 134.0 95.2 L 137.0 93.8 L 140.3 92.6 L 143.7 91.6 L 147.4 90.8 L 151.2 90.2 L 155.2 89.8 L 159.3 89.5 L 163.5 89.3 L 167.7 89.3 L 171.9 89.3 L 176.1 89.4 L 180.3 89.5 L 184.5 89.5 L 188.5 89.5 L 192.5 89.4 L 196.5 89.2 L 200.3 88.9 L 204.1 88.4 L 207.8 87.7 L 211.5 86.9 L 215.2 85.9 L 218.8 84.7 L 222.4 83.4 L 226.1 81.9 L 229.8 80.3 L 233.5 78.7 L 237.3 77.0 L 241.2 75.3 L 245.2 73.6 L 249.3 72.0 L 253.5 70.6 L 257.8 69.2 L 262.1 68.1 L 266.5 67.2 L 271.0 66.5 L 275.5 66.1 L 280.0 66.0 L 284.5 66.1 L 289.0 66.5 L 293.5 67.2 L 297.9 68.1 L 302.2 69.2 L 306.5 70.6 L 310.7 72.0 L 314.8 73.6 L 318.8 75.3 L 322.7 77.0 L 326.5 78.7 L 330.2 80.3 L 333.9 81.9 L 337.6 83.4 L 341.2 84.7 L 344.8 85.9 L 348.5 86.9 L 352.2 87.7 L 355.9 88.4 L 359.7 88.9 L 363.5 89.2 L 367.5 89.4 L 371.5 89.5 L 375.5 89.5 L 379.7 89.5 L 383.9 89.4 L 388.1 89.3 L 392.3 89.3 L 396.5 89.3 L 400.7 89.5 L 404.8 89.8 L 408.8 90.2 L 412.6 90.8 L 416.3 91.6 L 419.7 92.6 L 423.0 93.8 L 426.0 95.2 L 428.7 96.7 L 431.1 98.4 L 433.3 100.2 L 435.2 102.2 L 436.9 104.2 L 438.2 106.3 L 439.4 108.4 L 440.4 110.6 L 441.2 112.7 L 441.8 114.8 L 442.4 116.9 L 442.8 118.9 L 443.3 120.8 L 443.8 122.6 L 444.3 124.4 L 444.8 126.0 L 445.5 127.6 L 446.3 129.1 L 447.2 130.6 L 448.2 132.1 L 449.3 133.5 L 450.6 134.9 L 451.9 136.3 L 453.4 137.7 L 454.9 139.2 L 456.3 140.7 L 457.8 142.3 L 459.2 144.0" fill="none" stroke="#8a8f98" stroke-width="2.2"/>
+<path d="M 459.2 144.0 L 457.8 145.7 L 456.3 147.3 L 454.9 148.8 L 453.4 150.3 L 451.9 151.7 L 450.6 153.1 L 449.3 154.5 L 448.2 155.9 L 447.2 157.4 L 446.3 158.9 L 445.5 160.4 L 444.8 162.0 L 444.3 163.6 L 443.8 165.4 L 443.3 167.2 L 442.8 169.1 L 442.4 171.1 L 441.8 173.2 L 441.2 175.3 L 440.4 177.4 L 439.4 179.6 L 438.2 181.7 L 436.9 183.8 L 435.2 185.8 L 433.3 187.8 L 431.1 189.6 L 428.7 191.3 L 426.0 192.8 L 423.0 194.2 L 419.7 195.4 L 416.3 196.4 L 412.6 197.2 L 408.8 197.8 L 404.8 198.2 L 400.7 198.5 L 396.5 198.7 L 392.3 198.7 L 388.1 198.7 L 383.9 198.6 L 379.7 198.5 L 375.5 198.5 L 371.5 198.5 L 367.5 198.6 L 363.5 198.8 L 359.7 199.1 L 355.9 199.6 L 352.2 200.3 L 348.5 201.1 L 344.8 202.1 L 341.2 203.3 L 337.6 204.6 L 333.9 206.1 L 330.2 207.7 L 326.5 209.3 L 322.7 211.0 L 318.8 212.7 L 314.8 214.4 L 310.7 216.0 L 306.5 217.4 L 302.2 218.8 L 297.9 219.9 L 293.5 220.8 L 289.0 221.5 L 284.5 221.9 L 280.0 222.0 L 275.5 221.9 L 271.0 221.5 L 266.5 220.8 L 262.1 219.9 L 257.8 218.8 L 253.5 217.4 L 249.3 216.0 L 245.2 214.4 L 241.2 212.7 L 237.3 211.0 L 233.5 209.3 L 229.8 207.7 L 226.1 206.1 L 222.4 204.6 L 218.8 203.3 L 215.2 202.1 L 211.5 201.1 L 207.8 200.3 L 204.1 199.6 L 200.3 199.1 L 196.5 198.8 L 192.5 198.6 L 188.5 198.5 L 184.5 198.5 L 180.3 198.5 L 176.1 198.6 L 171.9 198.7 L 167.7 198.7 L 163.5 198.7 L 159.3 198.5 L 155.2 198.2 L 151.2 197.8 L 147.4 197.2 L 143.7 196.4 L 140.3 195.4 L 137.0 194.2 L 134.0 192.8 L 131.3 191.3 L 128.9 189.6 L 126.7 187.8 L 124.8 185.8 L 123.1 183.8 L 121.8 181.7 L 120.6 179.6 L 119.6 177.4 L 118.8 175.3 L 118.2 173.2 L 117.6 171.1 L 117.2 169.1 L 116.7 167.2 L 116.2 165.4 L 115.7 163.6 L 115.2 162.0 L 114.5 160.4 L 113.7 158.9 L 112.8 157.4 L 111.8 155.9 L 110.7 154.5 L 109.4 153.1 L 108.1 151.7 L 106.6 150.3 L 105.1 148.8 L 103.7 147.3 L 102.2 145.7 L 100.8 144.0 L 99.5 142.3 L 98.4 140.5 L 97.4 138.6 L 96.7 136.8 L 96.2 134.8 L 96.0 132.9 L 96.1 131.0 L 96.5 129.1 L 97.2 127.2 L 98.3 125.3 L 99.7 123.6 L 101.4 121.9 L 103.4 120.4 L 105.7 118.9 L 108.2 117.6 L 110.9 116.3 L 113.8 115.2 L 116.8 114.2 L 119.9 113.2 L 123.0 112.4 L 126.2 111.5 L 129.3 110.7 L 132.4 109.9 L 135.4 109.1 L 138.4 108.3 L 141.2 107.3 L 143.9 106.3 L 146.5 105.2 L 149.0 103.9 L 151.5 102.5 L 153.8 101.0 L 156.1 99.4 L 158.4 97.6 L 160.7 95.7 L 163.0 93.7 L 165.4 91.7 L 167.9 89.6 L 170.5 87.5 L 173.2 85.4 L 176.1 83.3 L 179.1 81.4 L 182.4 79.6 L 185.8 77.9 L 189.3 76.4 L 193.1 75.1 L 197.0 74.1 L 201.1 73.3 L 205.4 72.7 L 209.7 72.4 L 214.1 72.4 L 218.6 72.6 L 223.2 73.0 L 227.7 73.5 L 232.3 74.3 L 236.9 75.1 L 241.4 76.0 L 245.9 77.0 L 250.3 78.0 L 254.7 78.9 L 259.0 79.8 L 263.3 80.5 L 267.5 81.2 L 271.7 81.6 L 275.9 81.9 L 280.0 82.0 L 284.1 81.9 L 288.3 81.6 L 292.5 81.2 L 296.7 80.5 L 301.0 79.8 L 305.3 78.9 L 309.7 78.0 L 314.1 77.0 L 318.6 76.0 L 323.1 75.1 L 327.7 74.3 L 332.3 73.5 L 336.8 73.0 L 341.4 72.6 L 345.9 72.4 L 350.3 72.4 L 354.6 72.7 L 358.9 73.3 L 363.0 74.1 L 366.9 75.1 L 370.7 76.4 L 374.2 77.9 L 377.6 79.6 L 380.9 81.4 L 383.9 83.3 L 386.8 85.4 L 389.5 87.5 L 392.1 89.6 L 394.6 91.7 L 397.0 93.7 L 399.3 95.7 L 401.6 97.6 L 403.9 99.4 L 406.2 101.0 L 408.5 102.5 L 411.0 103.9 L 413.5 105.2 L 416.1 106.3 L 418.8 107.3 L 421.6 108.3 L 424.6 109.1 L 427.6 109.9 L 430.7 110.7 L 433.8 111.5 L 437.0 112.4 L 440.1 113.2 L 443.2 114.2 L 446.2 115.2 L 449.1 116.3 L 451.8 117.6 L 454.3 118.9 L 456.6 120.4 L 458.6 121.9 L 460.3 123.6 L 461.7 125.3 L 462.8 127.2 L 463.5 129.1 L 463.9 131.0 L 464.0 132.9 L 463.8 134.8 L 463.3 136.8 L 462.6 138.6 L 461.6 140.5 L 460.5 142.3 L 459.2 144.0" fill="none" stroke="#8a8f98" stroke-width="2.2"/>
+<line x1="459.2" y1="144.0" x2="459.2" y2="144.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="458.6" y1="166.1" x2="444.8" y2="162.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="424.6" y1="178.9" x2="435.2" y2="185.8" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="394.6" y1="196.3" x2="396.5" y2="198.7" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="354.6" y1="215.3" x2="348.5" y2="201.1" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="301.0" y1="208.2" x2="302.2" y2="218.8" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="250.3" y1="210.0" x2="249.3" y2="216.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="197.0" y1="213.9" x2="204.1" y2="199.6" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="160.7" y1="192.3" x2="155.2" y2="198.2" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="129.3" y1="177.3" x2="121.8" y2="181.7" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="98.3" y1="162.7" x2="113.7" y2="158.9" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="103.7" y1="140.7" x2="98.4" y2="140.5" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="116.2" y1="122.6" x2="105.7" y2="118.9" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="128.9" y1="98.4" x2="141.2" y2="107.3" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="171.9" y1="89.3" x2="170.5" y2="87.5" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="218.8" y1="84.7" x2="214.1" y2="72.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="266.5" y1="67.2" x2="267.5" y2="81.2" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="318.8" y1="75.3" x2="318.6" y2="76.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="363.5" y1="89.2" x2="370.7" y2="76.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="412.6" y1="90.8" x2="403.9" y2="99.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="440.4" y1="110.6" x2="437.0" y2="112.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="448.2" y1="132.1" x2="463.5" y2="129.1" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<text x="18" y="256" font-size="11" fill="#8a8f98">Estado: not_checked · torsión no medida</text>
+<text x="18" y="276" font-size="9" fill="#6b7280">Para mecánica real: oxDNA/cgDNA/3SPN2. Para 3D desde Hi-C: Pastis/TADbit/3D-DNA + NGL/Mol*.</text>
+</svg>
+</div>
+</div>
+
+<details><summary>Fuentes y límites</summary><p>modules/dna_loop/case_laci.json<br/>docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL)</p><p>No se afirma loop demostrado, unión de NAPs ni medición de supercoiling. Un <code>candidate</code> es una hipótesis con un criterio declarado.</p></details>
+</section>
+<section id="case-2">
+<h2>LacI O1–O2/O1–O3: loop documentado</h2>
+<p class="caption">O1 verificado; O2/O3 derivados de offsets documentados (O1–O2 ~401 pb; O1–O3 ~92 pb). La geometría simple da no_evidence; el loop es evidencia de literatura, no del modelo geométrico.</p>
+<h3>Detalle lineal por capas</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="system-ui, sans-serif" role="img" aria-label="LacI O1–O2/O1–O3: loop documentado">
+<title>LacI O1–O2/O1–O3: loop documentado</title>
+<desc>Esquema 2D por capas. No es un modelo físico de bending o twisting; presencia no es unión; loop candidato no es loop demostrado.</desc>
+<rect x="0" y="0" width="1200" height="620" fill="#ffffff"/>
+<text x="18" y="26" font-size="17" font-weight="700" fill="#1f2937">LacI O1–O2/O1–O3: loop documentado</text>
+<text x="18" y="45" font-size="11" fill="#6b7280">NC_000913.3 · ecoli_k12 · ventana 365,800–366,550 pb</text>
+<line x1="170" y1="78" x2="1176" y2="78" stroke="#9ca3af" stroke-width="1"/>
+<line x1="237.1" y1="78" x2="237.1" y2="84" stroke="#9ca3af"/>
+<text x="237.1" y="72" font-size="9" text-anchor="middle" fill="#6b7280">365,850</text>
+<line x1="337.7" y1="78" x2="337.7" y2="84" stroke="#9ca3af"/>
+<text x="337.7" y="72" font-size="9" text-anchor="middle" fill="#6b7280">365,925</text>
+<line x1="438.3" y1="78" x2="438.3" y2="84" stroke="#9ca3af"/>
+<text x="438.3" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,000</text>
+<line x1="538.9" y1="78" x2="538.9" y2="84" stroke="#9ca3af"/>
+<text x="538.9" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,075</text>
+<line x1="639.5" y1="78" x2="639.5" y2="84" stroke="#9ca3af"/>
+<text x="639.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,150</text>
+<line x1="740.1" y1="78" x2="740.1" y2="84" stroke="#9ca3af"/>
+<text x="740.1" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,225</text>
+<line x1="840.7" y1="78" x2="840.7" y2="84" stroke="#9ca3af"/>
+<text x="840.7" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,300</text>
+<line x1="941.3" y1="78" x2="941.3" y2="84" stroke="#9ca3af"/>
+<text x="941.3" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,375</text>
+<line x1="1041.9" y1="78" x2="1041.9" y2="84" stroke="#9ca3af"/>
+<text x="1041.9" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,450</text>
+<line x1="1142.5" y1="78" x2="1142.5" y2="84" stroke="#9ca3af"/>
+<text x="1142.5" y="72" font-size="9" text-anchor="middle" fill="#6b7280">366,525</text>
+<rect x="773.6" y="90" width="268.3" height="4" fill="#c7d2fe"/>
+<rect x="886.3" y="96" width="80.5" height="12" rx="3" fill="#86efac" opacity="0.55" stroke="#15803d"/>
+<text x="886.3" y="91" font-size="9" fill="#166534">RNAP / P_lac (aprox.)</text>
+<line x1="899.7" y1="94" x2="899.7" y2="112" stroke="#dc2626" stroke-dasharray="3,2"/>
+<text x="902.7" y="108" font-size="8" fill="#dc2626">TSS</text>
+<text x="14" y="122" font-size="11" font-weight="600" fill="#374151">Genes</text>
+<rect x="-5934.4" y="111" width="6781.8" height="14" fill="#b07a3a" rx="2"/>
+<text x="-5934.4" y="106" font-size="9" fill="#374151">lacZ</text>
+<rect x="1012.4" y="111" width="2671.9" height="14" fill="#b07a3a" rx="2"/>
+<text x="1012.4" y="106" font-size="9" fill="#374151">lacI</text>
+<text x="14" y="174" font-size="11" font-weight="600" fill="#374151">Arquitectura</text>
+<rect x="773.6" y="162" width="268.3" height="16" fill="#8a8f98" opacity="0.22" rx="3"/>
+<text x="777.6" y="174" font-size="10" fill="#8a8f98">not_checked · proxy de secuencia</text>
+<text x="170" y="194" font-size="9" fill="#4b5563">curvature_proxy=NA · bendability_proxy=NA · thresholds=—</text>
+<text x="14" y="220" font-size="11" font-weight="600" fill="#374151">NAPs</text>
+<text x="170" y="220" font-size="10" fill="#8a8f98">sin datos de NAPs</text>
+<text x="14" y="236" font-size="11" font-weight="600" fill="#374151">Torsión</text>
+<path d="M 907.7 225.0 L 914.7 232.0 L 907.7 239.0 L 900.7 232.0 Z" fill="#8a8f98" stroke="#ffffff" stroke-width="1"/>
+<text x="919.7" y="236" font-size="9" fill="#8a8f98">sin medición</text>
+<text x="14" y="270" font-size="11" font-weight="600" fill="#374151">Ocupación</text>
+<text x="170" y="270" font-size="10" fill="#8a8f98">sin datos</text>
+<text x="14" y="474" font-size="11" font-weight="600" fill="#374151">Loops</text>
+<path d="M 884.9 470 Q 616.0 410.0 347.1 470" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="884.9" cy="470" r="3" fill="#1d4ed8"/>
+<circle cx="347.1" cy="470" r="3" fill="#1d4ed8"/>
+<text x="884.9" y="484" font-size="9" fill="#1d4ed8" text-anchor="middle">lacO1</text>
+<text x="347.1" y="484" font-size="9" fill="#1d4ed8" text-anchor="middle">lacO2</text>
+<text x="616.0" y="422.0" font-size="9" text-anchor="middle" fill="#1d4ed8">lacO1–lacO2: no_evidence · 401.0 pb · 68.6° · literatura</text>
+<path d="M 884.9 470 Q 946.6 388.0 1008.3 470" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="884.9" cy="470" r="3" fill="#1d4ed8"/>
+<circle cx="1008.3" cy="470" r="3" fill="#1d4ed8"/>
+<text x="884.9" y="484" font-size="9" fill="#1d4ed8" text-anchor="middle">lacO1</text>
+<text x="1008.3" y="484" font-size="9" fill="#1d4ed8" text-anchor="middle">lacO3</text>
+<text x="946.6" y="400.0" font-size="9" text-anchor="middle" fill="#1d4ed8">lacO1–lacO3: no_evidence · 92.0 pb · 274.3° · literatura</text>
+<line x1="170" y1="536" x2="438.3" y2="536" stroke="#374151" stroke-width="2"/>
+<line x1="170" y1="531" x2="170" y2="541" stroke="#374151" stroke-width="2"/>
+<line x1="438.3" y1="531" x2="438.3" y2="541" stroke="#374151" stroke-width="2"/>
+<text x="304.1" y="528" font-size="9" text-anchor="middle" fill="#374151">200 pb · escala lineal</text>
+<rect x="18" y="555" width="12" height="12" fill="#1b7f3a" rx="2"/>
+<text x="35" y="565" font-size="10" fill="#374151">candidate</text>
+<rect x="148" y="555" width="12" height="12" fill="#b7791f" rx="2"/>
+<text x="165" y="565" font-size="10" fill="#374151">no_evidence</text>
+<rect x="278" y="555" width="12" height="12" fill="#8a8f98" rx="2"/>
+<text x="295" y="565" font-size="10" fill="#374151">not_checked</text>
+<text x="18" y="587" font-size="9" fill="#6b7280">Esquema 2D: no es bending/twisting físico; los arcos son distancia genómica, no una trayectoria 3D. Presencia ≠ unión. Loop candidato ≠ loop demostrado. claim_level=geometry_only; azul = loop documentado en literatura.</text>
+<text x="18" y="603" font-size="8" fill="#9ca3af">O1 verificado; O2/O3 derivados de offsets documentados (O1–O2 ~401 pb; O1–O3 ~92 pb). La geometría simple da no_evidence; el loop es evidencia de literatura, no del modelo geométrico.</text>
+</svg>
+<div class="grid">
+<div><h3>Vista circular general</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" font-family="system-ui, sans-serif" role="img" aria-label="LacI O1–O2/O1–O3: loop documentado · vista circular">
+<title>LacI O1–O2/O1–O3: loop documentado · vista circular general</title>
+<desc>Mapa circular del contig. No es un cromosoma físico doblado ni una simulación de supercoiling; la posición angular es genómica.</desc>
+<rect width="560" height="560" fill="#ffffff"/>
+<text x="18" y="26" font-size="15" font-weight="700" fill="#1f2937">LacI O1–O2/O1–O3: loop documentado · vista circular</text>
+<text x="18" y="44" font-size="10" fill="#6b7280">NC_000913.3 · 4,641,652 pb · mapa genómico, no simulación física</text>
+<circle cx="280.0" cy="280.0" r="168.0" fill="none" stroke="#d1d5db" stroke-width="14"/>
+<line x1="280.0" y1="121.0" x2="280.0" y2="103.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="88.0" font-size="9" text-anchor="middle" fill="#6b7280">0</text>
+<line x1="439.0" y1="280.0" x2="457.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="472.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">1,160,413</text>
+<line x1="280.0" y1="439.0" x2="280.0" y2="457.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="280.0" y="472.0" font-size="9" text-anchor="middle" fill="#6b7280">2,320,826</text>
+<line x1="121.0" y1="280.0" x2="103.0" y2="280.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="88.0" y="280.0" font-size="9" text-anchor="middle" fill="#6b7280">3,481,239</text>
+<path d="M 359.9 132.2 A 168.0 168.0 0 0 1 360.0 132.2" fill="none" stroke="#8a8f98" stroke-width="14"/>
+<path d="M 359.9 122.2 L 367.9 132.2 L 359.9 142.2 L 351.9 132.2 Z" fill="#8a8f98"/>
+<text x="373.9" y="136.2" font-size="9" fill="#8a8f98">región 366,250–366,450</text>
+<path d="M 388.5 72.5 L 395.5 79.5 L 388.5 86.5 L 381.5 79.5 Z" fill="#8a8f98" stroke="#ffffff" stroke-width="1"/>
+<text x="399.5" y="83.5" font-size="9" fill="#8a8f98">torsión no medida</text>
+<path d="M 348.7 152.9 Q 304.7 234.2 348.7 152.9" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="348.7" cy="152.9" r="3" fill="#1d4ed8"/>
+<circle cx="348.7" cy="152.9" r="3" fill="#1d4ed8"/>
+<path d="M 348.7 152.9 Q 304.8 234.3 348.8 152.9" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="348.7" cy="152.9" r="3" fill="#1d4ed8"/>
+<circle cx="348.8" cy="152.9" r="3" fill="#1d4ed8"/>
+<text x="280.0" y="272.0" font-size="12" font-weight="700" text-anchor="middle" fill="#374151">lacZYA</text>
+<text x="280.0" y="290.0" font-size="9" text-anchor="middle" fill="#8a8f98">arquitectura=not_checked</text>
+<text x="280.0" y="306.0" font-size="8" text-anchor="middle" fill="#6b7280">mapa circular; no simulación</text>
+<rect x="18" y="514" width="11" height="11" fill="#1b7f3a" rx="2"/>
+<text x="33" y="524" font-size="9" fill="#374151">candidate</text>
+<rect x="138" y="514" width="11" height="11" fill="#b7791f" rx="2"/>
+<text x="153" y="524" font-size="9" fill="#374151">no_evidence</text>
+<rect x="258" y="514" width="11" height="11" fill="#8a8f98" rx="2"/>
+<text x="273" y="524" font-size="9" fill="#374151">not_checked</text>
+<text x="18" y="546" font-size="8" fill="#6b7280">Posición angular = coordenada genómica. No es un cromosoma doblado ni una trayectoria 3D.</text>
+</svg>
+</div>
+<div><h3>Esquema de torsión</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="system-ui, sans-serif" role="img" aria-label="Esquema de torsión">
+<title>Esquema de torsión</title>
+<desc>Loop superenrollado esquemático. No es una simulación física ni una trayectoria 3D calculada.</desc>
+<rect width="560" height="300" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Esquema de torsión (plectonema)</text>
+<text x="18" y="42" font-size="10" fill="#6b7280">Ilustración de un loop superenrollado; no es una simulación.</text>
+<path d="M 459.2 144.0 L 460.5 145.7 L 461.6 147.5 L 462.6 149.4 L 463.3 151.2 L 463.8 153.2 L 464.0 155.1 L 463.9 157.0 L 463.5 158.9 L 462.8 160.8 L 461.7 162.7 L 460.3 164.4 L 458.6 166.1 L 456.6 167.6 L 454.3 169.1 L 451.8 170.4 L 449.1 171.7 L 446.2 172.8 L 443.2 173.8 L 440.1 174.8 L 437.0 175.6 L 433.8 176.5 L 430.7 177.3 L 427.6 178.1 L 424.6 178.9 L 421.6 179.7 L 418.8 180.7 L 416.1 181.7 L 413.5 182.8 L 411.0 184.1 L 408.5 185.5 L 406.2 187.0 L 403.9 188.6 L 401.6 190.4 L 399.3 192.3 L 397.0 194.3 L 394.6 196.3 L 392.1 198.4 L 389.5 200.5 L 386.8 202.6 L 383.9 204.7 L 380.9 206.6 L 377.6 208.4 L 374.2 210.1 L 370.7 211.6 L 366.9 212.9 L 363.0 213.9 L 358.9 214.7 L 354.6 215.3 L 350.3 215.6 L 345.9 215.6 L 341.4 215.4 L 336.8 215.0 L 332.3 214.5 L 327.7 213.7 L 323.1 212.9 L 318.6 212.0 L 314.1 211.0 L 309.7 210.0 L 305.3 209.1 L 301.0 208.2 L 296.7 207.5 L 292.5 206.8 L 288.3 206.4 L 284.1 206.1 L 280.0 206.0 L 275.9 206.1 L 271.7 206.4 L 267.5 206.8 L 263.3 207.5 L 259.0 208.2 L 254.7 209.1 L 250.3 210.0 L 245.9 211.0 L 241.4 212.0 L 236.9 212.9 L 232.3 213.7 L 227.7 214.5 L 223.2 215.0 L 218.6 215.4 L 214.1 215.6 L 209.7 215.6 L 205.4 215.3 L 201.1 214.7 L 197.0 213.9 L 193.1 212.9 L 189.3 211.6 L 185.8 210.1 L 182.4 208.4 L 179.1 206.6 L 176.1 204.7 L 173.2 202.6 L 170.5 200.5 L 167.9 198.4 L 165.4 196.3 L 163.0 194.3 L 160.7 192.3 L 158.4 190.4 L 156.1 188.6 L 153.8 187.0 L 151.5 185.5 L 149.0 184.1 L 146.5 182.8 L 143.9 181.7 L 141.2 180.7 L 138.4 179.7 L 135.4 178.9 L 132.4 178.1 L 129.3 177.3 L 126.2 176.5 L 123.0 175.6 L 119.9 174.8 L 116.8 173.8 L 113.8 172.8 L 110.9 171.7 L 108.2 170.4 L 105.7 169.1 L 103.4 167.6 L 101.4 166.1 L 99.7 164.4 L 98.3 162.7 L 97.2 160.8 L 96.5 158.9 L 96.1 157.0 L 96.0 155.1 L 96.2 153.2 L 96.7 151.2 L 97.4 149.4 L 98.4 147.5 L 99.5 145.7 L 100.8 144.0 L 102.2 142.3 L 103.7 140.7 L 105.1 139.2 L 106.6 137.7 L 108.1 136.3 L 109.4 134.9 L 110.7 133.5 L 111.8 132.1 L 112.8 130.6 L 113.7 129.1 L 114.5 127.6 L 115.2 126.0 L 115.7 124.4 L 116.2 122.6 L 116.7 120.8 L 117.2 118.9 L 117.6 116.9 L 118.2 114.8 L 118.8 112.7 L 119.6 110.6 L 120.6 108.4 L 121.8 106.3 L 123.1 104.2 L 124.8 102.2 L 126.7 100.2 L 128.9 98.4 L 131.3 96.7 L 134.0 95.2 L 137.0 93.8 L 140.3 92.6 L 143.7 91.6 L 147.4 90.8 L 151.2 90.2 L 155.2 89.8 L 159.3 89.5 L 163.5 89.3 L 167.7 89.3 L 171.9 89.3 L 176.1 89.4 L 180.3 89.5 L 184.5 89.5 L 188.5 89.5 L 192.5 89.4 L 196.5 89.2 L 200.3 88.9 L 204.1 88.4 L 207.8 87.7 L 211.5 86.9 L 215.2 85.9 L 218.8 84.7 L 222.4 83.4 L 226.1 81.9 L 229.8 80.3 L 233.5 78.7 L 237.3 77.0 L 241.2 75.3 L 245.2 73.6 L 249.3 72.0 L 253.5 70.6 L 257.8 69.2 L 262.1 68.1 L 266.5 67.2 L 271.0 66.5 L 275.5 66.1 L 280.0 66.0 L 284.5 66.1 L 289.0 66.5 L 293.5 67.2 L 297.9 68.1 L 302.2 69.2 L 306.5 70.6 L 310.7 72.0 L 314.8 73.6 L 318.8 75.3 L 322.7 77.0 L 326.5 78.7 L 330.2 80.3 L 333.9 81.9 L 337.6 83.4 L 341.2 84.7 L 344.8 85.9 L 348.5 86.9 L 352.2 87.7 L 355.9 88.4 L 359.7 88.9 L 363.5 89.2 L 367.5 89.4 L 371.5 89.5 L 375.5 89.5 L 379.7 89.5 L 383.9 89.4 L 388.1 89.3 L 392.3 89.3 L 396.5 89.3 L 400.7 89.5 L 404.8 89.8 L 408.8 90.2 L 412.6 90.8 L 416.3 91.6 L 419.7 92.6 L 423.0 93.8 L 426.0 95.2 L 428.7 96.7 L 431.1 98.4 L 433.3 100.2 L 435.2 102.2 L 436.9 104.2 L 438.2 106.3 L 439.4 108.4 L 440.4 110.6 L 441.2 112.7 L 441.8 114.8 L 442.4 116.9 L 442.8 118.9 L 443.3 120.8 L 443.8 122.6 L 444.3 124.4 L 444.8 126.0 L 445.5 127.6 L 446.3 129.1 L 447.2 130.6 L 448.2 132.1 L 449.3 133.5 L 450.6 134.9 L 451.9 136.3 L 453.4 137.7 L 454.9 139.2 L 456.3 140.7 L 457.8 142.3 L 459.2 144.0" fill="none" stroke="#8a8f98" stroke-width="2.2"/>
+<path d="M 459.2 144.0 L 457.8 145.7 L 456.3 147.3 L 454.9 148.8 L 453.4 150.3 L 451.9 151.7 L 450.6 153.1 L 449.3 154.5 L 448.2 155.9 L 447.2 157.4 L 446.3 158.9 L 445.5 160.4 L 444.8 162.0 L 444.3 163.6 L 443.8 165.4 L 443.3 167.2 L 442.8 169.1 L 442.4 171.1 L 441.8 173.2 L 441.2 175.3 L 440.4 177.4 L 439.4 179.6 L 438.2 181.7 L 436.9 183.8 L 435.2 185.8 L 433.3 187.8 L 431.1 189.6 L 428.7 191.3 L 426.0 192.8 L 423.0 194.2 L 419.7 195.4 L 416.3 196.4 L 412.6 197.2 L 408.8 197.8 L 404.8 198.2 L 400.7 198.5 L 396.5 198.7 L 392.3 198.7 L 388.1 198.7 L 383.9 198.6 L 379.7 198.5 L 375.5 198.5 L 371.5 198.5 L 367.5 198.6 L 363.5 198.8 L 359.7 199.1 L 355.9 199.6 L 352.2 200.3 L 348.5 201.1 L 344.8 202.1 L 341.2 203.3 L 337.6 204.6 L 333.9 206.1 L 330.2 207.7 L 326.5 209.3 L 322.7 211.0 L 318.8 212.7 L 314.8 214.4 L 310.7 216.0 L 306.5 217.4 L 302.2 218.8 L 297.9 219.9 L 293.5 220.8 L 289.0 221.5 L 284.5 221.9 L 280.0 222.0 L 275.5 221.9 L 271.0 221.5 L 266.5 220.8 L 262.1 219.9 L 257.8 218.8 L 253.5 217.4 L 249.3 216.0 L 245.2 214.4 L 241.2 212.7 L 237.3 211.0 L 233.5 209.3 L 229.8 207.7 L 226.1 206.1 L 222.4 204.6 L 218.8 203.3 L 215.2 202.1 L 211.5 201.1 L 207.8 200.3 L 204.1 199.6 L 200.3 199.1 L 196.5 198.8 L 192.5 198.6 L 188.5 198.5 L 184.5 198.5 L 180.3 198.5 L 176.1 198.6 L 171.9 198.7 L 167.7 198.7 L 163.5 198.7 L 159.3 198.5 L 155.2 198.2 L 151.2 197.8 L 147.4 197.2 L 143.7 196.4 L 140.3 195.4 L 137.0 194.2 L 134.0 192.8 L 131.3 191.3 L 128.9 189.6 L 126.7 187.8 L 124.8 185.8 L 123.1 183.8 L 121.8 181.7 L 120.6 179.6 L 119.6 177.4 L 118.8 175.3 L 118.2 173.2 L 117.6 171.1 L 117.2 169.1 L 116.7 167.2 L 116.2 165.4 L 115.7 163.6 L 115.2 162.0 L 114.5 160.4 L 113.7 158.9 L 112.8 157.4 L 111.8 155.9 L 110.7 154.5 L 109.4 153.1 L 108.1 151.7 L 106.6 150.3 L 105.1 148.8 L 103.7 147.3 L 102.2 145.7 L 100.8 144.0 L 99.5 142.3 L 98.4 140.5 L 97.4 138.6 L 96.7 136.8 L 96.2 134.8 L 96.0 132.9 L 96.1 131.0 L 96.5 129.1 L 97.2 127.2 L 98.3 125.3 L 99.7 123.6 L 101.4 121.9 L 103.4 120.4 L 105.7 118.9 L 108.2 117.6 L 110.9 116.3 L 113.8 115.2 L 116.8 114.2 L 119.9 113.2 L 123.0 112.4 L 126.2 111.5 L 129.3 110.7 L 132.4 109.9 L 135.4 109.1 L 138.4 108.3 L 141.2 107.3 L 143.9 106.3 L 146.5 105.2 L 149.0 103.9 L 151.5 102.5 L 153.8 101.0 L 156.1 99.4 L 158.4 97.6 L 160.7 95.7 L 163.0 93.7 L 165.4 91.7 L 167.9 89.6 L 170.5 87.5 L 173.2 85.4 L 176.1 83.3 L 179.1 81.4 L 182.4 79.6 L 185.8 77.9 L 189.3 76.4 L 193.1 75.1 L 197.0 74.1 L 201.1 73.3 L 205.4 72.7 L 209.7 72.4 L 214.1 72.4 L 218.6 72.6 L 223.2 73.0 L 227.7 73.5 L 232.3 74.3 L 236.9 75.1 L 241.4 76.0 L 245.9 77.0 L 250.3 78.0 L 254.7 78.9 L 259.0 79.8 L 263.3 80.5 L 267.5 81.2 L 271.7 81.6 L 275.9 81.9 L 280.0 82.0 L 284.1 81.9 L 288.3 81.6 L 292.5 81.2 L 296.7 80.5 L 301.0 79.8 L 305.3 78.9 L 309.7 78.0 L 314.1 77.0 L 318.6 76.0 L 323.1 75.1 L 327.7 74.3 L 332.3 73.5 L 336.8 73.0 L 341.4 72.6 L 345.9 72.4 L 350.3 72.4 L 354.6 72.7 L 358.9 73.3 L 363.0 74.1 L 366.9 75.1 L 370.7 76.4 L 374.2 77.9 L 377.6 79.6 L 380.9 81.4 L 383.9 83.3 L 386.8 85.4 L 389.5 87.5 L 392.1 89.6 L 394.6 91.7 L 397.0 93.7 L 399.3 95.7 L 401.6 97.6 L 403.9 99.4 L 406.2 101.0 L 408.5 102.5 L 411.0 103.9 L 413.5 105.2 L 416.1 106.3 L 418.8 107.3 L 421.6 108.3 L 424.6 109.1 L 427.6 109.9 L 430.7 110.7 L 433.8 111.5 L 437.0 112.4 L 440.1 113.2 L 443.2 114.2 L 446.2 115.2 L 449.1 116.3 L 451.8 117.6 L 454.3 118.9 L 456.6 120.4 L 458.6 121.9 L 460.3 123.6 L 461.7 125.3 L 462.8 127.2 L 463.5 129.1 L 463.9 131.0 L 464.0 132.9 L 463.8 134.8 L 463.3 136.8 L 462.6 138.6 L 461.6 140.5 L 460.5 142.3 L 459.2 144.0" fill="none" stroke="#8a8f98" stroke-width="2.2"/>
+<line x1="459.2" y1="144.0" x2="459.2" y2="144.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="458.6" y1="166.1" x2="444.8" y2="162.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="424.6" y1="178.9" x2="435.2" y2="185.8" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="394.6" y1="196.3" x2="396.5" y2="198.7" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="354.6" y1="215.3" x2="348.5" y2="201.1" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="301.0" y1="208.2" x2="302.2" y2="218.8" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="250.3" y1="210.0" x2="249.3" y2="216.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="197.0" y1="213.9" x2="204.1" y2="199.6" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="160.7" y1="192.3" x2="155.2" y2="198.2" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="129.3" y1="177.3" x2="121.8" y2="181.7" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="98.3" y1="162.7" x2="113.7" y2="158.9" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="103.7" y1="140.7" x2="98.4" y2="140.5" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="116.2" y1="122.6" x2="105.7" y2="118.9" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="128.9" y1="98.4" x2="141.2" y2="107.3" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="171.9" y1="89.3" x2="170.5" y2="87.5" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="218.8" y1="84.7" x2="214.1" y2="72.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="266.5" y1="67.2" x2="267.5" y2="81.2" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="318.8" y1="75.3" x2="318.6" y2="76.0" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="363.5" y1="89.2" x2="370.7" y2="76.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="412.6" y1="90.8" x2="403.9" y2="99.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="440.4" y1="110.6" x2="437.0" y2="112.4" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<line x1="448.2" y1="132.1" x2="463.5" y2="129.1" stroke="#8a8f98" opacity="0.35" stroke-width="1"/>
+<text x="18" y="256" font-size="11" fill="#8a8f98">Estado: not_checked · torsión no medida</text>
+<text x="18" y="276" font-size="9" fill="#6b7280">Para mecánica real: oxDNA/cgDNA/3SPN2. Para 3D desde Hi-C: Pastis/TADbit/3D-DNA + NGL/Mol*.</text>
+</svg>
+</div>
+</div>
+<h3>Sub-ventana de plegado del loop</h3><div class="grid"><div><svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" role="img" aria-label="Sub-ventana regulatoria del loop">
+<title>Sub-ventana regulatoria del loop</title>
+<desc>Esquema de promotor/RNAP, operadores, represor y loop. No es una simulación 3D.</desc>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Sub-ventana: lacO1–lacO2 · interpretación regulatoria</text>
+<text x="18" y="42" font-size="9" fill="#6b7280">lacO1 366323–366343 · lacO2 365922–365942 · 401 pb · 68.6° · no_evidence · literatura</text>
+<line x1="56" y1="270" x2="616" y2="270" stroke="#9ca3af" stroke-width="2"/>
+<rect x="519.4" y="260" width="64.4" height="20" rx="4" fill="#86efac" opacity="0.55" stroke="#15803d" stroke-width="1.2"/>
+<line x1="530.2" y1="234" x2="530.2" y2="286" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+<text x="530.2" y="228" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="530.2" y1="300" x2="460.2" y2="300" stroke="#dc2626" stroke-width="1.2"/>
+<path d="M 460.2 300 l 7 -4 l 0 8 Z" fill="#dc2626"/>
+<text x="495.2" y="314" font-size="8" text-anchor="middle" fill="#dc2626">transcripción</text>
+<rect x="56.0" y="324" width="432.3" height="10" rx="2" fill="#93c5fd" opacity="0.65"/>
+<text x="272.2" y="348" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="508.4" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="518.4" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO1</text>
+<rect x="78.2" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="88.2" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO2</text>
+<path d="M 518.4 270 C 540.4 210.0 225.3 230.0 217.3 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 88.2 270 C 66.2 210.0 381.3 230.0 389.3 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="303.3" cy="120.0" rx="86.0" ry="64.0" fill="#1d4ed8" opacity="0.10" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="303.3" y="70.0" font-size="9" text-anchor="middle" fill="#1d4ed8">loop (esquema)</text>
+<rect x="503.4" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<rect x="73.2" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<text x="303.3" y="158.0" font-size="8" text-anchor="middle" fill="#6d28d9">LacI (represor)</text>
+<path d="M 518.4 228.0 Q 303.3 200.0 551.6 258.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="535.0" y="206" font-size="8" text-anchor="middle" fill="#dc2626">bloquea RNAP (esquema)</text>
+<text x="551.6" y="274" font-size="8" text-anchor="middle" fill="#14532d">RNAP/P</text>
+<rect x="18" y="377" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="32" y="386" font-size="8" fill="#374151">RNAP/P (aprox.)</text>
+<rect x="163" y="377" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="177" y="386" font-size="8" fill="#374151">operador/loop</text>
+<rect x="308" y="377" width="10" height="10" rx="2" fill="#6d28d9"/>
+<text x="322" y="386" font-size="8" fill="#374151">represor</text>
+<rect x="453" y="377" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="467" y="386" font-size="8" fill="#374151">TSS/transcripción</text>
+<text x="18" y="398" font-size="8" fill="#6b7280">Horizontal = distancia genómica; vertical arbitraria. No es una simulación 3D.</text>
+<text x="18" y="410" font-size="8" fill="#6b7280">O1 verificado; O2/O3 y promotor aproximados; no se calcula la longitud física del loop.</text>
+</svg></div><div><svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" role="img" aria-label="Sub-ventana regulatoria del loop">
+<title>Sub-ventana regulatoria del loop</title>
+<desc>Esquema de promotor/RNAP, operadores, represor y loop. No es una simulación 3D.</desc>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Sub-ventana: lacO1–lacO3 · interpretación regulatoria</text>
+<text x="18" y="42" font-size="9" fill="#6b7280">lacO1 366323–366343 · lacO3 366415–366435 · 92 pb · 274.3° · no_evidence · literatura</text>
+<line x1="56" y1="270" x2="616" y2="270" stroke="#9ca3af" stroke-width="2"/>
+<rect x="170.2" y="260" width="221.1" height="20" rx="4" fill="#86efac" opacity="0.55" stroke="#15803d" stroke-width="1.2"/>
+<line x1="207.1" y1="234" x2="207.1" y2="286" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+<text x="207.1" y="228" font-size="8" text-anchor="middle" fill="#dc2626">TSS</text>
+<line x1="207.1" y1="300" x2="137.1" y2="300" stroke="#dc2626" stroke-width="1.2"/>
+<path d="M 137.1 300 l 7 -4 l 0 8 Z" fill="#dc2626"/>
+<text x="172.1" y="314" font-size="8" text-anchor="middle" fill="#dc2626">transcripción</text>
+<rect x="56.0" y="324" width="7.4" height="10" rx="2" fill="#93c5fd" opacity="0.65"/>
+<text x="59.7" y="348" font-size="8" text-anchor="middle" fill="#1d4ed8">lacZ</text>
+<rect x="516.5" y="324" width="99.5" height="10" rx="2" fill="#93c5fd" opacity="0.65"/>
+<text x="566.3" y="348" font-size="8" text-anchor="middle" fill="#1d4ed8">lacI</text>
+<rect x="156.5" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="166.5" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO1</text>
+<rect x="495.5" y="262" width="20" height="16" rx="3" fill="#1d4ed8" opacity="0.9"/>
+<text x="505.5" y="288" font-size="8" text-anchor="middle" fill="#1d4ed8">lacO3</text>
+<path d="M 166.5 270 C 188.5 210.0 262.7 230.0 254.7 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 505.5 270 C 483.5 210.0 409.3 230.0 417.3 184.0" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="336.0" cy="120.0" rx="81.3" ry="64.0" fill="#1d4ed8" opacity="0.10" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="336.0" y="70.0" font-size="9" text-anchor="middle" fill="#1d4ed8">loop (esquema)</text>
+<rect x="151.5" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<rect x="490.5" y="232" width="30" height="24" rx="11" fill="#6d28d9" opacity="0.88"/>
+<text x="336.0" y="158.0" font-size="8" text-anchor="middle" fill="#6d28d9">LacI (represor)</text>
+<path d="M 166.5 228.0 Q 336.0 200.0 280.7 258.0" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="223.6" y="206" font-size="8" text-anchor="middle" fill="#dc2626">bloquea RNAP (esquema)</text>
+<text x="280.7" y="274" font-size="8" text-anchor="middle" fill="#14532d">RNAP/P</text>
+<rect x="18" y="377" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="32" y="386" font-size="8" fill="#374151">RNAP/P (aprox.)</text>
+<rect x="163" y="377" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="177" y="386" font-size="8" fill="#374151">operador/loop</text>
+<rect x="308" y="377" width="10" height="10" rx="2" fill="#6d28d9"/>
+<text x="322" y="386" font-size="8" fill="#374151">represor</text>
+<rect x="453" y="377" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="467" y="386" font-size="8" fill="#374151">TSS/transcripción</text>
+<text x="18" y="398" font-size="8" fill="#6b7280">Horizontal = distancia genómica; vertical arbitraria. No es una simulación 3D.</text>
+<text x="18" y="410" font-size="8" fill="#6b7280">O1 verificado; O2/O3 y promotor aproximados; no se calcula la longitud física del loop.</text>
+</svg></div></div>
+<details><summary>Fuentes y límites</summary><p>O1: docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL), 366323–366343<br/>O2/O3: derivados de O1 con offsets documentados O1–O2 ~401 pb y O1–O3 ~92 pb; no verificados base a base<br/>Promotor/RNAP: aproximado a partir de O1 +11 (TSS ~366344); no verificado base a base<br/>Literatura: Oehler et al. 1990; Schleif 1992</p><p>No se afirma loop demostrado, unión de NAPs ni medición de supercoiling. Un <code>candidate</code> es una hipótesis con un criterio declarado.</p></details>
+</section>
+<footer><strong>Créditos:</strong> Prototipo inspirado en el navegador 2D del proyecto (webapp/browser.py), sin copiar su código. LacI O1: coordenada verificada en docs/INTERGENIC_MOTIF_SCAN.md (PDB 1JWL); O2/O3 no se inventan. Sin código de terceros. Herramientas evaluadas: webapp/browser.py (navegador 2D del proyecto), JBrowse 2, IGV, Circos, pyCirclize, py3Dmol / stmol, NGL, Mol*, DNAshapeR, Curves+ / 3DNA / DSSR, MACS2 / HOMER / deepTools / IDR, HiC-Pro / cooler / Juicer / Mustache, oxDNA / cgDNA / 3SPN2.</footer>
+</main></body></html>

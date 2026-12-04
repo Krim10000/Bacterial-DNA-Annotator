@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Descarga el catálogo de rutas KEGG y sus reacciones (una vez).
 
-    python -m webapp.fetch_kegg --data-root data
+Ejecutar **desde `dna_poc/`** y con el intérprete del proyecto::
+
+    cd dna_poc
+    .venv/bin/python -m webapp.fetch_kegg --data-root data
+
+``--data-root data`` es relativo a `dna_poc/`; desde otra carpeta usa la ruta
+absoluta. Con el ``python`` del sistema o desde `~`, el paquete ``webapp`` no
+está en el path (``ModuleNotFoundError``).
 
 Genera data/kegg/pathway_reactions.tsv con (pathway_id, name, rhea).
 Uso académico; respeta los términos de KEGG.

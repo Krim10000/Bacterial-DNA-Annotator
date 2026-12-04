@@ -104,7 +104,7 @@ sobre todo, **complejos proteína–ADN** o plantillas homólogas.
 | Familia por Pfam → familia canónica | Funciona | `_common.py`, `FAMILY_MAP` |
 | Homología DIAMOND vs RegulonDB/Swiss-Prot | Funciona | `18_genome_pipeline.py` |
 | Herencia de efector | Funciona, cobertura baja | `18_genome_pipeline.py` |
-| Escaneo PWM | **Prototipo con un bug** | `18_genome_pipeline.py:545-561` |
+| Escaneo PWM | **Bug corregido** | `18_genome_pipeline.py` (escaneo siempre) |
 | Operones L2 | Funciona | `data/regulation/`, `scripts/regulation/` |
 | Regulón L3 | Parcial (8 TF modelados; 7 con aristas) | `scripts/regulation/13_build_regulon.py` |
 | Docking Vina | Existe como *benchmark* | `scripts/allostery/03_pocket_specificity.py` |
@@ -361,7 +361,7 @@ con un gate de “supera al PWM”.
 
 | # | Tarea | Salida | Depende de |
 |---|---|---|---|
-| P0.1 | Corregir el bug de escaneo de `18_genome_pipeline.py` | Sitios para familias con ≤8 PWM | — |
+| P0.1 | Corregir el bug de escaneo de `18_genome_pipeline.py` | Sitios para familias con ≤8 PWM | **hecho** |
 | P0.2 | Añadir test de regresión del escaneo | `tests/test_genome_pipeline_scan.py` | P0.1 |
 | P0.3 | Manifest `locus_tag → UniProt → PDB/AFDB` | `data/regulation/tf_structure_manifest.tsv` | UniProt/AFDB |
 | P0.4 | Join operón-diana + PWM | `tf_operator_candidates.tsv` | operones, PWM |
@@ -492,3 +492,7 @@ operones, y extender el escaneo a los 400 genomas con motivos de familia;
 GBA d=0 para candidatos de efector; bolsillo/docking solo para 10–20 casos
 difíciles; y un informe honesto con `status=hypothesis`. Eso no es el marco completo, pero
 es la parte que hoy produce valor sin prometer lo que no se puede medir.
+
+---
+
+_Última modificación: 2026-11-26._

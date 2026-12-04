@@ -6,8 +6,10 @@ Uso:
 
 Cada módulo vive en ``modules/<id>/module.py`` y exporta ``MODULE``.
 """
-from .base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from .base import (MODES, SCOPES, Module, ModuleResult, ModuleStatus,
+                   Option, RunContext, mode_label, scope_label)
 from .registry import discover, get, list_ids
 
-__all__ = ["Module", "ModuleResult", "ModuleStatus", "Option", "RunContext",
+__all__ = ["MODES", "SCOPES", "Module", "ModuleResult", "ModuleStatus",
+           "Option", "RunContext", "mode_label", "scope_label",
            "discover", "get", "list_ids"]

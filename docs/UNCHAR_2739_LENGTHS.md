@@ -52,3 +52,7 @@ Presupuesto práctico: **$40–90** para las 2.739, con margen.
 - Las 28 proteínas >1.024 aa no se pliegan completas de una vez.
 - El coste real depende de la GPU, longitud y reintentos.
 - El ThinkPad con Intel UHD/Iris Xe no sirve: no hay CUDA.
+
+---
+
+_Última modificación: 2026-11-22._

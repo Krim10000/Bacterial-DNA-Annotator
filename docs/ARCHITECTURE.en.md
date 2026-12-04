@@ -130,3 +130,7 @@ cd scripts/ghost && PYTHONPATH=. python -m unittest discover -s tests
 
 CI (`.github/workflows/ci.yml`) runs these tests on Python 3.10, 3.11 and
 3.12, plus a real Streamlit startup.
+
+---
+
+_Última modificación: 2026-11-25._

@@ -97,3 +97,7 @@ The repressor line is detailed in
 The DNA model is released as **experimental and not evaluated**. The
 checkpoints are not included in the repository: how to regenerate them is documented.
 Annotation and the GUI are the stable product of this version.
+
+---
+
+_Última modificación: 2026-11-25._

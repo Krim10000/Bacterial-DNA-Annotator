@@ -1,0 +1,5 @@
+route	n_cases	mean_delta_bp	median_delta_bp	within_10bp	within_20bp	within_30bp	within_50bp
+kmer	7	133.0	32	1	2	3	5
+treemm	7	46.1	31	1	2	2	6
+ensemble	7	111.6	53	0	0	1	3
+halfsite	7	107.1	93	1	1	2	2

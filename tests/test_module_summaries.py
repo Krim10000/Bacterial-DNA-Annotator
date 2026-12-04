@@ -35,6 +35,7 @@ def test_validation_summary(tmp_path: Path):
 
 
 def test_ghost_runs_on_demo(tmp_path: Path):
+    pytest.importorskip("pyrodigal")
     mod = get("ghost")
     assert mod is not None and mod.input_kind == "fasta"
     demo = Path(__file__).resolve().parents[1] / "webapp" / "samples" / "demo.fna"

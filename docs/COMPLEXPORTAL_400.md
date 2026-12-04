@@ -227,3 +227,7 @@ queda `not_available` y que K-12 no inventa `83333` si falta el TSV crudo.
 - Un `gold_<taxid>` con complejos incompletos no es un catálogo completo.
 - No se ha medido la calidad de los catálogos porque, fuera de K-12, no hay
   ninguno.
+
+---
+
+_Última modificación: 2026-11-25._

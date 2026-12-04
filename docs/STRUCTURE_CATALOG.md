@@ -256,3 +256,7 @@ ZIP sintético. No tocan `data/metabolism/targets`.
   anotaciones funcionales.
 - No se publican ni se suben los PDB; la política de datos sigue en
   `docs/CATALOG_PUBLISHING.md` y `DATA_NOTICE.md`.
+
+---
+
+_Última modificación: 2026-11-25._

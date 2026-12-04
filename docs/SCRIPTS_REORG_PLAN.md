@@ -331,3 +331,7 @@ migración (cambian `parents[1]`, `sys.path` y rutas de checkpoints).
 La migración se ejecutó sobre el árbol de trabajo con respaldo previo en
 `.scratch/reorg_backup/` y un informe en `.scratch/reorg_applied.json`. No se
 requiere una segunda ejecución.
+
+---
+
+_Última modificación: 2026-11-25._

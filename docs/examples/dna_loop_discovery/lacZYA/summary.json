@@ -1,0 +1,28 @@
+{
+  "genome": "data/allostery/work/ecoli_k12.fna",
+  "contig": "NC_000913.3",
+  "operons": "data/regulation/ecoli_k12/operons.tsv",
+  "operon": "lacZYA",
+  "motif_source": "data/regulatory/external/prodoric/prodoric_binding_sites.tsv",
+  "tf": "LacI",
+  "n_motif_sites": 2,
+  "min_score": 10.0,
+  "phase_weight": 0.5,
+  "phase_sigma_bp": 2.5,
+  "phase_periods": [
+    10.3,
+    10.4,
+    10.5,
+    10.6,
+    11.1
+  ],
+  "window_bp": 2000,
+  "region_start": 359249,
+  "region_end": 368305,
+  "n_hits": 4,
+  "n_pairs": 3,
+  "status": "candidate",
+  "claim_level": "motif_pair_hypothesis",
+  "loop_demonstrated": "no",
+  "warning": "Los sitios son candidatos PWM; la pareja es una hipótesis. No se usaron coordenadas ni offsets del loop."
+}

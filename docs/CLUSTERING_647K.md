@@ -37,3 +37,7 @@
 2. Esos ya son **25.058 clusters**.
 3. Aplicar los 5 filtros a esos representantes.
 4. Para 647k: clustering más agresivo, dominio/familia y selección estratificada.
+
+---
+
+_Última modificación: 2026-11-22._

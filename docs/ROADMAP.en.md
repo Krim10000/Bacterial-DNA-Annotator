@@ -144,3 +144,7 @@ functional databases, packaging and a public benchmark.
 - [`COMPLEX_CATALOGS.md`](COMPLEX_CATALOGS.md)
 - [`SUBUNIT_NAMES.md`](SUBUNIT_NAMES.md)
 - [`COMPLEX_COVERAGE.md`](COMPLEX_COVERAGE.md)
+
+---
+
+_Última modificación: 2026-11-25._

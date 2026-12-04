@@ -95,3 +95,7 @@ primarios/secundarios siguen limitando el top-1.
 - No se inventa caja −35.
 - σ54 se escanea con una sola caja; su geometría ideal es −24/−12.
 - El gold es DBTBS/BSGatlas.
+
+---
+
+_Última modificación: 2026-11-25._

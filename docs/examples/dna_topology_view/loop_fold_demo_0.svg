@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" role="img" aria-label="Sub-ventana regulatoria del loop">
+<title>Sub-ventana regulatoria del loop</title>
+<desc>Esquema de promotor/RNAP, operadores, represor y loop. No es una simulación 3D.</desc>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="18" y="24" font-size="14" font-weight="700" fill="#1f2937">Sub-ventana: s1–s2 · interpretación regulatoria</text>
+<text x="18" y="42" font-size="9" fill="#6b7280">s1 2040–2060 · s2 2061–2081 · 21 pb · 0.0° · candidate</text>
+<line x1="56" y1="270" x2="616" y2="270" stroke="#9ca3af" stroke-width="2"/>
+<rect x="253.4" y="262" width="20" height="16" rx="3" fill="#1b7f3a" opacity="0.9"/>
+<text x="263.4" y="288" font-size="8" text-anchor="middle" fill="#1b7f3a">s1</text>
+<rect x="398.6" y="262" width="20" height="16" rx="3" fill="#1b7f3a" opacity="0.9"/>
+<text x="408.6" y="288" font-size="8" text-anchor="middle" fill="#1b7f3a">s2</text>
+<path d="M 263.4 270 C 285.4 210.0 294.0 230.0 286.0 184.0" fill="none" stroke="#1b7f3a" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 408.6 270 C 386.6 210.0 378.0 230.0 386.0 184.0" fill="none" stroke="#1b7f3a" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="336.0" cy="120.0" rx="50.0" ry="64.0" fill="#1b7f3a" opacity="0.10" stroke="#1b7f3a" stroke-width="2.6"/>
+<text x="336.0" y="70.0" font-size="9" text-anchor="middle" fill="#1b7f3a">loop (esquema)</text>
+<rect x="18" y="377" width="10" height="10" rx="2" fill="#86efac"/>
+<text x="32" y="386" font-size="8" fill="#374151">RNAP/P (aprox.)</text>
+<rect x="163" y="377" width="10" height="10" rx="2" fill="#1b7f3a"/>
+<text x="177" y="386" font-size="8" fill="#374151">operador/loop</text>
+<rect x="308" y="377" width="10" height="10" rx="2" fill="#6d28d9"/>
+<text x="322" y="386" font-size="8" fill="#374151">represor</text>
+<rect x="453" y="377" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="467" y="386" font-size="8" fill="#374151">TSS/transcripción</text>
+<text x="18" y="398" font-size="8" fill="#6b7280">Horizontal = distancia genómica; vertical arbitraria. No es una simulación 3D.</text>
+<text x="18" y="410" font-size="8" fill="#6b7280">O1 verificado; O2/O3 y promotor aproximados; no se calcula la longitud física del loop.</text>
+</svg>

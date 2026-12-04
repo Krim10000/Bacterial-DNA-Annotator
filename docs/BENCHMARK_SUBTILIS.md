@@ -162,3 +162,7 @@ python scripts/validation/benchmark_subtilis.py \
 variable solo se definía en la ruta GFF+FASTA. Se unificó con un mapa
 `{seqid: secuencia}` construido desde `seq`. Sin ese arreglo, el modelo ML no
 podía aplicarse a ninguna especie nueva.
+
+---
+
+_Última modificación: 2026-11-25._

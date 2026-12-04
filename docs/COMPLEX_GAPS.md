@@ -153,3 +153,7 @@ brechas** en 3 genomas:
 
 Eso evita implementar un modelo de complejos para un problema que quizá sea
 mayoritariamente de homología o de base de datos.
+
+---
+
+_Última modificación: 2026-11-25._

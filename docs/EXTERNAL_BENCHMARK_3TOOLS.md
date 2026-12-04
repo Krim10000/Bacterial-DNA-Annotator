@@ -100,3 +100,7 @@ Diferencia entre las tres: **0,02 puntos porcentuales**. No se declara ganador.
 `btheta` quedó fuera del agregado porque Bakta/DFAST renombran contigs en genomas multi-contig. Prokka dio F1 0,9639.
 
 Informe: `reports/external_benchmark/heldout/summary.md`.
+
+---
+
+_Última modificación: 2026-11-25._

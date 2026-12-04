@@ -1,0 +1,4186 @@
+{
+  "generated_from": "modules.credits.credits_for() (decoradores @credit + declare + provenance/sources.tsv) + modules.registry.discover()",
+  "n_modules": 90,
+  "n_modules_with_credits": 73,
+  "n_modules_without_credits": 17,
+  "coverage": 0.8111,
+  "n_sources": 61,
+  "validation_problems": [],
+  "modules_without_credits": [
+    "gene_symbols",
+    "substrate_scan",
+    "substrate_search",
+    "genome_ir",
+    "case_template_transfer",
+    "gap_evidence",
+    "gap_target",
+    "target_map",
+    "condition_edges",
+    "control_loops",
+    "dna_topology",
+    "regulatory_cycles",
+    "dna_architectural",
+    "dna_loop",
+    "dna_supercoiling",
+    "closure_audit",
+    "operon_regulator_candidates"
+  ],
+  "unused_sources": [
+    "SRC:operon_mapper",
+    "SRC:bacdive",
+    "SRC:dsmz",
+    "SRC:atcc",
+    "SRC:biosample",
+    "SRC:gold",
+    "SRC:absa",
+    "SRC:phac_psds",
+    "SRC:madin2020",
+    "SRC:biosafety_guidelines",
+    "SRC:merops"
+  ],
+  "provenance_hints": {
+    "annotation": [
+      "SRC:uniprot",
+      "SRC:rfam",
+      "SRC:ncbi",
+      "SRC:infernal",
+      "SRC:pyrodigal",
+      "SRC:trnascan",
+      "SRC:barrnap",
+      "SRC:esm2"
+    ],
+    "catalytic_funnel": [
+      "SRC:merops"
+    ],
+    "complexes": [
+      "SRC:pdb",
+      "SRC:complexportal",
+      "SRC:string",
+      "SRC:foldseek"
+    ],
+    "curation": [
+      "SRC:bacdive",
+      "SRC:dsmz",
+      "SRC:atcc",
+      "SRC:biosample",
+      "SRC:gold",
+      "SRC:absa",
+      "SRC:phac_psds",
+      "SRC:madin2020",
+      "SRC:biosafety_guidelines"
+    ],
+    "effector_regprecise": [
+      "SRC:regprecise"
+    ],
+    "esmfold_queue": [
+      "SRC:esmfold"
+    ],
+    "esmfold_results": [
+      "SRC:esmfold"
+    ],
+    "evidence": [
+      "SRC:uniprot",
+      "SRC:pfam",
+      "SRC:rhea",
+      "SRC:ncbi",
+      "SRC:diamond",
+      "SRC:hmmer"
+    ],
+    "ghost": [
+      "SRC:diamond",
+      "SRC:pyrodigal",
+      "SRC:esm2"
+    ],
+    "go_bp": [
+      "SRC:go",
+      "SRC:goa"
+    ],
+    "go_mf_cc": [
+      "SRC:go",
+      "SRC:goa"
+    ],
+    "labels": [
+      "SRC:pfam",
+      "SRC:go",
+      "SRC:goa",
+      "SRC:kegg"
+    ],
+    "membrane": [
+      "SRC:pfam",
+      "SRC:hmmer"
+    ],
+    "metabolism": [
+      "SRC:uniprot",
+      "SRC:rhea",
+      "SRC:chebi",
+      "SRC:diamond",
+      "SRC:gapmind",
+      "SRC:gapseq"
+    ],
+    "mobile": [
+      "SRC:pfam",
+      "SRC:hmmer"
+    ],
+    "ncrna_go": [
+      "SRC:rfam",
+      "SRC:infernal"
+    ],
+    "next_analysis": [
+      "SRC:esmfold"
+    ],
+    "operons": [
+      "SRC:operon_mapper"
+    ],
+    "oric": [
+      "SRC:doric",
+      "SRC:ncbi",
+      "SRC:pyrodigal",
+      "SRC:orca"
+    ],
+    "pocket_allostery": [
+      "SRC:p2rank",
+      "SRC:fpocket",
+      "SRC:passer",
+      "SRC:allopred",
+      "SRC:asd"
+    ],
+    "pocket_metals": [
+      "SRC:metalpdb",
+      "SRC:biolip3",
+      "SRC:m-csa",
+      "SRC:p2rank",
+      "SRC:biometall",
+      "SRC:lmetalsite",
+      "SRC:mib2"
+    ],
+    "pocket_pipeline": [
+      "SRC:alphafill"
+    ],
+    "pockets": [
+      "SRC:pdb",
+      "SRC:p2rank",
+      "SRC:fpocket"
+    ],
+    "protein_cost": [
+      "SRC:pyrodigal",
+      "SRC:akashi-gojobori-2002"
+    ],
+    "regulation": [
+      "SRC:regulondb",
+      "SRC:dbtbs",
+      "SRC:bsgatlas",
+      "SRC:rhea",
+      "SRC:viennarna"
+    ],
+    "regulatory": [
+      "SRC:prodoric",
+      "SRC:meme_suite"
+    ],
+    "rescue": [
+      "SRC:gapmind",
+      "SRC:gapseq"
+    ],
+    "rrna": [
+      "SRC:rfam",
+      "SRC:ncbi",
+      "SRC:infernal",
+      "SRC:pyrodigal",
+      "SRC:barrnap"
+    ],
+    "sigma": [
+      "SRC:regulondb",
+      "SRC:dbtbs",
+      "SRC:bsgatlas",
+      "SRC:diamond",
+      "SRC:meme_suite",
+      "SRC:treemm"
+    ],
+    "structure": [
+      "SRC:m-csa",
+      "SRC:uniprot",
+      "SRC:pdb",
+      "SRC:afdb",
+      "SRC:foldseek",
+      "SRC:enzymm",
+      "SRC:hmmer",
+      "SRC:esmfold",
+      "SRC:alphafill"
+    ],
+    "targets": [
+      "SRC:kegg"
+    ],
+    "taxonomy": [
+      "SRC:ncbi",
+      "SRC:fastani",
+      "SRC:gtdb"
+    ],
+    "taxonomy_assign": [
+      "SRC:fastani",
+      "SRC:gtdb"
+    ],
+    "validation": [
+      "SRC:regulondb",
+      "SRC:dbtbs",
+      "SRC:bsgatlas"
+    ]
+  },
+  "provenance_unknown_hints": {},
+  "unregistered_artifacts": [
+    "autopoiesis_closure_report",
+    "autopoiesis_closure_state",
+    "autopoiesis_closure_summary",
+    "autopoiesis_subsystems",
+    "autopoiesis_summary",
+    "candidate_decision_matrix",
+    "catalog_protein_class_labels",
+    "chebi_names",
+    "closure_audit",
+    "closure_cycle_candidates",
+    "closure_cycle_gaps",
+    "closure_cycle_recommendations",
+    "closure_cycle_summary",
+    "condition_edges",
+    "cycle_edges",
+    "cycles",
+    "de_novo_tfbs",
+    "dna_architectural_candidates",
+    "dna_binding_proteins",
+    "dna_interface_contacts",
+    "dna_interface_kmer_dictionary",
+    "dna_interface_tf_map",
+    "dna_loop_candidates",
+    "dna_loop_evidence",
+    "dna_loop_geometry",
+    "dna_loop_sites",
+    "dna_sites",
+    "dna_topology_candidates",
+    "dna_topology_features",
+    "effector_consensus",
+    "effector_curated",
+    "effector_regprecise",
+    "effector_uniprot",
+    "evidence_summary",
+    "evidence_vector_consensus",
+    "functional_prior",
+    "gap_context_table",
+    "gene_symbols",
+    "ghost_candidates",
+    "holo_ligand_evidence",
+    "learned_pwms",
+    "ligand_names",
+    "ligand_pathway_match",
+    "metabolic_edges",
+    "metabolism_network",
+    "metal_effector_candidates",
+    "metal_tfbs_candidates",
+    "missing_enzyme_candidates",
+    "mobile_summary",
+    "motif_tf_assignment",
+    "nap_context",
+    "nap_presence",
+    "oric_prediction",
+    "pathway_completeness",
+    "pocket_allostery_labels",
+    "pocket_catalog",
+    "pocket_metal_labels",
+    "prodoric_effectors",
+    "protein_cost_grid",
+    "ptm_evidence",
+    "regprecise_effectors",
+    "regulatory_cycles",
+    "regulatory_network",
+    "rrna_features",
+    "sigma_factors",
+    "sign_normalization",
+    "soft_evidence_consensus",
+    "structure_catalog",
+    "structure_summary",
+    "substrate_hypotheses",
+    "substrate_scan",
+    "supercoiling_context",
+    "targets_summary",
+    "taxonomy_summary",
+    "tf_effector_context",
+    "tf_effector_orthology",
+    "tf_effector_structure",
+    "tf_ligand_evidence",
+    "transport",
+    "transport_edges",
+    "transport_inference",
+    "uniprot_effectors",
+    "validation_summary"
+  ],
+  "modules": [
+    {
+      "id": "annotation",
+      "name": "Anotación de FASTA",
+      "category": "anotación",
+      "scope": "species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:barrnap",
+          "name": "barrnap",
+          "role": "anotación de tRNA y rRNA",
+          "origin": "decorator",
+          "url": "https://github.com/tseemann/barrnap",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:esm2",
+          "name": "ESM-2 / fair-esm",
+          "role": "puntuación de ORFs con ESM-2",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:infernal",
+          "name": "Infernal",
+          "role": "anotación de tRNA y rRNA",
+          "origin": "decorator",
+          "url": "http://eddylab.org/infernal/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "predicción de CDS",
+          "origin": "decorator",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rfam",
+          "name": "Rfam",
+          "role": "anotación de tRNA y rRNA",
+          "origin": "decorator",
+          "url": "https://rfam.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:trnascan",
+          "name": "tRNAscan-SE",
+          "role": "anotación de tRNA y rRNA",
+          "origin": "decorator",
+          "url": "https://github.com/UCSC-LoweLab/tRNAscan-SE",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "rrna",
+      "name": "ARN ribosómico (rRNA)",
+      "category": "anotación",
+      "scope": "species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:barrnap",
+          "name": "barrnap",
+          "role": "detección de rRNA contra Rfam",
+          "origin": "decorator",
+          "url": "https://github.com/tseemann/barrnap",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:infernal",
+          "name": "Infernal",
+          "role": "detección de rRNA contra Rfam",
+          "origin": "decorator",
+          "url": "http://eddylab.org/infernal/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rfam",
+          "name": "Rfam",
+          "role": "detección de rRNA contra Rfam",
+          "origin": "decorator",
+          "url": "https://rfam.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "protein_class",
+      "name": "Clases de proteína",
+      "category": "anotación",
+      "scope": "reference_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "dominios y ontología",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "dominios y ontología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y ontología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "catalog_protein_classifier",
+      "name": "Clasificador de proteínas del catálogo",
+      "category": "anotación",
+      "scope": "catalog",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "features de entrada del clasificador",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "features de entrada del clasificador",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "features de entrada del clasificador",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "features de entrada del clasificador",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "features de entrada del clasificador",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "ncrna_go",
+      "name": "GO ARN",
+      "category": "anotación",
+      "scope": "reference_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "términos GO",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "términos GO",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:infernal",
+          "name": "Infernal",
+          "role": "ncRNA contra Rfam",
+          "origin": "decorator",
+          "url": "http://eddylab.org/infernal/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rfam",
+          "name": "Rfam",
+          "role": "ncRNA contra Rfam",
+          "origin": "decorator",
+          "url": "https://rfam.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:trnascan",
+          "name": "tRNAscan-SE",
+          "role": "ncRNA contra Rfam",
+          "origin": "decorator",
+          "url": "https://github.com/UCSC-LoweLab/tRNAscan-SE",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "go_mf_cc",
+      "name": "GO MF/CC",
+      "category": "anotación",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "name": "Etiquetas de proceso",
+      "category": "anotación",
+      "scope": "reference_species",
+      "n_sources": 6,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "términos y rutas",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "términos y rutas",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "términos y rutas",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "go_bp",
+      "name": "GO BP",
+      "category": "anotación",
+      "scope": "reference_species",
+      "n_sources": 2,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "go_orthology",
+      "name": "GO por ortología",
+      "category": "anotación",
+      "scope": "catalog_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "ontología y anotaciones",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "gene_symbols",
+      "name": "Símbolos de genes desde GFF local",
+      "category": "anotación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "ghost",
+      "name": "Genes fantasma",
+      "category": "anotación",
+      "scope": "species",
+      "n_sources": 6,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología y anotación",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:esm2",
+          "name": "ESM-2 / fair-esm",
+          "role": "puntuación y dominios",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "puntuación y dominios",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "puntuación y dominios",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "predicción de ORFs",
+          "origin": "decorator",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "homología y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "esmfold_queue",
+      "name": "Cola de plegado ESMFold",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "estructuras de referencia",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "plegado de proteínas",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras de referencia",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "esmfold_results",
+      "name": "Resultados ESMFold",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "estructuras de referencia",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "plegado de proteínas",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras de referencia",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "structure_catalog",
+      "name": "Catálogo de estructuras",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "catálogo de estructuras",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "catálogo de estructuras",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "catálogo de estructuras",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "next_analysis",
+      "name": "Análisis posterior recomendado",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "confianza del modelo ESMFold",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "pocket_catalog",
+      "name": "Catálogo de pockets K-12",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 2,
+      "sources": [
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "bolsillos ya calculados",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos ya calculados",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "structure_fetch",
+      "name": "Descargar estructuras AFDB",
+      "category": "estructura",
+      "scope": "species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "descarga cache-first",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "descarga cache-first",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "descarga cache-first",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "Estructura y filtros",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 10,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "anotación y estructuras",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:alphafill",
+          "name": "AlphaFill",
+          "role": "estructura y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/PDB-REDO/alphafill",
+          "license": "academic_use",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:enzymm",
+          "name": "EnzyMM / PyJess",
+          "role": "estructura y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/enzymm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "anotación y estructuras",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "estructura y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:m-csa",
+          "name": "M-CSA",
+          "role": "estructura y catálisis",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/",
+          "license": "cc_by_4.0",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "estructura y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "anotación y estructuras",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación y estructuras",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "",
+          "origin": "provenance",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "pockets",
+      "name": "Bolsillos (P2Rank/fpocket)",
+      "category": "estructura",
+      "scope": "species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "detección de bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "detección de bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "pocket_metals",
+      "name": "Metales en bolsillos",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "sitios metálicos curados",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:biometall",
+          "name": "BioMetAll",
+          "role": "predicción geométrica",
+          "origin": "decorator",
+          "url": "https://github.com/insilichem/biometall",
+          "license": "lgpl3_pypi_bsd",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:lmetalsite",
+          "name": "LMetalSite",
+          "role": "predicción geométrica",
+          "origin": "decorator",
+          "url": "http://bio-web1.nscc-gz.cn/app/lmetalsite",
+          "license": "cc_by_nc_nd_4.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "sitios metálicos curados",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:mib2",
+          "name": "MIB2",
+          "role": "predicción geométrica",
+          "origin": "decorator",
+          "url": "https://combio.life.nctu.edu.tw/MIB2/",
+          "license": "academic_web_no_explicit_license",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "sitios metálicos curados",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:m-csa",
+          "name": "M-CSA",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/",
+          "license": "cc_by_4.0",
+          "source_type": "curated_db"
+        }
+      ]
+    },
+    {
+      "id": "pocket_pipeline",
+      "name": "Pipeline de bolsillos (productor base)",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 12,
+      "sources": [
+        {
+          "source_id": "SRC:allopred",
+          "name": "AlloPred (port)",
+          "role": "alostería",
+          "origin": "decorator",
+          "url": "https://github.com/jgreener64/allopred",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:alphafill",
+          "name": "AlphaFill",
+          "role": "trasplante de ligandos",
+          "origin": "decorator",
+          "url": "https://github.com/PDB-REDO/alphafill",
+          "license": "academic_use",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:biometall",
+          "name": "BioMetAll",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://github.com/insilichem/biometall",
+          "license": "lgpl3_pypi_bsd",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:enzymm",
+          "name": "EnzyMM / PyJess",
+          "role": "catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/enzymm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:lmetalsite",
+          "name": "LMetalSite",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "http://bio-web1.nscc-gz.cn/app/lmetalsite",
+          "license": "cc_by_nc_nd_4.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:m-csa",
+          "name": "M-CSA",
+          "role": "catálisis",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/",
+          "license": "cc_by_4.0",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:passer",
+          "name": "PASSer",
+          "role": "alostería",
+          "origin": "decorator",
+          "url": "https://passer.smu.edu/",
+          "license": "academic_api",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "pocket_allostery",
+      "name": "Alostería en bolsillos",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:allopred",
+          "name": "AlloPred (port)",
+          "role": "alostería",
+          "origin": "decorator",
+          "url": "https://github.com/jgreener64/allopred",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:asd",
+          "name": "ASD / ASBench",
+          "role": "sitios alostéricos curados",
+          "origin": "decorator",
+          "url": "https://mdl.shsmu.edu.cn/ASD2019/",
+          "license": "academic_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:passer",
+          "name": "PASSer",
+          "role": "alostería",
+          "origin": "decorator",
+          "url": "https://passer.smu.edu/",
+          "license": "academic_api",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "pocket_evidence",
+      "name": "Evidencia de bolsillos",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 7,
+      "sources": [
+        {
+          "source_id": "SRC:allopred",
+          "name": "AlloPred (port)",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://github.com/jgreener64/allopred",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:lmetalsite",
+          "name": "LMetalSite",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "http://bio-web1.nscc-gz.cn/app/lmetalsite",
+          "license": "cc_by_nc_nd_4.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:m-csa",
+          "name": "M-CSA",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/thornton-srv/m-csa/",
+          "license": "cc_by_4.0",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:passer",
+          "name": "PASSer",
+          "role": "integra evidencia por bolsillo",
+          "origin": "decorator",
+          "url": "https://passer.smu.edu/",
+          "license": "academic_api",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "complexes",
+      "name": "Complejos proteicos",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:complexportal",
+          "name": "ComplexPortal",
+          "role": "complejos y homología estructural",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/complexportal/",
+          "license": "cc_by_4.0",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "complejos y homología estructural",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras y anotación",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:string",
+          "name": "STRING",
+          "role": "complejos y homología estructural",
+          "origin": "decorator",
+          "url": "https://string-db.org/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "estructuras y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "effector_structure",
+      "name": "Estructura de efectores",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 10,
+      "sources": [
+        {
+          "source_id": "SRC:alphafill",
+          "name": "AlphaFill",
+          "role": "ligandos, homología y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/PDB-REDO/alphafill",
+          "license": "academic_use",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:biometall",
+          "name": "BioMetAll",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://github.com/insilichem/biometall",
+          "license": "lgpl3_pypi_bsd",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:enzymm",
+          "name": "EnzyMM / PyJess",
+          "role": "ligandos, homología y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/enzymm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "ligandos, homología y catálisis",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:lmetalsite",
+          "name": "LMetalSite",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "http://bio-web1.nscc-gz.cn/app/lmetalsite",
+          "license": "cc_by_nc_nd_4.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "bolsillos y evidencia",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "substrate_scan",
+      "name": "Sustratos candidatos de proteasas",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "tf_ligand_evidence",
+      "name": "Evidencia de ligando TF",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 12,
+      "sources": [
+        {
+          "source_id": "SRC:alphafill",
+          "name": "AlphaFill",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://github.com/PDB-REDO/alphafill",
+          "license": "academic_use",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:biometall",
+          "name": "BioMetAll",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://github.com/insilichem/biometall",
+          "license": "lgpl3_pypi_bsd",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:enzymm",
+          "name": "EnzyMM / PyJess",
+          "role": "curaduría y homología",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/enzymm",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "curaduría y homología",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:fpocket",
+          "name": "fpocket",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/Discngine/fpocket",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:lmetalsite",
+          "name": "LMetalSite",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "http://bio-web1.nscc-gz.cn/app/lmetalsite",
+          "license": "cc_by_nc_nd_4.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría y homología",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría y homología",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "metal y ligandos",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "holo_ligand_evidence",
+      "name": "Evidencia de ligando holo",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "estructuras y anotación",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "moléculas",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras y anotación",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "estructuras y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "substrate_search",
+      "name": "Sustratos candidatos",
+      "category": "estructura",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_interface_dictionary",
+      "name": "Diccionario de interfaces proteína–ADN",
+      "category": "estructura",
+      "scope": "catalog",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras PDB locales",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "oric",
+      "name": "Origen de replicación (oriC)",
+      "category": "genómica",
+      "scope": "species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:doric",
+          "name": "DoriC",
+          "role": "verdad curada",
+          "origin": "decorator",
+          "url": "https://tubic.org/doric/",
+          "license": "academic_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:orca",
+          "name": "ORCA / orcapy",
+          "role": "predicción de oriC",
+          "origin": "decorator",
+          "url": "https://github.com/linsalrob/orca",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "composición/skew del genoma",
+          "origin": "decorator",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "protein_cost",
+      "name": "Coste de aminoácidos",
+      "category": "genómica",
+      "scope": "species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:akashi-gojobori-2002",
+          "name": "Akashi & Gojobori 2002",
+          "role": "coste aminoacídico",
+          "origin": "decorator",
+          "url": "https://doi.org/10.1073/pnas.052705399",
+          "license": "publication",
+          "source_type": "publication"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "proteomas de referencia",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "predicción de CDS",
+          "origin": "decorator",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Móviles y defensa",
+      "category": "genómica",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "mobile_typing",
+      "name": "Tipado móvil",
+      "category": "genómica",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y genomas",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "name": "Taxonomía y ANI",
+      "category": "genómica",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:fastani",
+          "name": "fastANI",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://github.com/ParBLiSS/FastANI",
+          "license": "apache_2.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:gtdb",
+          "name": "GTDB",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://gtdb.ecogenomic.org/",
+          "license": "cc_by_4.0_segun_release",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "taxonomy_assign",
+      "name": "Asignación taxonómica",
+      "category": "genómica",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:fastani",
+          "name": "fastANI",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://github.com/ParBLiSS/FastANI",
+          "license": "apache_2.0",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:gtdb",
+          "name": "GTDB",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://gtdb.ecogenomic.org/",
+          "license": "cc_by_4.0_segun_release",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "ANI y linaje",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "membrane",
+      "name": "Membrana y transporte",
+      "category": "genómica",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "genome_ir",
+      "name": "GenomeIR",
+      "category": "integración",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "case_template_transfer",
+      "name": "Transferencia de plantillas de circuitos",
+      "category": "integración",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "metabolism",
+      "name": "Red metabólica y brechas",
+      "category": "metabolismo",
+      "scope": "reference_species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología y anotación funcional",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios Pfam",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios Pfam",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "homología y anotación funcional",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:gapmind",
+          "name": "GapMind",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://github.com/morgannprice/PaperBLAST",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:gapseq",
+          "name": "gapseq",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://github.com/jotech/gapseq",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidencia de brechas",
+      "category": "metabolismo",
+      "scope": "catalog",
+      "n_sources": 6,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología de brechas",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "proteomas de referencia",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "proteomas de referencia",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "gap_evidence",
+      "name": "Evidencia de brechas",
+      "category": "metabolismo",
+      "scope": "reference_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "metabolic_edges",
+      "name": "Aristas metabólicas",
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "anotación y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación y genomas",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "gap_target",
+      "name": "Gen diana por brecha",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "gap_context",
+      "name": "Contexto de brechas",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "anotación, homología y reacciones",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "anotación, homología y reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación, homología y reacciones",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "transport_edges",
+      "name": "Aristas de transporte",
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "anotación y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación y genomas",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "transport_inference",
+      "name": "Inferencia de transporte",
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "n_sources": 6,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "metabolitos y reacciones",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "anotación y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "anotación y homología",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:pyrodigal",
+          "name": "pyrodigal",
+          "role": "anotación y homología",
+          "origin": "decorator",
+          "url": "https://github.com/althonos/pyrodigal",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "metabolitos y reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación y homología",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "targets",
+      "name": "Targets esenciales",
+      "category": "metabolismo",
+      "scope": "catalog",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "targets y rutas",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "targets y rutas",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "targets y rutas",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "target_map",
+      "name": "Mapa de targets",
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "curated_pathways",
+      "name": "Rutas curadas por especie",
+      "category": "metabolismo",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología y genomas",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "homología y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "metabolic_completeness_audit",
+      "name": "Completitud metabólica",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 7,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "nombres de metabolito y homología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "nombres de metabolito y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "bolsillos y similitud estructural",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "rutas, reacciones, EC y accesiones",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos y similitud estructural",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "rutas, reacciones, EC y accesiones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "rutas, reacciones, EC y accesiones",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "autopoiesis_audit",
+      "name": "Auditoría de autopoiesis",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "nombres de metabolitos para el suministro del entorno",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "anotación génica de información/regulación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "anotación génica de información/regulación",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "rutas y reacciones",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "rutas y reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "metabolic_closure_cycle",
+      "name": "Ciclo de cierre metabólico",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "rutas, reacciones, EC y nombres de metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "rutas, reacciones, EC y nombres de metabolitos",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "rutas, reacciones, EC y nombres de metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "rutas, reacciones, EC y nombres de metabolitos",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "autopoiesis_closure_workflow",
+      "name": "Autopoiesis y cierre automático",
+      "category": "metabolismo",
+      "scope": "species",
+      "n_sources": 10,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "red, reacciones, EC y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:esmfold",
+          "name": "ESMFold",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/facebookresearch/esm",
+          "license": "weights_noncommercial",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "subsistemas de información",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:goa",
+          "name": "GOA / UniProt-GOA",
+          "role": "subsistemas de información",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/GOA/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "red, reacciones, EC y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "plegado/caracterización local opt-in",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "red, reacciones, EC y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "red, reacciones, EC y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "tf_candidates",
+      "name": "Proteínas reguladoras candidatas (TF)",
+      "category": "regulación",
+      "scope": "reference_species",
+      "n_sources": 7,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:foldseek",
+          "name": "Foldseek",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/steineggerlab/foldseek",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría de TF",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría de TF",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "regulation",
+      "name": "Regulación y operones",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:bsgatlas",
+          "name": "BSGatlas",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://bsgatlas.raikowski.com/",
+          "license": "unknown",
+          "source_type": "curated_derived"
+        },
+        {
+          "source_id": "SRC:dbtbs",
+          "name": "DBTBS",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "http://dbtbs.hgc.jp/",
+          "license": "academic_registration",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:viennarna",
+          "name": "ViennaRNA",
+          "role": "horquillas de terminación",
+          "origin": "decorator",
+          "url": "https://www.tbi.univie.ac.at/RNA/",
+          "license": "custom_univie",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "regulon",
+      "name": "Aristas TF→operón",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "operones y motivos curados",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        }
+      ]
+    },
+    {
+      "id": "sigma",
+      "name": "Factores sigma y promotores",
+      "category": "regulación",
+      "scope": "reference_species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:dbtbs",
+          "name": "DBTBS",
+          "role": "PWMs y operones curados",
+          "origin": "decorator",
+          "url": "http://dbtbs.hgc.jp/",
+          "license": "academic_registration",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "PWMs y operones curados",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:bsgatlas",
+          "name": "BSGatlas",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://bsgatlas.raikowski.com/",
+          "license": "unknown",
+          "source_type": "curated_derived"
+        },
+        {
+          "source_id": "SRC:meme_suite",
+          "name": "MEME Suite / FIMO",
+          "role": "",
+          "origin": "provenance",
+          "url": "https://meme-suite.org/",
+          "license": "meme_license",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "",
+          "origin": "provenance",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "sigma_general",
+      "name": "Promotores sigma y sitios TF",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:meme_suite",
+          "name": "MEME Suite / FIMO",
+          "role": "motivos de promotor",
+          "origin": "decorator",
+          "url": "https://meme-suite.org/",
+          "license": "meme_license",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "PWMs curadas",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "motivos de promotor",
+          "origin": "decorator",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "effector_curated",
+      "name": "Efectores TF curados",
+      "category": "regulación",
+      "scope": "catalog",
+      "n_sources": 2,
+      "sources": [
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "efectores curados",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "efectores curados",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        }
+      ]
+    },
+    {
+      "id": "sigma_pwm_learning",
+      "name": "PWMs de novo por especie",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 2,
+      "sources": [
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "PWMs curadas",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "motivos de promotor",
+          "origin": "decorator",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "effector_orthology",
+      "name": "Efectores TF por ortología",
+      "category": "regulación",
+      "scope": "reference_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "efectores curados",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "effector_context",
+      "name": "Contexto de efectores",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "rutas y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "effector_consensus",
+      "name": "Consenso de efectores",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "efectores curados y rutas",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "efectores curados y rutas",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "efectores curados y rutas",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y anotación",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "reacciones y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "effector_uniprot",
+      "name": "Evidencia UniProt/GO de efectores",
+      "category": "regulación",
+      "scope": "reference_species",
+      "n_sources": 3,
+      "sources": [
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "efectores y ontología",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "efectores y ontología",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "sign_normalization",
+      "name": "Normalización de signos",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "metabolitos y anotación",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "metabolitos y anotación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "metabolitos y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "effector_regprecise",
+      "name": "Efectores curados de RegPrecise",
+      "category": "regulación",
+      "scope": "catalog",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:regprecise",
+          "name": "RegPrecise",
+          "role": "efectores curados",
+          "origin": "decorator",
+          "url": "http://regprecise.lbl.gov/",
+          "license": "academic_unknown",
+          "source_type": "curated_db"
+        }
+      ]
+    },
+    {
+      "id": "metal_regulatory_elements",
+      "name": "Elementos reguladores de metal",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:biolip3",
+          "name": "BioLiP3",
+          "role": "sitios metálicos",
+          "origin": "decorator",
+          "url": "https://zhanggroup.org/BioLiP/",
+          "license": "freely_available_no_text",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:metalpdb",
+          "name": "MetalPDB",
+          "role": "sitios metálicos",
+          "origin": "decorator",
+          "url": "https://metalpdb.cerm.unifi.it/",
+          "license": "paper_cc_by_nc_site_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "sitios metálicos",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "condition_edges",
+      "name": "Aristas condición → TF",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "prodoric_pwms",
+      "name": "PWMs PRODORIC por especie",
+      "category": "regulación",
+      "scope": "catalog",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "PWMs curadas",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        }
+      ]
+    },
+    {
+      "id": "de_novo_tfbs",
+      "name": "Motivos de novo por promotor",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "motivos de promotor",
+          "origin": "decorator",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "soft_evidence_consensus",
+      "name": "Consenso de evidencia suave",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 7,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "reacciones y rutas",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y rutas",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "control_loops",
+      "name": "Ciclos regulatorios (no loops de ADN)",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "evidence_vector_consensus",
+      "name": "Consenso vectorial con signo",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 9,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y rutas",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:kegg",
+          "name": "KEGG",
+          "role": "reacciones y rutas",
+          "origin": "decorator",
+          "url": "https://www.kegg.jp/",
+          "license": "subscription",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regprecise",
+          "name": "RegPrecise",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "http://regprecise.lbl.gov/",
+          "license": "academic_unknown",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y rutas",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "curaduría y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "motif_tf_assignment",
+      "name": "Asignación suave de motivos a TF",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "motivos de entrada",
+          "origin": "decorator",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "regulatory_network",
+      "name": "Red regulatoria canónica",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 5,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:dbtbs",
+          "name": "DBTBS",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "http://dbtbs.hgc.jp/",
+          "license": "academic_registration",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "dna_topology",
+      "name": "Topología y arquitectura del ADN (features)",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "regulatory_cycles",
+      "name": "Ciclos regulatorios",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_architectural",
+      "name": "Proteínas arquitectónicas (NAPs)",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_loop",
+      "name": "Loops físicos de ADN (geometría)",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_loop_abinitio",
+      "name": "Candidatos de loops de ADN",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:treemm",
+          "name": "TREEMM",
+          "role": "motivos de promotor",
+          "origin": "decorator",
+          "url": "http://genome.jouy.inra.fr/~pnicolas/treemm/",
+          "license": "gpl",
+          "source_type": "automatic_tool"
+        }
+      ]
+    },
+    {
+      "id": "functional_prior",
+      "name": "Prior funcional de TF",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 8,
+      "sources": [
+        {
+          "source_id": "SRC:afdb",
+          "name": "AlphaFold DB",
+          "role": "estructura y curaduría",
+          "origin": "decorator",
+          "url": "https://alphafold.ebi.ac.uk/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "homología y dominios",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "anotación y ontología",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "homología y dominios",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "anotación y ontología",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "estructura y curaduría",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "estructura y curaduría",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "anotación y ontología",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "dna_supercoiling",
+      "name": "Supercoiling y torsión del ADN",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_binding_proteins",
+      "name": "Proteínas de unión al ADN",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 7,
+      "sources": [
+        {
+          "source_id": "SRC:dbtbs",
+          "name": "DBTBS",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "http://dbtbs.hgc.jp/",
+          "license": "academic_registration",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:diamond",
+          "name": "DIAMOND",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "https://github.com/bbuchfink/diamond",
+          "license": "gpl3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "ontología y anotación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios y homología",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "ontología y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "ligand_pathway_match",
+      "name": "Calces ligando–vía",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:chebi",
+          "name": "ChEBI",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/chebi/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:prodoric",
+          "name": "PRODORIC",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://www.prodoric.de/",
+          "license": "academic",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "curaduría regulatoria",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:rhea",
+          "name": "Rhea",
+          "role": "reacciones y metabolitos",
+          "origin": "decorator",
+          "url": "https://www.rhea-db.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "ptm_evidence",
+      "name": "Evidencia PTM de fósforo en TFs",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:go",
+          "name": "Gene Ontology",
+          "role": "ontología y anotación",
+          "origin": "decorator",
+          "url": "https://geneontology.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:hmmer",
+          "name": "HMMER",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "http://hmmer.org/",
+          "license": "bsd3",
+          "source_type": "automatic_tool"
+        },
+        {
+          "source_id": "SRC:pfam",
+          "name": "Pfam / InterPro",
+          "role": "dominios",
+          "origin": "decorator",
+          "url": "https://www.ebi.ac.uk/interpro/",
+          "license": "cc0_members_vary",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:uniprot",
+          "name": "UniProt / Swiss-Prot",
+          "role": "ontología y anotación",
+          "origin": "decorator",
+          "url": "https://www.uniprot.org/",
+          "license": "cc_by_4.0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "closure_audit",
+      "name": "Auditoría de cierre de lazos",
+      "category": "regulación",
+      "scope": "species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "dna_interface_mapping",
+      "name": "Mapeo interfaz PDB → gen/TF",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 1,
+      "sources": [
+        {
+          "source_id": "SRC:pdb",
+          "name": "PDB / wwPDB",
+          "role": "estructuras PDB locales",
+          "origin": "decorator",
+          "url": "https://www.wwpdb.org/",
+          "license": "cc0",
+          "source_type": "public_db"
+        }
+      ]
+    },
+    {
+      "id": "operon_regulator_candidates",
+      "name": "Candidatos teóricos de reguladores por operón",
+      "category": "regulación",
+      "scope": "catalog_species",
+      "n_sources": 0,
+      "sources": []
+    },
+    {
+      "id": "validation",
+      "name": "Validación y benchmarks",
+      "category": "validación",
+      "scope": "benchmark",
+      "n_sources": 4,
+      "sources": [
+        {
+          "source_id": "SRC:bsgatlas",
+          "name": "BSGatlas",
+          "role": "gold curado y genomas",
+          "origin": "decorator",
+          "url": "https://bsgatlas.raikowski.com/",
+          "license": "unknown",
+          "source_type": "curated_derived"
+        },
+        {
+          "source_id": "SRC:dbtbs",
+          "name": "DBTBS",
+          "role": "gold curado y genomas",
+          "origin": "decorator",
+          "url": "http://dbtbs.hgc.jp/",
+          "license": "academic_registration",
+          "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:ncbi",
+          "name": "NCBI RefSeq / GenBank",
+          "role": "gold curado y genomas",
+          "origin": "decorator",
+          "url": "https://www.ncbi.nlm.nih.gov/",
+          "license": "public_data_policies",
+          "source_type": "public_db"
+        },
+        {
+          "source_id": "SRC:regulondb",
+          "name": "RegulonDB",
+          "role": "gold curado y genomas",
+          "origin": "decorator",
+          "url": "https://regulondb.ccg.unam.mx/",
+          "license": "academic_noncommercial",
+          "source_type": "curated_db"
+        }
+      ]
+    }
+  ]
+}

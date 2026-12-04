@@ -66,6 +66,10 @@ def test_english_differs_from_spanish():
 def test_tr_and_textos_resolve_language():
     i18n.set_language("en")
     assert i18n.tr("Idioma") == "Language"
+    assert i18n.tr("🗺️ Metabolismo") == "🗺️ Metabolism"
+    assert i18n.tr("⚖️ Composición") == "⚖️ Composition"
+    i18n.set_language("zh")
+    assert i18n.tr("🗺️ Metabolismo") == "🗺️ 代谢"
     assert i18n.tr("cadena que no existe") == "cadena que no existe"
     from textos import T
 
@@ -77,3 +81,62 @@ def test_tr_and_textos_resolve_language():
 def test_unknown_language_falls_back_to_spanish():
     i18n.set_language("xx")
     assert i18n.get_language() == "es"
+
+# ------------------------------------------------ chrome de Streamlit
+def test_selectbox_empty_gets_translated_placeholder():
+    from i18n import _inject_placeholder
+
+    kwargs: dict = {"index": None}
+    _inject_placeholder("selectbox", kwargs)
+    assert kwargs["placeholder"] == "Elige una opción"
+
+    i18n.set_language("en")
+    kwargs = {"index": None}
+    _inject_placeholder("selectbox", kwargs)
+    assert kwargs["placeholder"] == "Choose an option"
+
+    i18n.set_language("zh")
+    kwargs = {"index": None}
+    _inject_placeholder("selectbox", kwargs)
+    assert kwargs["placeholder"] == "请选择一个选项"
+
+
+def test_selectbox_with_default_or_explicit_placeholder_is_untouched():
+    from i18n import _inject_placeholder
+
+    # Con selección por defecto (index=0 por omisión) no se inyecta nada.
+    kwargs: dict = {}
+    _inject_placeholder("selectbox", kwargs)
+    assert "placeholder" not in kwargs
+
+    # El placeholder explícito del llamador manda y se traduce con tr().
+    kwargs = {"index": None, "placeholder": "Mi marcador"}
+    _inject_placeholder("selectbox", kwargs)
+    assert kwargs["placeholder"] == "Mi marcador"
+
+
+def test_multiselect_empty_gets_translated_placeholder():
+    from i18n import _inject_placeholder
+
+    i18n.set_language("es")
+    kwargs: dict = {}
+    _inject_placeholder("multiselect", kwargs)
+    assert kwargs["placeholder"] == "Elige una o más opciones"
+
+    # Con una selección por defecto el marcador no se ve: no se inyecta.
+    kwargs = {"default": ["a"]}
+    _inject_placeholder("multiselect", kwargs)
+    assert "placeholder" not in kwargs
+
+    i18n.set_language("en")
+    kwargs = {}
+    _inject_placeholder("multiselect", kwargs)
+    assert kwargs["placeholder"] == "Choose one or more options"
+
+
+def test_placeholder_keys_are_in_catalogs():
+    source = set(_json("_source.json"))
+    for key in ("Elige una opción", "Elige una o más opciones"):
+        assert key in source, key
+        for lang in ("en", "zh"):
+            assert _json(f"{lang}.json")[key].strip(), f"{lang}: {key}"

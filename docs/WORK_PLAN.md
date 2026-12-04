@@ -256,3 +256,7 @@ sin holdout no hay precisión
 sin experimento no hay “confirmed”
 sin evidencia no hay cierre
 ```
+
+---
+
+_Última modificación: 2026-11-25._

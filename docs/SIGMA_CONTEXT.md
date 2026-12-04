@@ -39,7 +39,7 @@
 ## 1. Capas y principio
 
 La evaluación existente separa datos, localización, motivo, asignación,
-contexto e integración ([`SIGMA_LAYERED_EVAL.md`](SIGMA_LAYERED_EVAL.md)).
+contexto e integración ([`archivo/sigma/SIGMA_LAYERED_EVAL.md`](archivo/sigma/SIGMA_LAYERED_EVAL.md)).
 Esta capa cubre la **capa 4** con una regla explícita:
 
 ```text
@@ -240,7 +240,7 @@ modo no se usa en la vía principal.
 
 La capa no cambia ninguna de estas filas (escala 0). Esta tabla usa
 **top-1 estricto en todos los TSS**, incluidos los 124 multietiqueta. La
-tabla de `SIGMA_LAYERED_EVAL.md` usa top-3 en los multietiqueta (para no
+tabla de `archivo/sigma/SIGMA_LAYERED_EVAL.md` usa top-3 en los multietiqueta (para no
 penalizar un top-1 único), por eso sus recalls de σ38/σ24 son mayores; no es
 una discrepancia de datos. Los valores también difieren en <0,1 pp por
 desempate/redondeo.
@@ -401,7 +401,7 @@ python scripts/sigma/50_eval_layers.py \
 Pero `50_eval_layers.py` hacía `PWMS_PATH = None` y **nunca asignaba**
 `args.pwm`; `load_pwm_library` seguía usando
 `data/regulondb/gt/promoter_pwms.tsv` (E. coli). El 44,79 % era, por tanto,
-**transferencia de E. coli**, no la PWM propia. `SIGMA_LAYERED_EVAL.md` ya
+**transferencia de E. coli**, no la PWM propia. `archivo/sigma/SIGMA_LAYERED_EVAL.md` ya
 lo describía correctamente como transferencia entre especies.
 
 Corrección aplicada: `global PWMS_PATH; PWMS_PATH = args.pwm` en `main`, con
@@ -505,3 +505,7 @@ transferir E. coli, sube el top-1 de 29,69 % a 43,40 % (+13,70 pp, IC 95 %
 [11,86; 15,68]) y el top-3 de 80,68 % a 86,88 %, pero sigue por debajo de la
 mayoría trivial del 87,56 %. El 44,79 % documentado era una corrida con
 PWMs de E. coli: no se debe usar como resultado de la PWM propia.**
+
+---
+
+_Última modificación: 2026-11-25._

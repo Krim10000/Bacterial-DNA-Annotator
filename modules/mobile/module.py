@@ -6,6 +6,7 @@ from pathlib import Path
 
 from modules._summary import counts, read_tsv, write_summary
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _status(data_root: Path):
@@ -15,6 +16,7 @@ def _status(data_root: Path):
                                 "Genera con `bash scripts/mobile/run_all.sh`."))
 
 
+@credit("SRC:hmmer", "SRC:pfam", "SRC:ncbi", role="dominios y genomas")
 def _run(ctx: RunContext, genome: str) -> ModuleResult:
     path = ctx.data_root / "mobile_typing" / f"{genome}.tsv"
     if not path.exists():
@@ -40,15 +42,20 @@ MODULE = Module(
     summary="Tipado de transposones, CRISPR, AMR y profagos.",
     order=50,
     category="genómica",
+    scope="reference_species",
+    modes=('species',),
     options=(
         Option("cas", "Sistemas CRISPR-Cas", "bool", True),
         Option("crispr", "Arrays y espaciadores", "bool", True),
         Option("amr", "Resistencia a antimicrobianos", "bool", True),
         Option("prophage", "Profagos", "bool", True),
     ),
-    docs="docs/AGENT_MOBILE_BUILDER.md",
+    docs="modules/mobile/README.md",
     input_kind="genome",
     run_label="Resumir móviles",
+    consumes=("mobile_typing",),
+    produces=("mobile_summary",),
+    deliverable="mobile_summary",
     run_fn=_run,
     status_fn=_status,
     estimate_fn=lambda cfg: "~25 min por barrido de 10 genomas",

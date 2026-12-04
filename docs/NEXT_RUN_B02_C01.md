@@ -36,3 +36,7 @@ BATCH = "/kaggle/input/datasets/camilorojas00/possible-enzimes/b02_c01.tsv"
 esmfold_out/pdb/*.pdb
 esmfold_out/metrics.tsv
 ```
+
+---
+
+_Última modificación: 2026-11-23._

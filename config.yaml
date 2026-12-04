@@ -1,4 +1,4 @@
-project_root: .
+project_root: .  # relativo a la raíz del repo; scripts/lib/io.py lo resuelve
 data:
   raw_dir: data/raw
   tokenizer_dir: data/tokenizer

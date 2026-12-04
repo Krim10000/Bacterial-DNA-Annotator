@@ -541,6 +541,7 @@ def main():
             efector = cnt.most_common(1)[0][0] if cnt else None
             status = "family_prior" if efector else "unknown"
         sites = []
+        region = ""
         if args.tier == "estandar":
             region = upstream(seqs.get(g["contig"], ""), g)
         # PWM restringidos a la familia del candidato; si no hay, solo el del homólogo
@@ -556,8 +557,10 @@ def main():
             hit = pwm_lc.get(best["gene"].lower())
             if hit:
                 sub_pwms[hit[0]] = hit[1]
-        if len(sub_pwms) > 8:                      # acota coste: 8 PWM por familia
-            sub_pwms = dict(list(sub_pwms.items())[:8])
+        if args.tier == "estandar" and (sub_pwms or pwms):
+            # Acota coste: 8 PWM por familia, pero SIEMPRE escanea.
+            if len(sub_pwms) > 8:
+                sub_pwms = dict(list(sub_pwms.items())[:8])
             sites = scan_sites(region, sub_pwms or pwms, bg_get)
         rows.append({"gen": g["gene"], "contig": g["contig"], "inicio": g["start"],
                      "fin": g["end"], "hebra": g["strand"], "aa": len(g["protein"]),

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Anotador de ADN bacteriano
+GenericName=Anotador bacteriano
+Comment=Abre la interfaz web del pipeline de anotación de ADN bacteriano
+Exec=/home/camilo/Documentos/GitHub/DNA_TOKEN_BAC/dna_poc/lanzar.sh
+TryExec=/home/camilo/Documentos/GitHub/DNA_TOKEN_BAC/dna_poc/lanzar.sh
+Path=/home/camilo/Documentos/GitHub/DNA_TOKEN_BAC/dna_poc
+Icon=/home/camilo/Documentos/GitHub/DNA_TOKEN_BAC/dna_poc/assets/icon.png
+Terminal=true
+Categories=Science;
+Keywords=DNA;bacteria;anotacion;bioinformatica;genoma;
+StartupNotify=true
+StartupWMClass=Anotador ADN

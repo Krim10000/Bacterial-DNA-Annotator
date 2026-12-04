@@ -32,10 +32,30 @@ from i18n import (  # noqa: E402
     tr,
     tr_tree,
 )
+from status_i18n import status_label, translate_status_columns  # noqa: E402
 from metabolism import build_network  # noqa: E402
-from requirements_ui import render_requirements, render_glossary  # noqa: E402
 from help_ui import render_help  # noqa: E402
 from pipeline_adapter import run_in_memory  # noqa: E402
+import onboarding  # noqa: E402
+import pages as pages_registry  # noqa: E402
+import persona  # noqa: E402
+import context  # noqa: E402
+import shell  # noqa: E402
+import home  # noqa: E402
+import runs_view  # noqa: E402
+import status_view  # noqa: E402
+import annotate_wizard  # noqa: E402
+import autopoiesis_closure_view  # noqa: E402
+import result_view  # noqa: E402
+import section_regulation  # noqa: E402
+import section_structure  # noqa: E402
+import catalog_view  # noqa: E402
+import downloads_view  # noqa: E402
+import benchmarks_view  # noqa: E402
+import api_view  # noqa: E402
+import usability_view  # noqa: E402
+import local_fold_view  # noqa: E402
+from module_pipeline import run_chain  # noqa: E402
 from downloads_ui import render_module_reports  # noqa: E402
 from active_sites import for_gap as active_sites_for_gap  # noqa: E402
 from hypotheses_ui import render_hypotheses  # noqa: E402
@@ -97,13 +117,21 @@ import credits  # noqa: E402
 import downloads_ui  # noqa: E402
 import module_ui  # noqa: E402
 import browser  # noqa: E402
-import sigma_view  # noqa: E402
-import labels_view  # noqa: E402
-import regulatory_view  # noqa: E402
-import pockets_view  # noqa: E402
-import mechanistic_view  # noqa: E402
-import mechanistic_3d_view  # noqa: E402
-import sigma_pockets_view  # noqa: E402
+import protein_cost_view  # noqa: E402
+# Los datos de navegación (etiquetas, menú, ?modo=) se declaran una sola
+# vez en pages.py; app.py solo los importa para no duplicar la lista.
+from pages import (  # noqa: E402
+    LEGACY_REDIRECTS,
+    MENU_GROUPS,
+    MODE_LABEL_FALLBACK,
+    MODE_LABELS,
+    MODE_QUERY_ALIASES,
+    MODE_QUERY_VALUES,
+    TREE_MODE_LABEL,
+    flat_menu_modes,
+    menu_group_for,
+    mode_from_query,
+)
 from pathways import (  # noqa: E402
     PATHWAYS,
     catalog,
@@ -150,6 +178,12 @@ except Exception:  # ejecutado como script suelto
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+#: Columnas de estado técnico: solo se traducen en la copia que se pinta;
+#: las descargas TSV conservan el valor crudo.
+STATUS_COLUMNS = ("status", "transport_status", "direction_status",
+                  "review_status", "closure_status", "homolog_status",
+                  "complex_status", "review_class", "classification")
+
 DATA_ROOT = Path(os.environ.get("DNA_DATA_ROOT", str(PROJECT / "data")))
 OUT_ROOT = Path(os.environ.get("DNA_OUT_ROOT", str(PROJECT / "out_fl")))
 UI_CFG = Path(__file__).resolve().parents[1] / ".cache" / "ui_config.json"
@@ -279,13 +313,16 @@ def render_gaps() -> None:
         keep = [c for c in ("genome","gap","domain","query","seqid","start","end","closure_status","direction_status","support") if c in cl.columns]
         sub = sub.merge(cl[keep], on=["genome","gap"], how="left", suffixes=("","_cl"))
     statuses = sorted(df["status"].unique())
-    sel = st.multiselect("Estado", statuses, default=statuses, key="gap_status", help=T["help_estado"])
+    sel = st.multiselect("Estado", statuses, default=statuses,
+                         format_func=status_label, key="gap_status",
+                         help=T["help_estado"])
     sub = sub[sub["status"].isin(sel)]
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Brechas", len(sub), help=T["gaps_m_total"])
     c2.metric("Soporte ≥10", int((sub["support_400"] >= 10).sum()),
               help=T["gaps_m_support"])
-    c3.metric("Novel", int((sub["status"] == "novel").sum()), help=T["gaps_m_novel"])
+    c3.metric(str(status_label("novel")).capitalize(),
+              int((sub["status"] == "novel").sum()), help=T["gaps_m_novel"])
     c4.metric("Con transporte",
               int((sub.get("transport_status", "") == "transport_reaction_only").sum()),
               help=T["gaps_m_transport"])
@@ -324,10 +361,15 @@ def render_gaps() -> None:
 - **Falso positivo**: el hueco no es real.
 """)
     cause_cols = [c for c in ("gap","cause","review_status","transport_status","homolog_status","status_reason","review_reason") if c in sub.columns]
-    st.dataframe(sub[cause_cols].head(100), width="stretch", hide_index=True)
+    st.dataframe(
+        translate_status_columns(sub[cause_cols].head(100),
+                                 [c for c in STATUS_COLUMNS if c in cause_cols]),
+        width="stretch", hide_index=True)
     cols = ["gap","chebi","support_400","role","origin","status","status_reason",
             "transport_status","direction_status","review_status","hmm_evidence","domain","query"]
-    st.dataframe(sub[[c for c in cols if c in sub.columns]],
+    shown = [c for c in cols if c in sub.columns]
+    st.dataframe(translate_status_columns(sub[shown],
+                                         [c for c in STATUS_COLUMNS if c in shown]),
                  width="stretch", hide_index=True)
     # panel de evidencia
     if len(sub):
@@ -395,9 +437,15 @@ def render_gaps() -> None:
         rdf = csv_cached(str(rpath))
         st.markdown("#### Clasificación por gap (capa de revisión)")
         cls = sorted(rdf["classification"].unique())
-        csel = st.multiselect("Clase", cls, default=cls, key="gap_review_class", help=T["help_clase"])
+        csel = st.multiselect("Clase", cls, default=cls,
+                              format_func=status_label, key="gap_review_class",
+                              help=T["help_clase"])
         rview = rdf[rdf["classification"].isin(csel)]
-        st.dataframe(rview.head(200), width="stretch", hide_index=True)
+        st.dataframe(
+            translate_status_columns(rview.head(200),
+                                     [c for c in STATUS_COLUMNS
+                                      if c in rview.columns]),
+            width="stretch", hide_index=True)
         st.download_button("⬇️ Revisión de gaps (TSV)", rview.to_csv(sep="\t", index=False),
                            file_name="gap_review.tsv", mime="text/plain")
         st.caption(T["gaps_review"])
@@ -406,9 +454,14 @@ def render_gaps() -> None:
         edf = csv_cached(str(epath))
         st.markdown("#### Evidencia por gap (lotes 01+02)")
         est = sorted(edf["status"].unique())
-        esel = st.multiselect("Estado evidencia", est, default=est, key="gap_ev_status")
+        esel = st.multiselect("Estado evidencia", est, default=est,
+                              format_func=status_label, key="gap_ev_status")
         eview = edf[(edf["genome"] == genome) & edf["status"].isin(esel)]
-        st.dataframe(eview.head(200), width="stretch", hide_index=True)
+        st.dataframe(
+            translate_status_columns(eview.head(200),
+                                     [c for c in STATUS_COLUMNS
+                                      if c in eview.columns]),
+            width="stretch", hide_index=True)
         st.download_button("⬇️ Evidencia de gaps (TSV)", eview.to_csv(sep="\t", index=False),
                            file_name="gap_evidence.tsv", mime="text/plain")
         st.caption("Homología + dominio son ejes separados; `not_checked` no es ausencia. "
@@ -463,7 +516,7 @@ def render_origin() -> None:
         return
     r = row.iloc[0]
     c1, c2, c3 = st.columns(3)
-    c1.metric("Estado", str(r["status"]), help=T["origin_m_state"])
+    c1.metric("Estado", status_label(r["status"]), help=T["origin_m_state"])
     c2.metric("Posición oriC",
               f"{int(float(r['position'])):,}" if str(r["position"]) else "n/d",
               help=T["origin_m_pos"])
@@ -541,7 +594,9 @@ def render_closures() -> None:
     genome = st.selectbox("Genoma", genomes, key="clo_genome", help=T["help_genoma"])
     sub = df[df["genome"] == genome].copy()
     states = sorted(df["closure_status"].dropna().unique())
-    sel = st.multiselect("Estado", states, default=states, key="clo_state", help=T["help_estado"])
+    sel = st.multiselect("Estado", states, default=states,
+                         format_func=status_label, key="clo_state",
+                         help=T["help_estado"])
     sub = sub[sub["closure_status"].isin(sel)]
     c = st.columns(5)
     c[0].metric("Cierres", len(sub), help=T["closures_m_total"])
@@ -551,24 +606,28 @@ def render_closures() -> None:
                 "candidate_thermo_unknown": T["closures_m_unknown"]}
     for i, key in enumerate(["candidate_thermo_forward", "candidate_thermo_reversible",
                              "candidate_thermo_reverse", "candidate_thermo_unknown"], 1):
-        c[i].metric(key.replace("candidate_", ""),
+        c[i].metric(str(status_label(key)).capitalize(),
                     int((sub["closure_status"] == key).sum()), help=_cl_help[key])
     st.caption(T["filter_hint"])
     cols = [c for c in ("gap","domain","query","seqid","start","end","closure_status",
                          "direction_status","thermo_dg","review_status","source","support")
             if c in sub.columns]
-    st.dataframe(sub[cols], width="stretch", hide_index=True)
+    st.dataframe(translate_status_columns(sub[cols],
+                                         [c for c in STATUS_COLUMNS if c in cols]),
+                 width="stretch", hide_index=True)
     if len(sub):
         gap_sel = st.selectbox("Ver evidencia de…", sub["gap"].tolist(), key="clo_detail")
         r = sub[sub["gap"] == gap_sel].iloc[0]
-        st.markdown(f"### {gap_sel} · `{r.get('closure_status','')}`")
+        st.markdown(f"### {gap_sel} · `{status_label(r.get('closure_status',''))}`")
         st.write(f"**Dominio:** {r.get('domain','')} · **ORF:** {r.get('query','')}")
         st.write(f"**Locus:** {r.get('seqid','')}:{r.get('start','')}-{r.get('end','')} · "
                  f"**Soporte 400:** {r.get('support','')}")
         st.write(f"**Fuente del cierre:** {r.get('source','')}")
-        st.write(f"**Dirección:** {r.get('direction_status','')} · **ΔG′:** {r.get('thermo_dg','')} kJ/mol")
+        st.write(f"**Dirección:** {status_label(r.get('direction_status',''))} · "
+                 f"**ΔG′:** {r.get('thermo_dg','')} kJ/mol")
         st.write(f"**Motivo:** {r.get('direction_reason','')} · **Reacción:** {r.get('thermo_reaction','')}")
-        st.write(f"**Revisión:** {r.get('review_status','') or 'sin revisar'}")
+        st.write(f"**Revisión:** "
+                 f"{status_label(r.get('review_status') or 'sin revisar')}")
         gff = DATA_ROOT / "metabolism" / "closures_gff" / f"{genome}.gff3"
         st.code(str(gff))
         st.markdown("Fuentes: [Rhea](https://www.rhea-db.org/) · "
@@ -827,7 +886,9 @@ def render_mapping() -> None:
     fam = st.selectbox("Familia", fams, key="map_fam")
     sub = df[df["family"] == fam].copy()
     states = sorted(sub["status"].unique())
-    sel = st.multiselect("Estado", states, default=states, key="map_status", help=T["help_estado"])
+    sel = st.multiselect("Estado", states, default=states,
+                         format_func=status_label, key="map_status",
+                         help=T["help_estado"])
     sub = sub[sub["status"].isin(sel)]
     c = st.columns(5)
     c[0].metric("Brechas", len(sub), help=T["mapping_m_total"])
@@ -836,9 +897,13 @@ def render_mapping() -> None:
                  "homolog_low": T["mapping_m_low"],
                  "no_homolog": T["mapping_m_none"]}
     for i, k in enumerate(("homolog_strong","homolog_weak","homolog_low","no_homolog"), 1):
-        c[i].metric(k, int((sub["status"] == k).sum()), help=_map_help[k])
-    st.dataframe(sub[["genome","gap","support","transport","best_acc","pident","qcov","status"]],
-                 width="stretch", hide_index=True)
+        c[i].metric(status_label(k),
+                    int((sub["status"] == k).sum()), help=_map_help[k])
+    _mcols = ["genome","gap","support","transport","best_acc","pident","qcov","status"]
+    st.dataframe(
+        translate_status_columns(sub[_mcols],
+                                 [c for c in STATUS_COLUMNS if c in _mcols]),
+        width="stretch", hide_index=True)
     st.download_button("⬇️ Mapeo (TSV)", sub.to_csv(sep="\t", index=False),
                        file_name=f"{fam}_mapping.tsv", mime="text/plain")
     st.caption(credits.line("diamond"))
@@ -1183,139 +1248,158 @@ GENOME_CHOICES = (
 
 
 def _global_genome() -> str:
-    """Genoma elegido en la barra lateral; lo comparten todas las pestañas."""
-    g = st.session_state.get("genoma_global")
-    if g in GENOME_CHOICES:
-        return g
-    return GENOME_CHOICES[0] if GENOME_CHOICES else ""
+    """Genoma del contexto único de la GUI (Mi genoma)."""
+    try:
+        return context.context_genome()
+    except Exception:  # noqa: BLE001 - antes de inicializar el contexto
+        g = st.session_state.get("genoma_global")
+        if g in GENOME_CHOICES:
+            return g
+        return GENOME_CHOICES[0] if GENOME_CHOICES else ""
+
+
+def _active_genome() -> str:
+    """Genoma activo según :mod:`context` (puede ser uno subido)."""
+    return _global_genome()
+
+
+def _active_data_root() -> Path:
+    """Raíz de datos del contexto: proyecto o staging de un FASTA subido."""
+    try:
+        return context.context_data_root()
+    except Exception:  # noqa: BLE001
+        return DATA_ROOT
+
+
+def _open_run(run: dict | None) -> None:
+    """Abre una corrida guardada como Mi genoma y va a su resumen."""
+    if not run:
+        return
+    genome = str(run.get("genome") or "")
+    if genome:
+        try:
+            context.set_context(
+                genome,
+                origin=str(run.get("source") or "subida"),
+                data_root=str(run.get("data_root") or DATA_ROOT),
+                label=str(run.get("label") or ""),
+                run_id=str(run.get("id") or ""),
+            )
+        except Exception:  # noqa: BLE001
+            pass
+    st.session_state["last_run_view"] = run
+    _go_to_mode("resumen")
+
+
+def _apply_url_state() -> None:
+    """Aplica ``?modo=``, ``?contexto=`` y el legado ``?genoma=``."""
+    # 1) Modo (compatibilidad total con enlaces históricos).
+    try:
+        _query_mode = pages_registry.mode_from_query(st.query_params.get("modo"))
+    except Exception:  # noqa: BLE001
+        _query_mode = None
+    if _query_mode and _query_mode != st.session_state.get("_mode_from_url"):
+        labels = _mode_labels()
+        st.session_state["mode_key"] = _query_mode
+        st.session_state["mode_sel"] = labels.get(_query_mode, _query_mode)
+        st.session_state["_mode_from_url"] = _query_mode
+    # 1b) Subvista pedida por URL (?vista=sigma, ?vista=metales…).
+    try:
+        _query_vista = st.query_params.get("vista")
+    except Exception:  # noqa: BLE001
+        _query_vista = None
+    if _query_vista:
+        st.session_state["_preferred_subview"] = str(_query_vista)
+
+    # 2) Contexto nuevo.
+    try:
+        _query_ctx = st.query_params.get("contexto")
+    except Exception:  # noqa: BLE001
+        _query_ctx = None
+    _ctx = None
+    if _query_ctx:
+        try:
+            _ctx = context.context_from_query(_query_ctx)
+        except Exception:  # noqa: BLE001
+            _ctx = None
+    if _ctx is not None and _ctx.genome:
+        if _ctx.genome != st.session_state.get("_ctx_from_url"):
+            _existing = context.get_context()
+            if _existing.is_open and _existing.genome == _ctx.genome:
+                # Misma especie: conservar origen y data_root (demo/subida).
+                st.session_state["_ctx_from_url"] = _ctx.genome
+            else:
+                _origin, _root = "catalogo", DATA_ROOT
+                try:  # recuperar una corrida guardada (subida) si existe
+                    import runs as _runs
+
+                    _run = _runs.find_run_for_genome(_ctx.genome, out_root=OUT_ROOT)
+                    if _run:
+                        _origin = str(_run.get("source") or "subida")
+                        _root = str(_run.get("data_root") or DATA_ROOT)
+                except Exception:  # noqa: BLE001
+                    pass
+                context.set_context(_ctx.genome, origin=_origin,
+                                    data_root=_root)
+                st.session_state["_ctx_from_url"] = _ctx.genome
+    else:
+        # 3) Legado ?genoma=: abre el genoma del catálogo.
+        try:
+            _query_genome = st.query_params.get("genoma")
+        except Exception:  # noqa: BLE001
+            _query_genome = None
+        if _query_genome and _query_genome != st.session_state.get("_genome_from_url"):
+            context.set_context(_query_genome, origin="catalogo",
+                                data_root=DATA_ROOT)
+            st.session_state["_genome_from_url"] = _query_genome
+
+
+def _resolve_page_key() -> str:
+    """Página activa; las páginas antiguas redirigen a su página consolidada."""
+    page = str(st.session_state.get("mode_key") or "")
+    labels = _mode_labels()
+    if not pages_registry.get_page(page):
+        legacy = mode_key_from_label(st.session_state.get("mode_sel"), labels)
+        page = legacy if pages_registry.get_page(legacy) else "home"
+    target, subview = pages_registry.canonical_page(page)
+    if target is None:
+        return "home"
+    if target.key != page:  # redirección de modo antiguo
+        st.session_state["mode_key"] = target.key
+        st.session_state["mode_sel"] = labels.get(target.key, target.key)
+        if subview:
+            st.session_state[f"subview_{target.key}"] = subview
+        try:
+            st.query_params["modo"] = pages_registry.MODE_QUERY_VALUES.get(
+                target.key, target.key)
+        except Exception:  # noqa: BLE001
+            pass
+    preferred = st.session_state.pop("_preferred_subview", None)
+    if preferred and target.key in ("regulacion", "structure",
+                                     "catalogo", "descargas"):
+        st.session_state[f"subview_{target.key}"] = str(preferred)
+    return target.key
+
+
+def _render_annotate_page() -> None:
+    """Wizard de anotación + plantilla de resultado."""
+    res = annotate_wizard.render(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode)
+    if not res:
+        return
+    run = st.session_state.get("last_annotation_run")
+    result_view.render_annotation_result(
+        res, run=run, profile=persona.get_profile(), navigate=_go_to_mode)
 
 
 # ---------------------------------------------------------------------------
-# Navegación lateral: datos y funciones puras (sin Streamlit)
+# Navegación lateral: datos declarados en webapp/pages.py
 # ---------------------------------------------------------------------------
-# ``mode_sel`` sigue guardando la etiqueta visible (compatibilidad con enlaces
-# y con el estado anterior). ``mode_key`` guarda la clave canónica y es lo que
-# usa el despacho, para que cambiar de idioma no rompa la selección.
-TREE_MODE_LABEL = "🌳 Árbol de vida"
-
-MODE_LABELS: dict[str, str] = {
-    "annotate": "mode_annotate",
-    "browser": "mode_browser",
-    "sigma": "mode_sigma",
-    "labels": "mode_labels",
-    "regulatory": "mode_regulatory",
-    "tree": "mode_tree",
-    "pathways": "mode_pathways",
-    "modules": "mode_modules",
-    "reports": "mode_reports",
-    "hypotheses": "mode_hypotheses",
-    "credits": "mode_credits",
-    "references": "mode_references",
-}
-
-MENU_GROUPS: tuple[dict, ...] = (
-    {
-        "id": "anotar",
-        "title": "Anotar",
-        "icon": "🧬",
-        "caption": "Sube uno o varios FASTA y anótalos.",
-        "modes": ("annotate",),
-    },
-    {
-        "id": "explorar",
-        "title": "Explorar genoma",
-        "icon": "🧭",
-        "caption": "Navegador, sigmas, pockets y árbol de vida del genoma activo.",
-        "modes": ("browser", "sigma", "labels", "regulatory", "tree", "references"),
-    },
-    {
-        "id": "catalogo",
-        "title": "Catálogo",
-        "icon": "📚",
-        "caption": "Rutas y módulos de los 400; no cambian la especie activa.",
-        "modes": ("pathways", "modules"),
-    },
-    {
-        "id": "reportes",
-        "title": "Reportes",
-        "icon": "📥",
-        "caption": "Descargas e hipótesis estructurales ya calculadas.",
-        "modes": ("reports", "hypotheses"),
-    },
-    {
-        "id": "creditos",
-        "title": "Créditos",
-        "icon": "🙏",
-        "caption": "Autores, herramientas y límites.",
-        "modes": ("credits",),
-    },
-)
-
-# Valores de ``?modo=`` aceptados. Los primeros son los históricos: no se
-# eliminan para no romper enlaces compartidos.
-MODE_QUERY_ALIASES: dict[str, str] = {
-    "navegador": "browser",
-    "browser": "browser",
-    "sigmas": "sigma",
-    "sigma": "sigma",
-    "etiquetas": "labels",
-    "labels": "labels",
-    "regulacion": "regulatory",
-    "regulatory": "regulatory",
-    "rutas": "pathways",
-    "hipotesis": "hypotheses",
-    "hipótesis": "hypotheses",
-    "hypotheses": "hypotheses",
-    "referencias": "references",
-    "references": "references",
-    "creditos": "credits",
-    "créditos": "credits",
-    "reportes": "reports",
-    "descargas": "reports",
-    "modulos": "modules",
-    "módulos": "modules",
-    "modules": "modules",
-    "anotar": "annotate",
-    "arbol": "tree",
-    "árbol": "tree",
-    "tree": "tree",
-}
-
-# Valor canónico que se escribe en la URL al navegar desde el menú.
-MODE_QUERY_VALUES: dict[str, str] = {
-    "annotate": "anotar",
-    "browser": "navegador",
-    "sigma": "sigmas",
-    "labels": "etiquetas",
-    "regulatory": "regulacion",
-    "tree": "arbol",
-    "pathways": "rutas",
-    "modules": "modulos",
-    "reports": "reportes",
-    "hypotheses": "hipotesis",
-    "credits": "creditos",
-    "references": "referencias",
-}
-
-
-def flat_menu_modes() -> tuple[str, ...]:
-    """Todas las claves de modo, en el orden en que se muestran."""
-    return tuple(mode for group in MENU_GROUPS for mode in group["modes"])
-
-
-def menu_group_for(mode_key: str) -> str | None:
-    """Bloque del menú al que pertenece una clave de modo."""
-    for group in MENU_GROUPS:
-        if mode_key in group["modes"]:
-            return group["id"]
-    return None
-
-
-def mode_from_query(value: str | None) -> str | None:
-    """Traduce ``?modo=`` a clave canónica; ``None`` si no se reconoce."""
-    if not value:
-        return None
-    return MODE_QUERY_ALIASES.get(str(value).strip().lower())
+# ``mode_sel`` sigue guardando la etiqueta visible (compatibilidad con
+# enlaces y con el estado anterior). ``mode_key`` guarda la clave canónica
+# y es lo que usa el despacho, para que cambiar de idioma no rompa la
+# selección. Los dicts (MODE_LABELS, MENU_GROUPS, MODE_QUERY_*) y las
+# funciones flat_menu_modes/menu_group_for/mode_from_query se importan de
+# pages.py; no se editan aquí.
 
 
 def mode_key_from_label(label: str | None,
@@ -1334,6 +1418,17 @@ def active_species_label(genome: str | None) -> str:
     return f"Especie activa: {genome or 'sin genoma'}"
 
 
+def active_species_origin(genome: str | None, catalog: list[str] | tuple[str, ...]) -> str:
+    """Origen visible de la especie activa: catálogo, FASTA subido o demo."""
+    if not genome:
+        return "sin especie"
+    if genome == "demo":
+        return "Demo"
+    if genome in set(catalog):
+        return "Catálogo"
+    return "FASTA subido"
+
+
 def resolve_active_genome(requested: str | None,
                           options: Sequence[str]) -> str:
     """Elige el genoma pedido si existe; nunca bloquea ``demo``.
@@ -1348,8 +1443,9 @@ def resolve_active_genome(requested: str | None,
 
 
 CATALOG_SPECIES_NOTE = (
-    "Los módulos de catálogo (Rutas metabólicas y Módulos) usan los 400 "
-    "genomas y no cambian la especie activa."
+    "Los módulos de catálogo usan los 400 genomas y no cambian la especie "
+    "activa. Las rutas metabólicas tienen una vista de especie activa y otra "
+    "de catálogo."
 )
 
 
@@ -1696,8 +1792,15 @@ def render_targets() -> None:
                "AFDB solo cubre homólogos conocidos; el ORF exacto requiere ESMFold/ColabFold.")
 
 
-def render_pathways() -> None:
-    st.subheader("🧪 Rutas metabólicas")
+def render_pathways(default_scope: str | None = None) -> None:
+    if default_scope:
+        # Al entrar desde “Metabolismo” o “Catálogo”, el alcance inicial es el
+        # de la vista; el usuario puede cambiarlo dentro sin que se reinicie.
+        if st.session_state.get("_pathway_mode") != default_scope:
+            st.session_state["pathway_scope"] = normalize_pathway_scope(default_scope)
+            st.session_state["_pathway_mode"] = default_scope
+    st.subheader("🗺️ Rutas metabólicas" if default_scope == PATHWAY_SCOPE_SPECIES
+                 else "🧪 Rutas metabólicas")
     st.caption(
         "Elige primero el alcance: el **genoma activo** o el **catálogo de 400** "
         "genomas ya calculados. Cada pestaña responde una pregunta distinta; "
@@ -1812,11 +1915,6 @@ TOOL_LABEL = {
 
 
 @st.cache_data(show_spinner=False)
-def tools_cached() -> dict:
-    return detect_tools()
-
-
-@st.cache_data(show_spinner=False)
 def bell_wav() -> bytes:
     """Campana de dos tonos (880 y 1320 Hz) con caída exponencial."""
     rate = 22050
@@ -1837,518 +1935,27 @@ def bell_wav() -> bytes:
     return buf.getvalue()
 
 
-def render_result(res: dict) -> None:
-    st.subheader(f"🧬 {res['name']}")
-    c1, c2, c3, c4, c5, c6 = st.columns(6)
-    c1.metric("Contigs", res["contigs"], help=T["res_contigs"])
-    c2.metric("Tamaño", f"{res['bp']:,} pb", help=T["res_size"])
-    c3.metric("GC", f"{res['gc']*100:.1f}%", help=T["res_gc"])
-    c4.metric("CDS", res["stats"].get("cds", 0), help=T["res_cds"])
-    c5.metric("tRNA / rRNA",
-              f"{res['stats'].get('trna', 0)} / {res['stats'].get('rrna', 0)}",
-              help=T["res_rna"])
-    c6.metric("Desiertos", len(res.get("deserts", [])), help=T["res_deserts"])
-
-    coverage = res.get("coverage", 0.0)
-    n_regions = res["stats"].get("regions", 0)
-    n_deserts = len(res.get("deserts", []))
-    st.progress(min(1.0, coverage),
-                text=f"{coverage*100:.1f}% del genoma anotado")
-    st.caption(T["res_coverage"])
-    st.success(
-        f"{coverage*100:.1f}% del genoma anotado. "
-        f"Quedan {n_regions} posibles brechas y {n_deserts} desiertos ≥3 kb."
-    )
-    with st.expander("📄 Informe detallado (descargable)"):
-        st.markdown(res.get("report_md", ""))
-        st.download_button(
-            "⬇️ Descargar informe (Markdown)", res.get("report_md", ""),
-            file_name=f"{res['genome']}_report.md", mime="text/markdown",
-        )
-    st.caption(T["res_next"])
-    st.caption(credits.line("pyrodigal", "diamond", "hmmer", "trnascan",
-                            "barrnap", "esm"))
-
-    tabs = st.tabs(["🔎 Genes fantasma", "🏜️ Desiertos", "🧪 Brechas",
-                    "📥 Descargas", "🧾 Features", "🔬 Hipótesis estructural",
-                    "🧬 Función y origen", "🧫 Membrana",
-                    "📐 Regulación (reglas)", "🧊 Estructura 3D",
-                    "🔀 Comparar genomas"])
-
-    with tabs[0]:
-        if res["candidates"]:
-            df = pd.DataFrame(res["candidates"])
-            cols = [c for c in ["contig", "start", "end", "strand", "aa_len",
-                                "start_codon", "codon_llr", "rbs", "esm_llr",
-                                "rank", "n_genomes", "label", "label_confidence"]
-                    if c in df.columns]
-            st.caption(
-                f"{len(df):,} ORFs no anotados · "
-                f"{sum(1 for r in res['candidates'] if r['rank'] >= 0.75)} de tier alto · "
-                "cada fila lleva etiqueta, fuente y confianza"
-            )
-            st.caption(T["res_ghost"])
-            st.dataframe(
-                df[cols].sort_values("rank", ascending=False).head(100),
-                width="stretch", hide_index=True,
-            )
-        else:
-            st.info("No se generaron ORFs no anotados.")
-
-    with tabs[1]:
-        if res.get("deserts"):
-            ddf = pd.DataFrame(res["deserts"])
-            dcols = [c for c in ["contig", "start", "end", "length", "gc",
-                                 "ghost_orfs", "conserved_orfs", "label",
-                                 "label_confidence"] if c in ddf.columns]
-            st.caption(T["res_deserts_tab"])
-            st.dataframe(ddf[dcols].sort_values("length", ascending=False),
-                         width="stretch", hide_index=True)
-        else:
-            st.info("No se encontraron desiertos ≥3 kb.")
-
-    with tabs[2]:
-        met = res.get("metabolic")
-        if res.get("metabolic_error"):
-            st.warning(res["metabolic_error"])
-        elif not met:
-            st.info("Activa «Construir red metabólica y brechas» para calcularlas.")
-        else:
-            m1, m2, m3 = st.columns(3)
-            m1.metric("Reacciones", met["reactions"])
-            m2.metric("Brechas", met["n_gaps"])
-            m3.metric("Con soporte", sum(1 for g in met["gaps"] if g["support"] > 0))
-            st.caption(f"Red: {met['source']} · {met['proteins']} proteínas.")
-            if met["gaps"]:
-                dfg = pd.DataFrame(met["gaps"])
-                show = [c for c in ("gap","chebi","support","role","origin","status",
-                                    "status_reason","direction_status","transport_status","homolog_status","review_class","closure_status","pathways") if c in dfg.columns]
-                st.dataframe(dfg[show].head(100), width="stretch", hide_index=True)
-                gap_sel = st.selectbox("Ver fuentes de evidencia de…", dfg["gap"].tolist(), key="up_gap_detail")
-                r = dfg[dfg["gap"] == gap_sel].iloc[0]
-                st.markdown(f"### {gap_sel} · `{r.get('status','')}`")
-                with st.expander("1 · Trazado y soporte (Rhea + 400 genomas)", expanded=True):
-                    st.write(f"**Soporte:** {r.get('support','')}/400")
-                    st.write(f"**Motivo:** {r.get('status_reason','')}")
-                    st.write(f"**Fuente:** {r.get('evidence_source','Rhea + 400 genomas')}")
-                    st.write(f"**Familia KEGG:** {r.get('pathways','sin ruta')}")
-                    st.write(f"**Homólogo de productor:** {r.get('homolog_status','no comprobado')} "
-                             f"{r.get('homolog_acc','') or ''} {r.get('homolog_pident','') or ''}")
-                with st.expander("2 · Transporte"):
-                    st.write(f"**Estado:** {r.get('transport_status','no comprobado')}")
-                    st.write(f"**Reacción Rhea:** {r.get('transport_rhea','') or '—'}")
-                    st.write(f"**Transportador:** {r.get('transporter_acc','') or '—'} · "
-                             f"pident {r.get('transport_pident','') or '—'} · "
-                             f"qcov {r.get('transport_qcov','') or '—'}")
-                with st.expander("3 · Dirección y termodinámica"):
-                    st.write(f"**Estado:** {r.get('direction_status','direction_unspecified')}")
-                    st.write(f"**Motivo:** {r.get('direction_reason','Rhea master UN')}")
-                    st.write(f"**Termodinámica:** {r.get('thermo_status','pending')}")
-                    st.markdown("Fuentes: [Rhea direcciones](https://www.rhea-db.org/help/reaction%2Dside%2Ddirection) · "
-                                "[eQuilibrator](https://doi.org/10.1093/nar/gkab1106) · [TECRDB](https://doi.org/10.1093/bioinformatics/bth314)")
-                with st.expander("4 · HMM de confirmación"):
-                    if met.get("hmm_hits"):
-                        st.dataframe(pd.DataFrame(met["hmm_hits"]).head(20), width="stretch", hide_index=True)
-                    else:
-                        st.write("Sin hits HMM para este genoma/brecha.")
-                with st.expander("5 · Cierre por estructura (ESMFold)"):
-                    render_esmfold_closure(r, res.get("proteins", []),
-                                           key_prefix=f"up_{res['genome']}_{gap_sel}")
-                    if res.get("esmfold_closure"):
-                        st.markdown("##### Resultados de cierre por estructura")
-                        st.dataframe(pd.DataFrame(res["esmfold_closure"]),
-                                     width="stretch", hide_index=True)
-                from family_logic import explain_families
-                fr = explain_families(met["gaps"])
-                if fr:
-                    st.markdown("#### Familias de rutas")
-                    st.dataframe(pd.DataFrame(fr[:12]), width="stretch", hide_index=True)
-                sug = [g for g in met["gaps"] if g.get("homolog_rhea")]
-                if sug:
-                    st.markdown("#### Sugerencias de mapeo")
-                    st.dataframe(pd.DataFrame(sug)[["gap","homolog_acc","homolog_rhea","homolog_ec","mapping_suggestion"]].head(20),
-                                 width="stretch", hide_index=True)
-                    st.caption("Sugerencias revisables: no modifican la red automáticamente.")
-                st.download_button(
-                    "⬇️ Brechas (TSV)", dfg.to_csv(sep="\t", index=False),
-                    file_name=f"{res['genome']}_gaps.tsv", mime="text/plain",
-                )
-            st.caption(T["gaps_support_help"])
-            kc = kegg_catalog_from_net(set(met.get("net", [])),
-                                       set(met.get("gap_producers", [])),
-                                       DATA_ROOT, OUT_ROOT)
-            if kc:
-                st.markdown("#### Rutas KEGG con señal en esta red")
-                st.dataframe(pd.DataFrame(kc[:20]), width="stretch", hide_index=True)
-            if met.get("hmm_hits"):
-                st.markdown("#### HMM de confirmación")
-                st.dataframe(pd.DataFrame(met["hmm_hits"]).head(50),
-                             width="stretch", hide_index=True)
-    with tabs[3]:
-        st.caption(T["res_downloads"])
-        d1, d2, d3, d4 = st.columns(4)
-        d1.download_button(
-            "⬇️ GFF3", res["gff"], file_name=f"{res['genome']}.gff3",
-            mime="text/plain", width="stretch",
-        )
-        d2.download_button(
-            "⬇️ Proteínas (FASTA)", res["proteins_fasta"],
-            file_name=f"{res['genome']}_proteins.faa", mime="text/plain",
-            width="stretch",
-        )
-        d3.download_button(
-            "⬇️ Candidatos (TSV)", res["candidates_tsv"],
-            file_name=f"{res['genome']}_ghost_candidates.tsv", mime="text/plain",
-            width="stretch",
-        )
-        d4.download_button(
-            "⬇️ Desiertos (TSV)", deserts_tsv(res.get("deserts", [])),
-            file_name=f"{res['genome']}_deserts.tsv", mime="text/plain",
-            width="stretch",
-        )
-
-    with tabs[4]:
-        st.caption(T["res_features"])
-        if res["features"]:
-            st.dataframe(pd.DataFrame(res["features"]).head(500), width="stretch")
-        else:
-            st.info("No se anotaron features.")
-
-    with tabs[5]:
-        render_hypotheses(res)
-
-    with tabs[6]:
-        render_help("complejos", key_prefix=f"complex_{res['genome']}")
-        render_module_reports("complex", PROJECT, key_prefix=f"complex_{res['genome']}")
+def _render_module_chain(report: dict) -> None:
+    steps = report.get("steps") or []
+    if not steps:
+        return
+    with st.expander("🧩 Módulos derivados ejecutados tras la anotación",
+                     expanded=False):
         st.caption(
-            "Caracterización automática de proteínas en tres caminos: "
-            "A función nombrada, B uncharacterized/DUF, C sin hit Swiss-Prot. "
-            "El origen se predice con ORCA + GC skew; DoriC solo aplica a "
-            "genomas con accession conocido."
+            "Cada módulo solo arranca si su dependencia terminó. Si falta un "
+            "insumo, se omite con el motivo; no se inventan resultados."
         )
-        st.caption(
-            "Etiquetas: A = función nombrada; B = homólogo no caracterizado/DUF; "
-            "C = sin hit Swiss-Prot. `evidence_strength` = strong/moderate/weak/"
-            "none. Una homología fuerte no es una función confirmada."
-        )
-        fun = res.get("functional")
-        if res.get("functional_error"):
-            st.warning(res["functional_error"])
-        if fun:
-            f1, f2, f3, f4 = st.columns(4)
-            f1.metric("Proteínas", fun.get("n_proteins", 0))
-            f2.metric("Con hit", fun.get("n_hits", 0))
-            f3.metric("Cobertura", f"{100*fun.get('match_rate', 0):.1f}%")
-            f4.metric("A / B / C", " / ".join(
-                str(fun.get("paths", {}).get(k, 0)) for k in ("A", "B", "C")))
-            if fun.get("warnings"):
-                for w in fun["warnings"]:
-                    st.warning(w)
-            rows = fun.get("rows") or []
-            if rows:
-                with st.expander("Límites CPU/GPU de A/B/C y estructura"):
-                    st.markdown(
-                        "- **A/B/C:** clasificación por homología Swiss-Prot. "
-                        "A no es función confirmada; C no es ausencia de función.\n"
-                        "- **B estructural:** CPU busca modelos AFDB locales; "
-                        "no pliega ni filtra automáticamente.\n"
-                        "- **C dominios:** hmmscan contra un panel Pfam curado; "
-                        "es una hipótesis de familia, no una función.\n"
-                        "- **GPU:** AlphaFold-Multimer/Boltz/ESMFold local para "
-                        "estructura; no cambia la etiqueta A/B/C.\n"
-                        "- **Regla:** ninguna estructura cierra una brecha."
-                    )
-                st.caption(
-                    "`subunit_hint=named_subunit` solo significa que el producto "
-                    "del hit contiene 'subunit' o 'component'. No prueba que sea "
-                    "una subunidad ni que pertenezca a un complejo. "
-                    "Ver docs/SUBUNIT_NAMES.md."
-                )
-                hint_n = sum(1 for r in rows
-                             if r.get("subunit_hint") == "named_subunit")
-                b_afdb = sum(1 for r in rows
-                             if r.get("structural_status") == "afdb_model_available")
-                c_dom = sum(1 for r in rows if r.get("domain"))
-                c_ctx = sum(1 for r in rows if r.get("context_hypothesis"))
-                c_tmhmm = sum(1 for r in rows
-                              if r.get("tmhmm_status") == "ok")
-                c_remote = sum(1 for r in rows
-                               if r.get("remote_status") == "hit")
-                b_filtered = sum(1 for r in rows
-                                 if str(r.get("filter_status", "")).startswith("evaluated"))
-                st.caption(f"Con pista de nombre: **{hint_n}** proteínas. "
-                           f"Es una pista débil, no una etiqueta.")
-                st.caption(f"B con modelo AFDB local: **{b_afdb}**. "
-                           f"B con filtros evaluados: **{b_filtered}**. "
-                           f"C con dominio Pfam: **{c_dom}**. "
-                           f"C con contexto: **{c_ctx}**; "
-                           f"C con TMHMM: **{c_tmhmm}**. "
-                           f"B/C con homología remota: **{c_remote}**. "
-                           "Modelo/dominio/contexto no confirman función ni complejo.")
-                dfp = pd.DataFrame(rows)
-                f1, f2 = st.columns(2)
-                paths = sorted(x for x in dfp.get("path", pd.Series()).dropna().unique())
-                pick_paths = f1.multiselect("Filtrar camino", paths, default=paths,
-                                            key="pp_paths")
-                cstat = sorted(x for x in dfp.get("complex_status", pd.Series()).dropna().unique())
-                pick_cstat = f2.multiselect("Filtrar complejo", cstat, default=cstat,
-                                            key="pp_cstat")
-                view = dfp
-                if pick_paths:
-                    view = view[view["path"].isin(pick_paths)]
-                if pick_cstat and "complex_status" in view:
-                    view = view[view["complex_status"].isin(pick_cstat)]
-                st.dataframe(view.head(500), width="stretch", hide_index=True)
-                st.download_button(
-                    "⬇️ Caminos de proteínas (TSV)",
-                    view.to_csv(sep="\t", index=False),
-                    file_name=f"{res['genome']}_protein_paths.tsv",
-                    mime="text/plain",
-                )
-            comp = res.get("complexes")
-            if comp:
-                st.markdown("#### 🧩 Complejos por vecindad, catálogo y ortología")
-                st.caption(
-                    "Solo genes del mismo contig y hebra dentro de la ventana. "
-                    "La vecindad no demuestra interacción física. "
-                    "Color: verde = completo; azul = transferido inferido; "
-                    "amarillo = sospecha/incompleto; naranja = ambiguo; "
-                    "gris = no evaluado."
-                )
-                crs = comp.get("complexes") or []
-                suspected = sum(1 for c in crs
-                                if c.get("status") == "complex_suspected")
-                candidates = sum(1 for c in crs
-                                 if c.get("status") == "complex_candidate")
-                c1, c2, c3, c4, c5 = st.columns(5)
-                c1.metric("Completos", comp.get("n_complete", 0))
-                c2.metric("Incompletos", comp.get("n_incomplete", 0))
-                c3.metric("Ambiguos", comp.get("n_ambiguous", 0))
-                c4.metric("Sospecha fuerte", suspected)
-                c5.metric("Candidatos", candidates)
-                with st.expander("Cómo leer los complejos y el amarillo"):
-                    st.markdown(
-                        "- **Verde:** firma curada completa.\n"
-                        "- **Azul:** complejo transferido desde K-12 por "
-                        "ortología recíproca; nivel B, no experimental.\n"
-                        "- **Amarillo:** se sospecha un complejo incompleto o "
-                        "candidato; **no cierra la brecha**.\n"
-                        "- **Naranja:** más de un complejo compatible.\n"
-                        "- **Gris:** no evaluado.\n\n"
-                        "Una brecha solo se asocia a un complejo si una EC/Rhea "
-                        "del complejo produce exactamente su metabolito. "
-                        "La estructura cuaternaria no se predice: se sospecha."
-                    )
-                if crs:
-                    st.dataframe(pd.DataFrame(crs), width="stretch",
-                                 hide_index=True)
-                    st.download_button(
-                        "⬇️ Complejos (TSV)",
-                        pd.DataFrame(crs).to_csv(sep="\t", index=False),
-                        file_name=f"{res['genome']}_complexes.tsv",
-                        mime="text/plain",
-                    )
-                nc = res.get("ncrna")
-                if nc and nc.get("ok") and nc.get("n"):
-                    st.markdown("#### 🧬 ncRNA (Rfam local)")
-                    ndf = pd.DataFrame(nc.get("rows") or [])
-                    st.dataframe(ndf, width="stretch", hide_index=True)
-                    st.caption(
-                        "ncRNA por cmsearch contra un subconjunto Rfam local; "
-                        "es una hipótesis de familia, no una validación experimental."
-                    )
-                    st.download_button(
-                        "⬇️ ncRNA (TSV)",
-                        ndf.to_csv(sep="\t", index=False),
-                        file_name=f"{res['genome']}.ncrna.tsv",
-                        mime="text/plain",
-                    )
-                tax = res.get("taxonomy")
-                if tax:
-                    st.markdown("#### 🧭 Taxonomía local")
-                    render_help("taxonomia", key_prefix=f"tax_{res['genome']}")
-                    render_module_reports("taxonomy", PROJECT, key_prefix=f"tax_{res['genome']}")
-                    if tax.get("status") != "ok":
-                        st.info(f"Taxonomía no disponible: {tax.get('reason','')}")
-                    else:
-                        trows = tax.get("rows") or []
-                        tdf = pd.DataFrame(trows)
-                        st.dataframe(tdf, width="stretch", hide_index=True)
-                        st.caption(
-                            "Normalización de un JSON local ya precalculado; "
-                            "no se valida especie por ANI ni red. Un rango "
-                            "ausente no es evidencia negativa."
-                        )
-                        st.download_button(
-                            "⬇️ Taxonomía (TSV)",
-                            tdf.to_csv(sep="\t", index=False),
-                            file_name=f"{res['genome']}.taxonomy.tsv",
-                            mime="text/plain",
-                        )
-        else:
-            st.info("Anotación funcional no ejecutada: falta DIAMOND o Swiss-Prot.")
-        o = res.get("oric")
-        if res.get("oric_error"):
-            st.warning(res["oric_error"])
-        if o:
-            st.markdown("#### 🧭 Origen de replicación")
-            c1, c2, c3 = st.columns(3)
-            c1.metric("Estado", str(o.get("status", "n/d")))
-            c2.metric("Posición", f"{o.get('position'):,}" if o.get("position") else "n/d")
-            c3.metric("Confianza", f"{float(o.get('confidence') or 0):.2f}")
-            st.caption(f"{o.get('validated_by','')} · {o.get('reason','')}")
-            st.download_button(
-                "⬇️ oriC (GFF3)", oric_engine.gff_text(o),
-                file_name=f"{res['genome']}.oric.gff3", mime="text/plain",
-            )
-        else:
-            st.info("ORCA no ejecutado: falta el modelo o la dependencia orcapy.")
-
-    with tabs[7]:
-        render_help("membrana", key_prefix=f"mem_{res['genome']}")
-        render_module_reports("membrane", PROJECT, key_prefix=f"mem_{res['genome']}")
-        mem = res.get("membrane")
-        st.caption(
-            "Membrana/transporte: hmmscan contra un panel Pfam curado, "
-            "hidropatía tipo Kyte-Doolittle, señal péptido y lipobox. "
-            "Son heurísticas; no sustituyen TMHMM/SignalP/LipoP."
-        )
-        if not mem:
-            st.info("Membrana no ejecutada. Requiere hmmscan y el panel Pfam.")
-        elif not mem.get("ok"):
-            st.warning(f"No se pudo ejecutar membrana: {mem.get('reason', '')}")
-        else:
-            df = pd.DataFrame(mem.get("rows") or [])
-            if df.empty:
-                st.info("Sin filas de membrana para este genoma.")
-            else:
-                c1, c2, c3 = st.columns(3)
-                c1.metric("Filas", len(df))
-                c2.metric("Alta", int((df.get("confidence") == "high").sum())
-                          if "confidence" in df else 0)
-                c3.metric("Transportadores",
-                          int((df.get("type") == "transporter").sum())
-                          if "type" in df else 0)
-                st.dataframe(df, width="stretch", hide_index=True)
-                st.download_button(
-                    "⬇️ Membrana (TSV)",
-                    df.to_csv(sep="\t", index=False),
-                    file_name=f"{res['genome']}_membrane.tsv", mime="text/plain",
-                )
-                if mem.get("gff"):
-                    st.download_button(
-                        "⬇️ Membrana (GFF3)", Path(mem["gff"]).read_text(),
-                        file_name=f"{res['genome']}_membrane.gff3",
-                        mime="text/plain",
-                    )
-
-    with tabs[8]:
-        render_help("operones", key_prefix=f"op_{res['genome']}")
-        render_module_reports("regulation", PROJECT, key_prefix=f"op_{res['genome']}")
-        render_help("regulacion", key_prefix=f"reg_{res['genome']}")
-        st.caption(
-            "Operones y promotores **putativos** construidos por reglas sobre "
-            "las features de este FASTA. `evidence=rule_based`: son hipótesis, "
-            "no evidencia experimental. Un operón se agrupa por mismo "
-            "contig/hebra con hueco ≤ 300 pb; el promotor es una ventana fija "
-            "de 50 pb upstream y una coincidencia de consenso -35 TTGACA / "
-            "-10 TATAAT (espaciador 15-19)."
-        )
-        reg = res.get("regulation")
-        if res.get("regulation_error"):
-            st.warning(f"Regulación automática no ejecutada: "
-                       f"{res['regulation_error']}")
-        elif not reg:
-            st.info("Regulación automática no ejecutada para este genoma.")
-        elif not reg.get("ok"):
-            st.warning(f"No se pudo construir la regulación: "
-                       f"{reg.get('reason', '')}")
-        else:
-            ops = reg.get("rows") or []
-            proms = reg.get("promoter_rows") or []
-            c1, c2, c3 = st.columns(3)
-            c1.metric("Operones", len(ops))
-            c2.metric("Promotores", len(proms))
-            c3.metric("Con caja -10/-35",
-                      sum(1 for p in proms if p.get("box_found") == "yes"))
-            st.caption(
-                "Cada fila declara `evidence=rule_based`, `confidence` "
-                "(low/medium) y `limitation`. Ninguna etiqueta demuestra "
-                "cotranscripción ni un TSS; no se usan RegulonDB/DBTBS ni red."
-            )
-            if ops:
-                st.markdown("##### Operones")
-                dfo = pd.DataFrame(ops)
-                cols = [c for c in ("operon_id", "contig", "strand", "start",
-                                    "end", "n_genes", "genes",
-                                    "max_internal_gap", "confidence",
-                                    "limitation") if c in dfo.columns]
-                st.dataframe(dfo[cols], width="stretch", hide_index=True)
-                st.download_button(
-                    "⬇️ Operones (TSV)",
-                    dfo.to_csv(sep="\t", index=False),
-                    file_name=f"{res['genome']}.operons_auto.tsv",
-                    mime="text/plain", key=f"dl_ops_{res['genome']}",
-                )
-            else:
-                st.info("Sin operones putativos para este genoma.")
-            if proms:
-                st.markdown("##### Promotores putativos")
-                dfp = pd.DataFrame(proms)
-                cols = [c for c in ("promoter_id", "operon_id", "contig",
-                                    "strand", "gene_id", "start", "end",
-                                    "box35", "mm35", "box10", "mm10",
-                                    "spacer", "score", "box_found",
-                                    "confidence") if c in dfp.columns]
-                st.dataframe(dfp[cols], width="stretch", hide_index=True)
-                st.download_button(
-                    "⬇️ Promotores (TSV)",
-                    dfp.to_csv(sep="\t", index=False),
-                    file_name=f"{res['genome']}.promoters_auto.tsv",
-                    mime="text/plain", key=f"dl_proms_{res['genome']}",
-                )
-            else:
-                st.info("Sin promotores putativos para este genoma.")
-
-    with tabs[9]:
-        st.caption(
-            "Visor de coordenadas PDB. Puedes subir un PDB/mmCIF o indicar una "
-            "ruta local. Una estructura experimental, AFDB o ESMFold no confirma "
-            "función, sustrato, interfaz ni cierra brechas."
-        )
-        use_b = st.checkbox("Colorear por B-factor/RMSX", value=False,
-                            key=f"pdb_b_{res['genome']}")
-        up = st.file_uploader("Subir PDB/mmCIF", type=["pdb", "ent", "cif"],
-                              key=f"pdb_up_{res['genome']}")
-        if up is not None:
-            structure_viewer.render(
-                up.read().decode("utf-8", errors="replace"),
-                key=f"pdb_upload_{res['genome']}",
-                caption=f"Archivo subido: {up.name}", bfactor=use_b,
-            )
-        else:
-            path_pdb = st.text_input(
-                "Ruta local a PDB/mmCIF",
-                key=f"pdb_path_{res['genome']}",
-                placeholder="results/<genoma>_esmfold/modelo.pdb",
-            )
-            if path_pdb:
-                structure_viewer.render(
-                    path_pdb, key=f"pdb_local_{res['genome']}",
-                    caption=f"Ruta: {path_pdb}", bfactor=use_b,
-                )
-
-    with tabs[10]:
-        render_compare()
+        st.dataframe(pd.DataFrame(steps), hide_index=True, width="stretch")
+        st.caption(f"Tiempo total: {report.get('elapsed', '—')} s · "
+                   f"raíz temporal: `{report.get('staging', '')}`")
 
 
 def _mode_labels() -> dict[str, str]:
-    """Etiquetas visibles de cada clave; ``tree`` no vive en ``textos.T``."""
-    tree_label = tr(TREE_MODE_LABEL)
+    """Etiquetas visibles; nunca mostrar claves crudas ni reutilizar el árbol."""
     labels: dict[str, str] = {}
     for key, textos_key in MODE_LABELS.items():
         value = T.get(textos_key)
-        labels[key] = value if value else tree_label
+        labels[key] = value if value else MODE_LABEL_FALLBACK.get(key, key)
     return labels
 
 
@@ -2358,7 +1965,7 @@ def _resolve_mode_key(labels: Mapping[str, str]) -> str:
     if current in labels:
         return current
     current = mode_key_from_label(st.session_state.get("mode_sel"), labels)
-    return current or "annotate"
+    return current or "home"
 
 
 def _go_to_mode(mode_key: str) -> None:
@@ -2367,7 +1974,14 @@ def _go_to_mode(mode_key: str) -> None:
     if mode_key not in labels:
         return
     st.session_state["mode_key"] = mode_key
+    st.session_state["nav_page"] = mode_key
     st.session_state["mode_sel"] = labels[mode_key]
+    try:  # el contexto también viaja en la URL
+        genome = context.context_genome()
+        if genome:
+            st.query_params["contexto"] = f"mi_genoma:{genome}"
+    except Exception:  # noqa: BLE001
+        pass
     # Se recuerda el ?modo= aplicado para no reaplicarlo en cada rerun (eso
     # dejaría el menú bloqueado). Si la URL se edita, el valor cambia y sí se
     # aplica; si el navegador no permite escribirla, se marca el valor viejo.
@@ -2381,155 +1995,92 @@ def _go_to_mode(mode_key: str) -> None:
         st.session_state["_mode_from_url"] = previous
 
 
-def _go_to_sigma() -> None:
-    """Atajo: abre Módulos con el anotador de sigmas seleccionado."""
-    st.session_state["module_selected"] = "sigma"
-    _go_to_mode("modules")
-
-
-def _render_more_block() -> None:
-    """Accesos rápidos de la parte superior: glosario, reportes y créditos."""
-    with st.sidebar.popover("➕ " + tr("Más"),
-                            help=tr("Glosario, reportes y créditos")):
-        st.markdown("**📖 " + tr("Glosario y límites") + "**")
-        render_glossary()
-        st.divider()
-        st.button("📥 " + tr("Reportes y descargas"), key="more_reports",
-                  width="stretch", on_click=_go_to_mode, args=("reports",))
-        st.button("🙏 " + tr("Créditos y herramientas"), key="more_credits",
-                  width="stretch", on_click=_go_to_mode, args=("credits",))
-        st.divider()
-        st.button("🧪 " + tr("Anotador de sigmas"), key="more_sigma",
-                  width="stretch", on_click=_go_to_sigma)
-
-
-def _render_sidebar_menu() -> str:
-    """Dibuja el menú agrupado y devuelve la clave canónica activa."""
-    labels = _mode_labels()
-    current = _resolve_mode_key(labels)
-    st.session_state["mode_key"] = current
-    st.session_state["mode_sel"] = labels[current]
-    for i, group in enumerate(MENU_GROUPS):
-        st.sidebar.markdown(
-            f"**{group['icon']} {tr(group['title'])}**")
-        st.sidebar.caption(tr(group["caption"]))
-        for mode_key in group["modes"]:
-            st.sidebar.button(
-                labels[mode_key],
-                key=f"nav_{mode_key}",
-                type="primary" if mode_key == current else "secondary",
-                width="stretch",
-                on_click=_go_to_mode,
-                args=(mode_key,),
-            )
-        if i < len(MENU_GROUPS) - 1:
-            st.sidebar.divider()
-    return current
-
-
 def main() -> None:
     init_language()
-    language_selector()
-    st.title(tr("🧬 Anotador de ADN bacteriano"))
-    st.caption(T["app_subtitle"])
-    render_requirements()
-    with st.expander(tr("Anotar por lote (CLI)")):
-        st.code("python -m webapp.pipeline genoma.fna --outdir results/ --threads 8\n"
-                "python -m webapp.pipeline genoma.fna --outdir results/ \\\n"
-                "  --esmfold \"neuros nap\" --esmfold-gaps 3 \\\n"
-                "  --structure-evidence --structural-annotation --structural-filters \\\n"
-                "  --structure-manifest manifest.tsv")
-        st.caption("Misma ruta que la GUI, sin Streamlit: GFF, proteínas, brechas, "
-                   "transporte, cierre por estructura, informe y summary.json. "
-                   "Ver docs/NEUROSNAP_API.md.")
-    with st.expander("¿Cómo funciona?"):
-        st.markdown(
-            "1. Subes uno o varios FASTA.\n"
-            "2. Marcas los análisis y parámetros.\n"
-            "3. Pulsas **Anotar**.\n"
-            "4. Descargas GFF3, proteínas, candidatos y desiertos, todos etiquetados.\n\n"
-            "El flujo es **automático**: no hay decisiones durante la ejecución. "
-            "Cada etiqueta declara su fuente y su nivel de confianza."
-        )
+    persona.ensure_profile()
+    context.ensure_context(DATA_ROOT)
+    _apply_url_state()
+    shell.render_header(DATA_ROOT, OUT_ROOT)
 
-    # enlace directo: ?modo=rutas&layout=B&genoma=demo
-    try:
-        # ?modo= se aplica cuando cambia respecto al último aplicado. Así un
-        # enlace compartido funciona y editar la URL también, sin que el menú
-        # quede bloqueado tras navegar con los botones.
-        _query_mode = mode_from_query(st.query_params.get("modo"))
-        if (_query_mode
-                and _query_mode != st.session_state.get("_mode_from_url")):
-            _query_labels = _mode_labels()
-            st.session_state["mode_key"] = _query_mode
-            st.session_state["mode_sel"] = _query_labels[_query_mode]
-            st.session_state["_mode_from_url"] = _query_mode
-    except Exception:
-        pass
+    mode_key = _resolve_page_key()
+    shell.render_navigation(mode_key, DATA_ROOT)
 
-    # La especie activa va siempre por encima del menú y es la única fuente de
-    # verdad para los módulos de especie. Los de catálogo no la cambian.
-    _reg = DATA_ROOT / "regulation"
-    _opts = (sorted(d.name for d in _reg.iterdir()
-                    if d.is_dir() and (d / "genes.tsv").exists())
-             if _reg.exists() else [])
-    # El demo ya no compite con los 400 genomas reales; solo aparece si no
-    # hay ningún genoma anotado (instalación sin datos).
-    if DEMO_GENOME and not _opts:
-        _opts = ["demo"]
+    active_page = pages_registry.get_page(mode_key)
+    if active_page is not None and active_page.audience == "experto" \
+            and not persona.is_expert():
+        st.warning(tr("Esta página es del modo experto (sub-perfil de "
+                      "Investigación)."))
+        if st.button("🧪 " + tr("Activar modo experto"),
+                     key="expert_enable_here"):
+            persona.set_expert(True)
+            st.rerun()
+        if st.button(tr("Volver a Inicio"), key="expert_go_home"):
+            _go_to_mode("home")
+        return
+    if active_page is not None and not persona.can_see_audience(active_page.audience):
+        st.warning(tr("Esta sección es solo para el perfil Investigación."))
+        if st.button(tr("Volver a Inicio"), key="advanced_go_home"):
+            _go_to_mode("home")
+        return
 
-    # ?genoma= se aplica al entrar y cuando la URL cambia, incluido demo. El
-    # marcador evita que un enlace viejo fije la especie tras cambiarla.
-    try:
-        _query_genome = st.query_params.get("genoma")
-    except Exception:
-        _query_genome = None
-    if (_query_genome
-            and _query_genome != st.session_state.get("_genome_from_url")):
-        st.session_state["genoma_global"] = _query_genome
-        if _query_genome in _opts:
-            st.session_state["active_genome_sel"] = _query_genome
-        st.session_state["_genome_from_url"] = _query_genome
+    # --- Páginas nuevas del rediseño (Fase 0/1) -----------------------------
+    if mode_key == "home":
+        home.render(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode,
+                    open_run=_open_run)
+        return
+    if mode_key == "resumen":
+        home.render_context_summary(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode)
+        return
+    if mode_key == "runs":
+        runs_view.render(OUT_ROOT, navigate=_go_to_mode, open_run=_open_run)
+        return
+    if mode_key == "status":
+        status_view.render(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode)
+        return
+    if mode_key == "annotate":
+        _render_annotate_page()
+        return
 
-    _cur = resolve_active_genome(st.session_state.get("genoma_global"), _opts)
-    st.sidebar.markdown("### 🦠 " + tr("Especie activa"))
-    if _opts:
-        _sel = st.sidebar.selectbox(
-            tr("Especie activa"), _opts,
-            index=_opts.index(_cur) if _cur in _opts else 0,
-            key="active_genome_sel", help=tr(
-                "Genoma que usan los módulos de especie. Los módulos de catálogo "
-                "muestran los 400 y no cambian esta selección."),
-        )
-        st.session_state["genoma_global"] = _sel
-        st.sidebar.markdown(f"**{active_species_label(_sel)}**")
-        st.sidebar.caption(tr(CATALOG_SPECIES_NOTE))
-        if _sel == "demo":
-            st.sidebar.caption(tr(species_scope_note("demo")))
-        # Mantiene ?genoma= alineado con el selector. Si el navegador no
-        # permite escribirlo, se recuerda el valor anterior para no reaplicarlo.
-        _previous_qp_genome = None
-        try:
-            _previous_qp_genome = st.query_params.get("genoma")
-            if (_previous_qp_genome
-                    and _previous_qp_genome != _sel):
-                st.query_params["genoma"] = _sel
-            st.session_state["_genome_from_url"] = (
-                st.query_params.get("genoma") or _sel)
-        except Exception:
-            st.session_state["_genome_from_url"] = _previous_qp_genome
-    else:
-        st.sidebar.markdown(f"**{active_species_label('')}**")
-        st.sidebar.caption(tr("Sin genomas anotados."))
+    # Aviso de contexto para las páginas de "Mi genoma".
+    _page = pages_registry.get_page(mode_key)
+    if _page is not None and _page.requirement == "species":
+        if not _active_genome():
+            st.warning(tr("No hay genoma abierto. Sube un FASTA o abre la demo."))
+            c1, c2 = st.columns(2)
+            with c1:
+                if st.button("🚀 " + tr("Analizar un FASTA"), key="ctx_go_annotate"):
+                    _go_to_mode("annotate")
+            with c2:
+                if st.button("🧬 " + tr("Usar la demo"), key="ctx_go_demo"):
+                    context.open_demo(DATA_ROOT)
+                    st.rerun()
+            st.stop()
+            return
+        st.caption(
+            f"🦠 **{_active_genome()}** · {context.origin_label()} · "
+            f"{tr('datos')}: `{_active_data_root()}`")
 
-    # Bloque "Más" arriba del menú: glosario, reportes y créditos.
-    _render_more_block()
-    # Menú lateral agrupado en bloques (Anotar / Explorar / Catálogo /
-    # Reportes / Créditos). ``mode_sel`` se mantiene sincronizado.
-    mode_key = _render_sidebar_menu()
-
-    if mode_key == "references":
-        reference_genomes.render(DATA_ROOT, OUT_ROOT)
+    if mode_key == "catalogo":
+        catalog_view.render(DATA_ROOT, OUT_ROOT,
+                            subview=st.session_state.get("subview_catalogo"),
+                            navigate=_go_to_mode)
+        return
+    if mode_key == "descargas":
+        downloads_view.render(OUT_ROOT, PROJECT,
+                              subview=st.session_state.get("subview_descargas"),
+                              navigate=_go_to_mode)
+        return
+    if mode_key == "benchmarks":
+        benchmarks_view.render(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode)
+        return
+    if mode_key == "api":
+        api_view.render(DATA_ROOT, OUT_ROOT, navigate=_go_to_mode)
+        return
+    if mode_key == "usabilidad":
+        usability_view.render(OUT_ROOT, navigate=_go_to_mode)
+        return
+    if mode_key == "plegado_local":
+        local_fold_view.render(DATA_ROOT, OUT_ROOT)
         return
     if mode_key == "hypotheses":
         render_precomputed()
@@ -2573,254 +2124,50 @@ def main() -> None:
         taxonomy_tree_ui.render(
             DATA_ROOT, new_genome=_new_genome, new_lineage=_new_lineage)
         return
-    if mode_key == "reports":
-        downloads_ui.render(PROJECT)
-        return
     if mode_key == "modules":
-        module_ui.render(DATA_ROOT, OUT_ROOT)
+        module_ui.render(_active_data_root(), OUT_ROOT)
         return
     if mode_key == "pathways":
-        render_pathways()
+        render_pathways(default_scope=PATHWAY_SCOPE_CATALOG)
         return
-    if mode_key == "sigma":
-        elegido = st.session_state.get("genoma_global") or _global_genome()
+    if mode_key == "metabolism":
+        elegido = _active_genome()
+        if not elegido:
+            st.warning("No hay especie activa. Sube un FASTA o abre una especie "
+                       "del catálogo.")
+            return
+        render_pathways(default_scope=PATHWAY_SCOPE_SPECIES)
+        return
+    if mode_key == "autopoiesis":
+        autopoiesis_closure_view.render(
+            DATA_ROOT, OUT_ROOT, _active_genome(), navigate=_go_to_mode)
+        return
+    if mode_key == "regulacion":
+        elegido = _active_genome()
+        section_regulation.render(_active_data_root(), OUT_ROOT, elegido,
+                                  navigate=_go_to_mode)
+        return
+    if mode_key == "structure":
+        elegido = _active_genome()
+        section_structure.render(_active_data_root(), OUT_ROOT, elegido,
+                                 navigate=_go_to_mode)
+        return
+    if mode_key == "composition":
+        elegido = _active_genome()
         if not elegido:
             st.error("No hay genomas del proyecto anotados todavía.")
             return
-        tabs_sigma = st.tabs([
-            "🧪 Sigma y promotores",
-            "🕳️ Pockets (P2Rank)",
-            "⚙️ Modelo mecánico",
-            "🧬 Modelo 3D",
-            "🧫 Sigma pockets",
-        ])
-        with tabs_sigma[0]:
-            sigma_view.render(DATA_ROOT, elegido)
-        with tabs_sigma[1]:
-            pockets_view.render(DATA_ROOT, elegido)
-        with tabs_sigma[2]:
-            mechanistic_view.render(DATA_ROOT)
-        with tabs_sigma[3]:
-            mechanistic_3d_view.render(DATA_ROOT)
-        with tabs_sigma[4]:
-            sigma_pockets_view.render(DATA_ROOT)
-        return
-    if mode_key == "regulatory":
-        elegido = st.session_state.get("genoma_global") or _global_genome()
-        regulatory_view.render(DATA_ROOT, elegido)
-        return
-    if mode_key == "labels":
-        elegido = st.session_state.get("genoma_global") or _global_genome()
-        if not elegido:
-            st.error("No hay genomas del proyecto anotados todavía.")
-            return
-        labels_view.render(DATA_ROOT, elegido)
+        protein_cost_view.render(_active_data_root(), elegido)
         return
     if mode_key == "browser":
         # Una sola especie activa: se elige arriba, no se duplica aquí.
-        elegido = st.session_state.get("genoma_global") or _global_genome()
+        elegido = _active_genome()
         if not elegido:
             st.error("No hay genomas del proyecto anotados todavía. "
                      "Ejecuta primero el pipeline de los 400.")
             return
-        browser.render(DATA_ROOT, elegido)
+        browser.render(_active_data_root(), elegido)
         return
-
-    if not (DATA_ROOT / "db" / "swissprot.dmnd").exists():
-        st.info(
-            "Primera vez: faltan Swiss-Prot y Rhea. Descárgalos una sola vez con "
-            "`python -m webapp.setup_data --data-root data`."
-        )
-
-    with st.spinner("Detectando herramientas y preparando la interfaz…"):
-        tools = tools_cached()
-    with st.sidebar:
-        st.header("1 · Herramientas disponibles")
-        st.caption(T["sidebar_tools"])
-        for key, ok in tools.items():
-            label = tr(TOOL_LABEL.get(key, key))
-            desc = tr(TOOL_DESC.get(key, ""))
-            mark = "✅" if ok else "❌"
-            # la descripción va aquí, no en un tooltip: en una lista de estado
-            # el usuario necesita saber qué hace cada herramienta de un vistazo
-            st.markdown(f"{mark} **{label}** — {desc}" if desc else f"{mark} {label}")
-        st.caption("Créditos de cada herramienta, con sus autores y enlaces, "
-                   "en **🙏 Créditos y herramientas**.")
-
-        st.header("2 · Opciones de anotación")
-        st.caption(T["sidebar_options"])
-        cds = st.checkbox(
-            "CDS (pyrodigal)", value=tools["pyrodigal"],
-            disabled=not tools["pyrodigal"],
-            help=T["opt_cds"],
-        )
-        trna = st.checkbox(
-            "tRNA (tRNAscan-SE)", value=tools["trna"], disabled=not tools["trna"],
-            help=T["opt_trna"],
-        )
-        rrna = st.checkbox(
-            "rRNA (barrnap)", value=tools["rrna"], disabled=not tools["rrna"],
-            help=T["opt_rrna"],
-        )
-        ghost = st.checkbox(
-            "ORFs en regiones no anotadas", value=True,
-            help=T["opt_ghost"],
-        )
-        esm = st.checkbox(
-            "Puntuar con ESM-2 (sentido biológico)", value=tools["esm"],
-            disabled=not tools["esm"],
-            help=T["opt_esm"],
-        )
-        deserts = st.checkbox(
-            "Desiertos de anotación", value=True,
-            help=T["opt_deserts"],
-        )
-        compare = st.checkbox(
-            "Comparar genomas subidos", value=True,
-            help=T["opt_compare"],
-        )
-        bell = st.checkbox("🔔 Sonar campana al terminar", value=True,
-                           help=T["bell"])
-        if ghost and not cds:
-            st.warning("Los ORFs no anotados necesitan CDS; se activará CDS.")
-
-        st.header("3 · Metabolismo (opcional)")
-        st.caption(T["sidebar_metabolism"])
-        ref_gcf = st.text_input("GCF de referencia (opcional)", "",
-                                help="Si el genoma ya está en el proyecto, reutiliza su red "
-                                     "metabólica ya calculada en vez de recalcularla.")
-        metabolic = st.checkbox(
-            "Construir red metabólica y brechas", value=False,
-            disabled=not (tools["diamond"] and (DATA_ROOT / "db" / "swissprot.dmnd").exists()),
-            help=T["opt_metabolic"],
-        )
-
-        st.header("4 · Parámetros")
-        st.caption(T["sidebar_params"])
-        min_region_len = st.number_input("Longitud mínima de región (nt)", 30, 5000, 150, 10,
-                                         help=T["param_min_region"])
-        min_aa = st.number_input("Longitud mínima de ORF (aa)", 20, 500, 60, 5,
-                                 help=T["param_min_aa"])
-        esm_top = st.number_input("Puntuar con ESM los N mejores", 0, 2000, 100, 10,
-                                  help=T["param_esm_top"])
-
-    st.subheader("Genomas")
-    uploaded = st.file_uploader(
-        T["upload_label"],
-        type=["fa", "fna", "fasta", "fas", "gz"],
-        accept_multiple_files=True,
-        help=T["upload_help"],
-    )
-
-    demo_paths = [p for p in (Path(__file__).parent / "samples" / "demo.fna",
-                              Path(__file__).parent / "samples" / "demo1b.fna") if p.exists()]
-    if demo_paths and st.button("▶️ Probar con 2 genomas de ejemplo", help=T["demo"]):
-        st.session_state["demo"] = True
-    if DEMO_GENOME and st.button(
-            "🧬 Explorar la demo del navegador",
-            help="Abre un genoma de demostración ya anotado; no descarga nada."):
-        st.query_params["modo"] = "navegador"
-        st.query_params["genoma"] = "demo"
-        st.rerun()
-    use_demo = bool(st.session_state.get("demo", False)) and bool(demo_paths)
-    if use_demo:
-        st.caption(f"{len(demo_paths)} genoma(s) de ejemplo cargados (misma especie). Pulsa Anotar.")
-
-    if st.button(T["run_button"], type="primary",
-                 disabled=not (uploaded or use_demo), help=T["run_help"]):
-        inputs = []
-        if use_demo:
-            inputs += [(p.name, p.read_bytes()) for p in demo_paths]
-        for f in uploaded or []:
-            inputs.append((f.name, f.read()))
-
-        opts = {
-            "cds": cds or ghost,
-            "trna": trna,
-            "rrna": rrna,
-            "ghost": ghost,
-            "esm": esm,
-            "esm_top": int(esm_top),
-            "deserts": deserts,
-            "min_region_len": int(min_region_len),
-            "min_aa": int(min_aa),
-        }
-        results = []
-        comparison = {}
-        with st.status("Anotando genomas…", expanded=True) as status:
-            for i, (name, data) in enumerate(inputs, 1):
-                t0 = time.time()
-                status.write(f"🧬 {name}: leyendo y aplicando herramientas ({i}/{len(inputs)})…")
-                try:
-                    adapter_options = {
-                        "cds": cds or ghost, "trna": trna, "rrna": rrna,
-                        "ghost": ghost, "deserts": deserts,
-                        "esm": esm, "esm_top": int(esm_top),
-                        "min_region_len": int(min_region_len),
-                        "min_aa": int(min_aa),
-                        "ncrna": True, "taxonomy": True, "functional": True,
-                        "domains": True, "context": True,
-                        "structural_b": True, "structural_b_filters": True,
-                        "complexes": True, "regulation": True,
-                        "membrane": True, "oric": True,
-                        "metabolic": bool(metabolic),
-                        "reference": ref_gcf.strip(),
-                    }
-                    res = run_in_memory(name, data, OUT_ROOT, DATA_ROOT,
-                                        adapter_options, threads=4)
-                    res["elapsed"] = round(time.time() - t0, 1)
-                    results.append(res)
-                    status.write(
-                        f"✅ {name}: {res['coverage']*100:.1f}% anotado · "
-                        f"{len(res['candidates'])} ORFs · "
-                        f"{len(res.get('deserts', []))} desiertos · "
-                        f"capas={len(res.get('layer_status', {}))}"
-                    )
-                    if res.get("metabolic"):
-                        status.write(
-                            f"   red: {res['metabolic']['reactions']} reacciones · "
-                            f"{res['metabolic']['n_gaps']} brechas"
-                        )
-                except Exception as exc:  # noqa: BLE001
-                    st.error(f"{name}: {exc}")
-            if compare and len(results) >= 2:
-                status.write("🔗 Comparando genomas subidos (95%)…")
-                try:
-                    comparison = compare_results(results)
-                except Exception as exc:  # noqa: BLE001
-                    st.warning(f"No se pudo comparar: {exc}")
-            status.update(label="Anotación completa", state="complete")
-        st.session_state["results"] = results
-        st.session_state["comparison"] = comparison
-        st.session_state["bell_played"] = False
-
-    results = st.session_state.get("results", [])
-    comparison = st.session_state.get("comparison", {})
-    if results:
-        st.success(f"{len(results)} archivo(s) anotado(s).")
-        if comparison:
-            m1, m2, m3 = st.columns(3)
-            m1.metric("Clusters entre genomas", comparison.get("clusters", 0))
-            m2.metric("Clusters conservados", comparison.get("multi_genome", 0))
-            m3.metric("Genomas comparados", len(results))
-        if bell and not st.session_state.get("bell_played"):
-            st.audio(bell_wav(), format="audio/wav", autoplay=True)
-            st.session_state["bell_played"] = True
-            st.caption("🔔 Análisis terminado.")
-        for res in results:
-            render_result(res)
-            st.divider()
-
-    st.caption(
-        f"🧬 {tr('Anotador')} v{APP_VERSION} · "
-        "👤 **Camilo Rojas Bravo** · "
-        + tr("Ingeniero en Biotecnología (USACH)") + " · "
-        "Camilo.Rojas@usach.cl  \n"
-        "🤖 " + tr("Asistencia de desarrollo:") + " "
-        + tr("**DeepSeek Harness (DSH)** con DeepSeek,") + " "
-        + tr("noviembre de 2026") + ". "
-        + tr("Los datos y las decisiones científicas son del autor.")
-    )
 
 
 if __name__ == "__main__":

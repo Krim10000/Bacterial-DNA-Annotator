@@ -106,3 +106,7 @@ Catálogo de TFs añadido:
 ```
 
 Ver `docs/ENTRAF.md` y la pestaña `Catálogo ENTRAF` en la GUI.
+
+---
+
+_Última modificación: 2026-11-27._

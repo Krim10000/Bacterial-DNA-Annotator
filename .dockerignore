@@ -31,3 +31,44 @@ dna_model*
 *.i1f
 *.i1m
 *.i1p
+
+# Salidas y datos locales: se montan como volúmenes (no van en la imagen).
+out/
+results/
+reports/
+archive/
+provenance/__pycache__/
+literatura/
+AUTO_20MIN_SETS/
+AUTO_20MIN_SETS.zip
+*.pdb
+*.pt
+*.pth
+*.ckpt
+*.hmm
+*.hmm.gz
+!webapp/panels/*.hmm.gz
+*.dmnd
+*.tar.bz2
+*.7z
+
+# Contexto mínimo: el Dockerfile solo copia webapp/, modules/, scripts/,
+# .streamlit/, requirements, VERSION, install.sh, pyproject.toml y
+# docker/entrypoint.sh. Todo lo demás no necesita viajar al builder.
+tests/
+tools/
+docs/
+benchmarks/
+provenance/
+literatura/
+notebooks/
+assets/
+packaging/
+lib/
+cache/
+logs/
+*.log
+*.png
+*.pdf
+*.svg
+# doric, Rfam, modelos, binarios descargados ya están cubiertos arriba.

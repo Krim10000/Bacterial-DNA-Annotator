@@ -5,18 +5,29 @@
 [![CI](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml/badge.svg)](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Krim10000/Bacterial-DNA-Annotator)](https://github.com/Krim10000/Bacterial-DNA-Annotator/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24469732.svg)](https://doi.org/10.5281/zenodo.24469732)
-[![Version](https://img.shields.io/badge/version-1.1.3-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.22.0-blue)](CHANGELOG.md)
+[![模块](https://img.shields.io/badge/模块-90-blue)](docs/MODULE_REGISTRY.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](pyproject.toml)
 [![Languages](https://img.shields.io/badge/languages-ES%20|%20EN%20|%20ZH-purple)](#-语言)
 
 **从头**注释细菌基因组，发现此前无人注释过的基因，重建代谢通路，查找让生物体无法存活的缺口，并提出操纵子和启动子。全部计算都在你自己的电脑上完成，通过网页界面操作。
 
+它还会逐步**审计**代谢通路，并检查细胞在给定培养基下能否维持自身子系统
+（自创生）；所有结论都带明确证据，且不给出单一评分。
+
 设计上，一个中学生可以放心上手，带着自己数据的研究人员也同样适用：每个结果都会说明它**来自哪里**、具有怎样的**置信度**，以及它**不能**证明什么。
 
 > **你不需要 GPU。** 注释、A/B/C、结构域、膜、复合物、缺口、操纵子和浏览器都能在 CPU 上运行。GPU 是可选的，仅用于结构预测（ESMFold/AlphaFold-Multimer/Boltz）和共进化。它不会把假设变成已确认功能。参见 [`docs/CPU_GPU_LIMITS.md`](docs/CPU_GPU_LIMITS.md) · [`docs/WORK_PLAN.md`](docs/WORK_PLAN.md) · [`docs/UX_SPRINT.md`](docs/UX_SPRINT.md) · [`docs/RMSX.md`](docs/RMSX.md) · [`docs/TAXONOMY_AUTO.md](docs/TAXONOMY_AUTO.md) · [`docs/BENCHMARK_ENV.md](docs/BENCHMARK_ENV.md) · [`docs/BREACH_CLOSURE.md](docs/BREACH_CLOSURE.md) · [`docs/MOBILE_COVERAGE.md](docs/MOBILE_COVERAGE.md) · [`docs/ANNOTATION_PARITY.md](docs/ANNOTATION_PARITY.md) · [`docs/STRUCTURE_VIEWER.md`](docs/STRUCTURE_VIEWER.md) · [`docs/PACKAGING.md](docs/PACKAGING.md) · [`docs/REMOTE_HOMOLOGY.md](docs/REMOTE_HOMOLOGY.md) · [`docs/COMPLEX_HOLDOUT.md](docs/COMPLEX_HOLDOUT.md) · [`docs/OPERON_BENCHMARK.md](docs/OPERON_BENCHMARK.md) · [`docs/EXTERNAL_BENCHMARK.md](docs/EXTERNAL_BENCHMARK.md) · [`docs/BENCHMARK_LAYERS.md`](docs/BENCHMARK_LAYERS.md) · [`docs/MODEL_CLUSTERS_CALIBRATION.md`](docs/MODEL_CLUSTERS_CALIBRATION.md) · [`docs/REGULATION_AUTO.md`](docs/REGULATION_AUTO.md)。
 
 ## 🧭 范围一览
+
+> **自创生：** 细菌是一个产生自身组分的反应网络；边界、信息、能量或辅因子
+> 中的缺口就是闭合缺口。[`docs/AUTOPOIESIS.md`](docs/AUTOPOIESIS.md)。
+>
+> **原则：** DNA、RNA 和蛋白质是三种语言；**上下文为王**。序列给出词语，
+> 操纵子、结构和谱系给出意义。完整说明：
+> [`docs/ENFOQUE_IDIOMAS_CONTEXTO.md`](docs/ENFOQUE_IDIOMAS_CONTEXTO.md)。
 
 目标是从 DNA 序列出发，了解物种、蛋白质、代谢通路、操纵子以及调控环路，
 并且始终标注证据和局限。
@@ -28,6 +39,8 @@
 | 功能 / EC / UniProt | ✅ 自动（`protein_paths.tsv` 中 A/B/C 路径） |
 | oriC（ORCA + GC skew） | ✅ 新 FASTA 自动；提供 accession 时可选 DoriC |
 | 代谢通路与缺口 | ✅ 已实现 |
+| 代谢完整性审计 | ✅ 已实现（K-12 / 枯草芽孢杆菌）；缺口类型 + 至少 2 条独立证据通道的候选酶 |
+| 自创生审计 | ✅ 已实现（6 个子系统、4 种状态，无单一评分；需要培养基/条件） |
 | 操纵子与启动子 | 🟡 400 个基因组已预计算；新 FASTA 可按规则自动（假说） |
 | 膜/转运 | ✅ 安装 HMMER + Pfam 面板后，新 FASTA 自动运行 |
 | 调控环路 | 🟡 部分：候选/操作子已有；方向和幅度受 GPU 与实验限制 |
@@ -94,29 +107,40 @@ oriC 的实现、成功率和经验：[`docs/ORIC.md`](docs/ORIC.md)。
 
 ![注释结果](webapp/screenshot_v2_results.png)
 
+> **v1.6.0（2026-12-01）：** 架构重构。GenomeIR 现在是节点、边和回路的唯一来源；
+> 每个模块声明一个交付物，并自动生成文档和致谢；图形界面按模块*分支*运行，导航集中在
+> 一个注册表中；输出统一保存为 `out/<模块>/<基因组>/`，每次运行附带
+> `run_manifest.json`。**科学结果没有改变：** 见
+> [`docs/REFACTOR_2026-12.md`](docs/REFACTOR_2026-12.md)。
+
 ## ⚡ 在 Ubuntu 上安装（3 步）
 
 ```bash
 git clone https://github.com/Krim10000/Bacterial-DNA-Annotator.git DNA_TOKEN_BAC
 cd DNA_TOKEN_BAC
-bash install.sh --with-data
+bash install.sh --full
 ```
 
-`install.sh` 会创建虚拟环境、安装依赖、下载 Swiss-Prot、Rhea 和 ORCA 模型（约 160 MB），并把**«Anotador de ADN»（DNA 注释器）添加进应用程序菜单**。之后：
+`install.sh --full` 会创建虚拟环境、安装 Python 与系统依赖、下载 Swiss-Prot、Rhea 和 ORCA 模型（约 220 MB）、安装仓库内置的精选面板（离线，约 6 MB），并把**«Anotador de ADN»（DNA 注释器）添加进应用程序菜单**。之后：
 
 - 从“应用程序”中打开 **Anotador de ADN**，或者
-- 运行 `./lanzar.sh`（双击同样可用）。
+- 运行 `./lanzar.sh`（双击同样可用）；
+- 用 `bash install.sh --check` 检查安装，或在应用内 *注释* 模式中展开 **🩺 系统状态（首次运行）** 面板。
 
 安装器选项：
 
 | 命令 | 作用 |
 |---|---|
-| `bash install.sh` | 环境 + 启动器（不下载数据） |
-| `bash install.sh --with-data` | + Swiss-Prot 和 Rhea |
-| `bash install.sh --with-tools` | + tRNAscan-SE、barrnap、HMMER、DIAMOND（需要 sudo） |
-| `bash install.sh --full` | + 流程所需的全部依赖 |
+| `bash install.sh` | 环境 + 启动器（不装工具、不下载数据） |
+| `bash install.sh --full` | **推荐**：工具 + 数据（约 220 MB）+ 内置面板 + 启动器 |
+| `bash install.sh --with-tools` | + tRNAscan-SE、barrnap、HMMER、DIAMOND、BLAST+（需要 sudo） |
+| `bash install.sh --with-data` | + Swiss-Prot/DIAMOND 库、Rhea 和 ORCA 模型（约 220 MB） |
+| `bash install.sh --with-panels` | + 仓库内置精选面板（离线，约 6 MB） |
+| `bash install.sh --check` | 仅诊断：缺什么、怎么修 |
 | `bash install.sh --dry-run` | 显示将要执行的操作，不改动任何东西 |
 | `bash install.sh --uninstall` | 从菜单中移除启动器 |
+
+完整指南、验证与常见问题：[`docs/INSTALL.md`](docs/INSTALL.md)。
 
 在 GNOME 上，第一次运行 `.desktop` 文件时可能需要把它标记为可信（右键 → *允许启动*）。安装器已经把它放在 `~/.local/share/applications`。
 
@@ -178,16 +202,15 @@ http://localhost:8501/?lang=zh
 
 ## 🖥️ 界面
 
-侧边栏中有六种模式：
+侧边栏按上下文分组，而不是按文件类型：
 
-| 模式 | 用途 |
+| 分组 | 用途 |
 |---|---|
-| 🧬 **注释 FASTA** | 上传一个或多个基因组，下载 GFF3、蛋白质、候选基因和注释荒漠 |
-| 🧪 **代谢通路** | 浏览已算好的 400 个基因组分析（缺口、闭合、操纵子、可移动性、膜、分类……） |
-| 🧬 **基因组浏览器** | 查看基因组的某个窗口及其轨道，并**点击基因**阅读它的卡片 |
-| 📥 **报告与下载** | 汇总可用的 TSV/JSON/Markdown 文件，含大小、来源和许可证，并可打包成结果 ZIP |
-| 🧩 **模块** | 每个模块声明选项、状态、预计时间和自检；界面自动构建 |
-| 🙏 **致谢与工具** | 每个部分的作者是谁，附带链接、引用和许可证 |
+| 🧬 **注释** | 上传一个或多个 FASTA，并把其中一个设为活动物种 |
+| 🦠 **活动物种** | 已加载基因组的浏览器、代谢通路、sigma（含 3D 与口袋）、调控、结构和组成 |
+| 📚 **基因组目录** | 400 个预计算基因组；浏览不会改变活动物种 |
+| 🛠️ **工具** | 90 个模块、报告和预计算假设 |
+| ⚙️ **系统** | 致谢、许可证和参考基因组 |
 
 ### DNA 可点击
 
@@ -210,9 +233,15 @@ FASTA
   ├─ Annotation deserts (≥3 kb without signals)
   ├─ Metabolic network (DIAMOND + Swiss-Prot + Rhea)
   │    └─ gaps, closure by domain/homology, transport
+  ├─ 通路完整性审计：缺口类型 + 候选酶
   ├─ Operons: deterministic rules, promoters, hairpins
-  ├─ Mobile/defence, membrane, taxonomy, chains, allostery
-  └─ Report + GFF3 + downloadable TSV/JSON
+  ├─ oriC（ORCA）、rRNA（Infernal/Rfam）、蛋白质复合物
+  ├─ 口袋、口袋金属、口袋变构
+  ├─ 氨基酸成本、分层蛋白质类别、GO 与标签
+  ├─ sigma 因子的 3D 结构与口袋
+  ├─ 移动元件/防御、膜、分类学、链
+  ├─ 自创生审计：6 个子系统、4 种状态（无单一评分）
+  └─ 报告 + GFF3 + 可下载 TSV/JSON
 ```
 
 每个阶段都是幂等的，可以单独运行：
@@ -225,19 +254,76 @@ bash run_pipeline.sh hairpins      # termination hairpins
 bash run_pipeline.sh closure       # gap closure
 ```
 
+结构 CPU 链（无需 GPU；详见
+[`docs/PIPELINE_CPU.md`](docs/PIPELINE_CPU.md)）：
+
+```bash
+bash run_pipeline.sh sigma_kaggler          # index ESMFold/Kaggler blocks
+bash run_pipeline.sh sigma_p2rank           # P2Rank tier A, 4 jobs, resumable
+bash run_pipeline.sh sigma_complex_scores out/afm/   # ingest ipTM/PAE
+```
+
 不带参数时它**不会**运行全部流程：你需要指定要执行的阶段。
+
+## 🦠 活动物种与目录
+
+GUI 始终区分两个上下文：
+
+- **活动物种**——你正在处理的基因组：浏览器、蛋白质、调控、sigma、结构、组成和代谢通路。
+- **基因组目录**——400 个预计算基因组。浏览目录不会改变活动物种；必须显式打开某个目录基因组才能使用它。
+
+活动物种始终显示其来源（`目录`、`已上传 FASTA` 或 `演示`）。Sigma 有独立的 **3D 与口袋**视图；在浏览器中点击 sigma 基因时，会自动显示其 3D 单体和口袋。
 
 ## 🧩 模块
 
-**模块** 视图会发现 `modules/` 下的文件夹，并自行构建选择器、选项、状态、预计时间和自检按钮。添加一个模块只需放入带有 `MODULE` 的 `modules/<id>/module.py`，无需修改 `app.py`。每个模块都可以脱离 GUI 测试：
+`modules/` 下有 **90 个自动发现的模块**，都有契约、自检和致谢。以下 **25 个读取模块**各自只回答一个问题：
+
+- `annotation`、`rrna`、`oric`、`metabolism`、`evidence`、`protein_cost`
+- `tf_candidates`、`protein_class`、`ncrna_go`、`regulation`、`labels`、`go_mf_cc`、`go_bp`
+- `sigma`、`structure`、`pockets`、`pocket_metals`、`pocket_allostery`
+- `complexes`、`mobile`、`ghost`、`taxonomy`、`membrane`、`targets`、`validation`
+- **`metabolic_completeness_audit`**、**`autopoiesis_audit`**、**`metabolic_closure_cycle`**、**`autopoiesis_closure_workflow`**（审计、闭合与一键流程）
+
+两项新审计（2026-12）是完整模块，不是读取器：
+
+- **`metabolic_completeness_audit`** —— 按 KEGG 通路反应步骤审计：存在/缺失
+  及缺口类型（`enzyme_present`、`missing_enzyme`、`missing_annotation`、
+  `missing_transport`、`environment_supplied`、`auxotrophy_candidate`、
+  `unknown`）。候选需要 **至少 2 条独立证据通道**，只是验证优先级，绝非
+  “功能已证明”。K-12：**49 个 candidate / 2,951 weak**；枯草芽孢杆菌：
+  **127 / 2,873**。遮蔽环境留一基准：隐藏基因在 **12/12 个 holdout 中均排第 1**。
+- **`autopoiesis_audit`** —— 6 个子系统、4 种状态（`self_maintaining`、
+  `partial`、`requires_environment`、`unknown`），**无单一评分**，无培养基时
+  不下全局结论。K-12 20/19/3/6；枯草芽孢杆菌 19/21/0/8。致谢 Maturana 与
+  Varela，见 `CREDITOS.md`。
+
+详情：[`docs/METABOLIC_COMPLETENESS.md`](docs/METABOLIC_COMPLETENESS.md) ·
+[`docs/AUTOPOIESIS_AUDIT.md`](docs/AUTOPOIESIS_AUDIT.md)。
+
+口袋按问题拆分：**`pockets`** 检测几何，**`pocket_metals`** 分类离子证据，**`pocket_allostery`** 分类变构先验。没有“结构大模块”。
+
+注释新的 FASTA 时，先运行核心流程，再按依赖顺序运行**派生模块链**：
+
+```text
+protein_cost → tf_candidates → ncrna_go → go_mf_cc → go_bp → labels → sigma
+```
+
+如果某个依赖失败，后续模块不会启动；跳过的步骤会说明原因。见 [`docs/FASTA_PIPELINE.md`](docs/FASTA_PIPELINE.md)。
+
+- 模块索引：[`modules/README.md`](modules/README.md)
+- 基准：[`benchmarks/registry.tsv`](benchmarks/registry.tsv)
+- 来源：[`provenance/sources.tsv`](provenance/sources.tsv)
+- 契约：[`docs/MODULES.en.md`](docs/MODULES.en.md)
+
+每个模块都可以脱离 GUI 测试：
 
 ```bash
 python -m modules --list
-python -m modules --describe annotation
-python -m modules --selftest annotation
+python -m modules --plan-fasta
+python -m modules --selftest sigma
 ```
 
-完整契约见 [`docs/MODULES.en.md`](docs/MODULES.en.md)。
+三种界面语言（西班牙语、英语、中文）共用同一目录；未翻译的字符串会回退到西班牙语，不会破坏界面。
 
 ## 📦 数据：仓库包含什么、不包含什么
 
@@ -285,18 +371,26 @@ python -m modules --selftest annotation
 ## 📁 目录结构
 
 ```
-modules/           self-discovered modules (options, status, test, run)
-webapp/            Streamlit interface, i18n, browser, credits
-  locales/         es.json, en.json, zh.json
-  components/      clickable genome component (no build)
-  samples/         two demo FASTA files
-scripts/           340 scripts by stage (see scripts/README.md)
-docs/              installation, pipeline, GPU, decisions, sources
-tools/             development utilities (extract texts, index)
-tests/             i18n, import and GUI tests
-install.sh         Ubuntu installer + launcher
-lanzar.sh          double-click startup
-run_pipeline.sh    stage orchestrator
+modules/           90 个自发现模块：契约、交付物与文档
+  branches.py      声明式模块分支（图形界面的编排器）
+webapp/            Streamlit 界面、导航（pages.py）、i18n、浏览器
+  locales/         es.json、en.json、zh.json（+ _source.json）
+  components/      可点击基因组组件（无需构建）
+  samples/         两个演示 FASTA
+  panels/          内置 Pfam/Rfam 精选面板（离线安装）
+  doctor.py        安装诊断（python -m webapp.doctor）
+  onboarding.py    首次运行状态面板与被跳过的层
+tools/             开发工具、文档/致谢生成器与审计
+  modules/         docgen、sync_credits、generate_registry、audit_contract
+docs/              架构、契约、数据布局、i18n、GPU、决策
+data/              目录与预计算表（只读；不发布）
+out/               按模块/基因组的派生输出 + run_manifest.json
+benchmarks/        每模块基准登记表
+provenance/        来源登记表（SRC:... ID）
+scripts/           按阶段划分的历史脚本（隔离；见 scripts/README.md）
+tests/             契约、i18n、GenomeIR、分支与 GUI 测试
+install.sh / lanzar.sh / run_pipeline.sh   安装、启动与流水线
+docker/            Dockerfile 与 entrypoint（Windows/macOS 使用 Docker）
 ```
 
 ## ⚠️ 已知局限
@@ -307,6 +401,8 @@ run_pipeline.sh    stage orchestrator
 - 经人工审编的组件只存在于 *E. coli* K-12；其余情况均从序列预测。
 - 本版本中 **DNA 模型未经过评估**（没有 GPU）。它不用于注释。
 - 缺口**不能证明**某个酶缺失：它可能是一个未注释的基因、转运、替代路径或假阳性。应用会在每张卡片上说明这一点。
+- **候选**只是验证优先级，不是已证明的功能；遮蔽基准是偏向可恢复基因的 in-silico 上限。
+- **自创生**按子系统审计，始终依赖声明的培养基；它不是对整个生物体的全局裁决。
 
 ## 🇪🇸 西班牙语摘要
 
@@ -345,3 +441,7 @@ Bakta/Prokka/DFAST 基准、中文术语审校、macOS/WSL2 测试、`protein_qu
 ---
 
 在智利制作，使用真实的数据和真实的生物学问题。如果发现错误，请提交一个 *issue*，附上基因组、阶段和确切的命令。
+
+---
+
+_Última modificación: 2026-12-04._

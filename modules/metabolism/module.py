@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from modules.base import Module, ModuleResult, ModuleStatus, Option, RunContext
+from modules.credits import credit
 
 
 def _has_data(data_root: Path) -> tuple[bool, list[str]]:
@@ -35,6 +36,9 @@ def _estimate(cfg: dict[str, Any]) -> str:
     return "~2 min por genoma (más si hay muchos ORFs)"
 
 
+@credit("SRC:diamond", "SRC:uniprot", role="homología y anotación funcional")
+@credit("SRC:rhea", "SRC:chebi", role="reacciones y metabolitos")
+@credit("SRC:pfam", "SRC:hmmer", role="dominios Pfam")
 def _run(ctx: RunContext, inputs: Any) -> ModuleResult:
     from metabolism import build_network
 
@@ -83,6 +87,8 @@ MODULE = Module(
             "los pasos que faltan.",
     order=20,
     category="metabolismo",
+    scope="reference_species",
+    modes=('species',),
     requires=("diamond",),
     options=(
         Option("threads", "Hilos", "int", 4, min=1, max=64, step=1,
@@ -96,7 +102,11 @@ MODULE = Module(
         Option("use_producer", "Base de productores", "bool", True,
                help="Busca el productor de la reacción en homólogos."),
     ),
-    docs="docs/PIPELINE_LOGIC.md",
+    docs="modules/metabolism/README.md",
+    consumes=("proteins", "swissprot_db", "rhea_panel"),
+    produces=("gaps", "metabolism_network"),
+    deliverable="metabolism_network",
+    input_kind="proteins",
     run_fn=_run,
     selftest_fn=_selftest,
     estimate_fn=_estimate,

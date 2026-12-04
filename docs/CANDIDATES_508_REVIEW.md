@@ -57,3 +57,7 @@ manual_verdict manual_reason
 - B_consensus: revisar dominio/dirección.
 - D: no usar sin validación.
 - Nunca `confirmed`.
+
+---
+
+_Última modificación: 2026-11-22._

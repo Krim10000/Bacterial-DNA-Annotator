@@ -8,9 +8,14 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import urllib.request
 import zipfile
 from pathlib import Path
 
+import pytest
+
+from modules.base import RunContext
+from modules.structure_catalog import module as catalog_module
 from scripts.structure.ingest_kaggle_zips import ingest
 from scripts.structure.unify_structure_catalog import (
     CATALOG_COLUMNS,
@@ -388,3 +393,190 @@ def test_cli_dry_run_json(tmp_path, capsys):
     assert payload["unified"] == 1
     assert payload["written"] is False
     assert not p["out"].exists()
+
+
+# ===========================================================================
+# Catálogo cache-first de módulos (modules.structure_catalog)
+# ===========================================================================
+# La sección anterior conserva las pruebas del script histórico
+# ``scripts/structure/unify_structure_catalog.py``. Esta sección prueba el
+# módulo nuevo; comparte archivo para no perder cobertura previa.
+
+
+def _cat_atom(serial: int, resseq: int, bfactor: float,
+              chain: str = "A") -> str:
+    return (
+        f"ATOM  {serial:>5d}  CA  ALA {chain:1s}{resseq:>4d}    "
+        f"{0.0:>8.3f}{0.0:>8.3f}{0.0:>8.3f}"
+        f"{1.0:>6.2f}{bfactor:>6.2f}           C\n"
+    )
+
+
+def _cat_pdb(path: Path, *, bfactor: float = 90.0,
+             residues: int = 3) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = "".join(_cat_atom(i, i, bfactor) for i in range(1, residues + 1))
+    path.write_text(text + "END\n", encoding="utf-8")
+    return path
+
+
+def _cat_case(tmp_path: Path) -> tuple[Path, Path]:
+    data = tmp_path / "project" / "data"
+    out = tmp_path / "project" / "out"
+    _cat_pdb(data / "structures" / "afdb" / "ecoli_k12" / "P00579.pdb",
+             bfactor=90.0, residues=3)
+    _cat_pdb(data / "structures" / "afdb" / "paeruginosa" / "G3XCU1.pdb",
+             bfactor=70.0, residues=2)
+    _cat_pdb(data / "sigma" / "structures" / "sigma_afdb" / "P00579.pdb",
+             bfactor=88.0, residues=3)
+    _cat_pdb(data / "sigma" / "structures" / "pdb" / "G3XCU1.pdb",
+             bfactor=66.0, residues=2)
+    _cat_pdb(data / "structures" / "pdb_contacts" / "7Q0M.pdb",
+             bfactor=60.0, residues=1)
+    _write_tsv(
+        data / "regulation" / "ecoli_k12" / "genes.tsv",
+        ["genome", "protein_id", "acc"],
+        [{"genome": "ecoli_k12", "protein_id": "NP_000001.1",
+          "acc": "P00579"}],
+    )
+    _write_tsv(
+        data / "regulation" / "paeruginosa" / "genes.tsv",
+        ["genome", "protein_id", "acc"],
+        [{"genome": "paeruginosa", "protein_id": "NP_000002.1",
+          "acc": "G3XCU1"}],
+    )
+    _write_tsv(
+        data / "structures" / "ecoli_k12_tf_candidate_structures.tsv",
+        ["genome", "protein_id", "accession", "structure", "status",
+         "source"],
+        [
+            {"genome": "ecoli_k12", "protein_id": "NP_000001.1",
+             "accession": "P00579",
+             "structure": str(data / "structures" / "afdb" / "ecoli_k12"
+                               / "P00579.pdb"),
+             "status": "downloaded", "source": "AlphaFoldDB"},
+            {"genome": "subtilis", "protein_id": "NP_999999.1",
+             "accession": "P99999",
+             "structure": str(data / "structures" / "afdb" / "subtilis"
+                               / "P99999.pdb"),
+             "status": "failed", "source": "AlphaFoldDB"},
+        ],
+    )
+    return data, out
+
+
+def test_catalog_module_contract():
+    mod = catalog_module.MODULE
+    assert mod.id == "structure_catalog"
+    assert mod.scope == "catalog"
+    assert mod.modes == ("catalog",)
+    assert mod.run_fn is not None
+    assert mod.status_fn is not None
+    assert mod.selftest_fn is not None
+    assert mod.estimate_fn is not None
+    assert mod.docs == "modules/structure_catalog/README.md"
+    assert mod.needs_catalog is True
+    assert mod.needs_active_species is False
+    assert catalog_module.COLUMNS == (
+        "genome", "protein_id", "accession", "source", "path", "format",
+        "has_pdb", "plddt", "residues", "status", "fingerprint",
+    )
+    assert "Catálogo" in mod.name
+
+
+def test_catalog_scans_k12_and_secondary_caches_without_network(
+        tmp_path: Path, monkeypatch):
+    data, out = _cat_case(tmp_path)
+
+    def boom(*_args, **_kwargs):
+        raise AssertionError("el catálogo no debe usar la red")
+
+    monkeypatch.setattr(urllib.request, "urlopen", boom)
+    summary = catalog_module.build_catalog(data, out)
+
+    assert summary["written"] is True
+    assert summary["downloads"] == 0
+    assert (out / "structure_catalog" / "structures.tsv").is_file()
+    assert (out / "structure_catalog" / "summary.json").is_file()
+    assert summary["k12"]["detected"] is True
+    assert summary["k12"]["rows"] == 2  # AFDB + sigma para P00579
+    assert summary["k12"]["accessions"] == ["P00579"]
+    assert summary["by_source"]["afdb"] >= 2
+    assert summary["by_source"]["sigma_afdb"] == 1
+    assert summary["by_source"]["pdb_contacts"] == 1
+    assert summary["by_status"]["error"] == 1
+
+    rows = catalog_module.read_catalog(
+        out / "structure_catalog" / "structures.tsv")
+    assert list(rows[0]) == list(catalog_module.COLUMNS)
+    by_key = {(row["genome"], row["accession"], row["source"]): row
+              for row in rows}
+    row = by_key[("ecoli_k12", "P00579", "afdb")]
+    assert row["protein_id"] == "NP_000001.1"
+    assert row["format"] == "pdb"
+    assert row["has_pdb"] == "true"
+    assert row["plddt"] == "0.900"
+    assert row["residues"] == "3"
+    assert row["status"] == "ok"
+    assert row["fingerprint"] == hashlib.sha256(
+        (data / "structures" / "afdb" / "ecoli_k12" / "P00579.pdb")
+        .read_bytes()).hexdigest()
+
+    # La caché plana sin genoma resoluble no se inventa: queda unassigned.
+    contact = by_key[(catalog_module.UNASSIGNED, "7Q0M", "pdb_contacts")]
+    assert contact["has_pdb"] == "true"
+    assert contact["status"] == "ok"
+
+    missing = by_key[("subtilis", "P99999", "catalog_tsv")]
+    assert missing["has_pdb"] == "false"
+    assert missing["status"] == "error"
+    assert missing["fingerprint"] == ""
+
+
+def test_catalog_dry_run_writes_nothing_and_rerun_is_idempotent(
+        tmp_path: Path):
+    data, out = _cat_case(tmp_path)
+    dry = catalog_module.build_catalog(data, out, dry_run=True)
+    assert dry["written"] is False
+    assert not (out / "structure_catalog").exists()
+
+    catalog_module.build_catalog(data, out)
+    first = (out / "structure_catalog" / "structures.tsv").read_bytes()
+    catalog_module.build_catalog(data, out)
+    second = (out / "structure_catalog" / "structures.tsv").read_bytes()
+    assert first == second
+
+
+def test_catalog_module_run_filters_by_genome(tmp_path: Path):
+    data, out = _cat_case(tmp_path)
+    mod = catalog_module.MODULE
+    ctx = RunContext(data_root=data, out_root=out,
+                     config=mod.config({"hash_files": False}))
+    result = mod.run(ctx, "ecoli_k12")
+    assert result.ok, result.error
+    assert result.metrics["rows"] == 2
+    assert result.metrics["k12"]["detected"] is True
+    assert result.metrics["written"] is True
+    assert result.outputs["structures"].is_file()
+    assert result.outputs["summary"].is_file()
+
+
+def test_catalog_find_cached_accession_and_status(tmp_path: Path):
+    data, out = _cat_case(tmp_path)
+    catalog_module.build_catalog(data, out)
+    path = catalog_module.find_cached_accession(
+        "P00579", data,
+        catalog_path=out / "structure_catalog" / "structures.tsv")
+    assert path is not None and path.name == "P00579.pdb"
+    assert catalog_module.find_cached_accession("NO_EXISTE", data) is None
+    assert catalog_module.MODULE.status(data).available is True
+    assert catalog_module.MODULE.status(tmp_path / "missing").available is False
+    assert "fingerprint" in catalog_module.MODULE.selftest()
+
+
+def test_catalog_ptm_not_present_but_plddt_is_normalized():
+    plddt, residues, has_atoms = catalog_module.pdb_stats_text(
+        "".join(_cat_atom(i, i, 80.0) for i in range(1, 4)))
+    assert (plddt, residues, has_atoms) == ("0.800", "3", True)
+    with pytest.raises(ValueError):
+        catalog_module.safe_genome("../fuera")

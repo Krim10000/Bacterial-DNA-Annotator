@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# FIMO desde la imagen oficial MEME Suite (sin instalar C/Perl local).
+# Uso: tools/bin/fimo <args>  (ejecuta en /work con el cwd montado)
+set -eu
+exec docker run --rm --entrypoint /opt/meme/bin/fimo \
+  -v "$PWD":/work -w /work memesuite/memesuite:latest "$@"

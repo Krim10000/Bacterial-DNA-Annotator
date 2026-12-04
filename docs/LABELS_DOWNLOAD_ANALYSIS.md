@@ -184,3 +184,7 @@ TSS gold + operones BSGatlas
 ```
 
 Ver `docs/LABELS_BSU_SIGMULON.md`.
+
+---
+
+_Última modificación: 2026-11-26._

@@ -12,8 +12,9 @@ Convenciones
   ``annotator.annotate``).
 - ``gene["pdb"]`` puede ser una ruta absoluta o relativa a ``data_root``/raíz
   del proyecto. Si no existe, la ficha lo dice y no dibuja nada.
-- Las etiquetas y explicaciones son bilingües español/inglés. En otros
-  idiomas se usa español: no se inventan traducciones nuevas.
+- Las etiquetas y explicaciones se resuelven con el catálogo de ``i18n``
+  (español como clave, con inglés y chino). Si una clave aún no está
+  traducida, se usa el texto inglés de respaldo: nunca se deja vacío.
 
 La ficha no reemplaza una revisión manual. Una traducción automática no
 confirma que el marco de lectura, el inicio ni el producto sean correctos.
@@ -24,6 +25,8 @@ import csv
 import gzip
 import csv
 import re
+
+import pandas as pd
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -31,9 +34,9 @@ from typing import Any
 import streamlit as st
 
 try:  # importación plana cuando la app corre desde webapp/
-    from i18n import get_language
+    from i18n import get_language, tr
 except ImportError:  # pragma: no cover - paquete webapp.*
-    from webapp.i18n import get_language
+    from webapp.i18n import get_language, tr
 
 try:  # importación plana cuando la app corre desde webapp/
     import pae_utils
@@ -74,8 +77,17 @@ def _language() -> str:
 
 
 def _t(es: str, en: str) -> str:
-    """Etiqueta bilingüe: inglés si el idioma activo es ``en``, si no español."""
-    return en if _language() == "en" else es
+    """Etiqueta localizada para es/en/zh, con el inglés como respaldo.
+
+    El español es la clave del catálogo: en los demás idiomas se resuelve
+    con ``tr``; si la clave todavía no está traducida se usa ``en`` (nunca
+    se deja la interfaz vacía ni se inventa una traducción).
+    """
+    lang = _language()
+    if lang == "es":
+        return es
+    translated = tr(es)
+    return translated if translated != es else en
 
 
 _ABC_EXPLANATION = {
@@ -739,6 +751,27 @@ def render_gene_card(gene: dict, genome: str, data_root: Path,
     ]
     st.markdown("\n".join(identity))
 
+    # ------------------------------------------------ factor sigma
+    sigma_type = _text(gene.get("sigma_type"))
+    if sigma_type:
+        st.markdown(_t("**🧪 Factor sigma**", "**🧪 Sigma factor**"))
+        st.markdown(_t(
+            "Un **factor sigma** es una proteína que ayuda a la ARN polimerasa "
+            "a reconocer dónde empieza un gen. No es una enzima metabólica: "
+            "su trabajo es indicar el promotor. Aquí ves su estructura 3D y "
+            "los huecos (bolsillos) calculados sobre el monómero.",
+            "A **sigma factor** is a protein that helps RNA polymerase "
+            "recognise where a gene starts. It is not a metabolic enzyme: its "
+            "job is to mark the promoter. Here you see its 3D structure and "
+            "the pockets computed on the monomer.",
+        ))
+        _sacc = _text(gene.get("sigma_accession"))
+        st.caption(
+            f"{_t('Tipo', 'Type')}: `{sigma_type}`"
+            + (f" · {_t('accesión de estructura', 'structure accession')}: `{_sacc}`"
+               if _sacc else "")
+        )
+
     # ------------------------------------------------ GO MF/CC/BP
     go_mf = gene.get("go_mf") or []
     go_cc = gene.get("go_cc") or []
@@ -779,6 +812,9 @@ def render_gene_card(gene: dict, genome: str, data_root: Path,
     status = _text(gene.get("status"))
     strength = _text(gene.get("evidence_strength"))
     source = _text(gene.get("source"))
+    # ``confidence``/``status``/``evidence_strength`` son valores declarados
+    # por el registro y la ficha los muestra tal cual (no los reinterpreta);
+    # traducirlos volvería a inventar una etiqueta que el registro no dice.
     meta: list[str] = [
         f"{_t('Confianza', 'Confidence')}: `{confidence or '—'}`",
         f"{_t('Estado', 'Status')}: `{status or '—'}`",
@@ -1022,36 +1058,120 @@ def render_gene_card(gene: dict, genome: str, data_root: Path,
             "still be downloaded.",
         ))
     else:
-        _acc = _text(gene.get("uniprot") or gene.get("acc"))
+        _acc = _text(gene.get("uniprot") or gene.get("acc")) or accession
         _sites = active_site_residues(data_root, _acc)
-        viewer(
-            str(pdb_path),
-            key=_key(key_prefix, gene_id or name, "viewer"),
-            height=720,
-            interactive=True,
-            width=1100,
-            sites=_sites or None,
-            caption=_t(
-                "Vista de coordenadas. Una estructura predicha no confirma "
-                "función, sustrato ni interfaz.",
-                "View of coordinates. A predicted structure does not "
-                "confirm function, substrate or interface.",
-            ),
+        _is_sigma = bool(_text(gene.get("sigma_type")))
+        _show_3d = True if _is_sigma else st.button(
+            _t("🧬 Ver estructura 3D", "🧬 Show 3D structure"),
+            key=_key(key_prefix, gene_id or name, "show3d"),
         )
-        if _sites:
+        if _is_sigma:
             st.caption(_t(
-                "Residuos resaltados: sitios activos/de unión declarados en "
-                "tablas locales. Son anotaciones transferidas; no son "
-                "validación experimental.",
-                "Highlighted residues: active/binding sites declared in local "
-                "tables. They are transferred annotations, not experimental "
-                "validation.",
+                "Modelo 3D del monómero sigma. Se muestra al abrir la ficha "
+                "porque es la vista principal de un factor sigma.",
+                "3D model of the sigma monomer. It is shown when the card "
+                "opens because it is the main view for a sigma factor.",
             ))
-        st.caption(_t(
-            "Usa la rueda del ratón o el gesto de pellizco para hacer zoom; "
-            "arrastra para girar.",
-            "Use the mouse wheel or pinch gesture to zoom; drag to rotate.",
-        ))
+        if _show_3d:
+            viewer(
+                str(pdb_path),
+                key=_key(key_prefix, gene_id or name, "viewer"),
+                height=720,
+                interactive=True,
+                width=1100,
+                sites=_sites or None,
+                caption=_t(
+                    "Vista de coordenadas. Una estructura predicha no confirma "
+                    "función, sustrato ni interfaz.",
+                    "View of coordinates. A predicted structure does not "
+                    "confirm function, substrate or interface.",
+                ),
+            )
+            if _sites:
+                st.caption(_t(
+                    "Residuos resaltados: sitios activos/de unión declarados en "
+                    "tablas locales. Son anotaciones transferidas; no son "
+                    "validación experimental.",
+                    "Highlighted residues: active/binding sites declared in local "
+                    "tables. They are transferred annotations, not experimental "
+                    "validation.",
+                ))
+            st.caption(_t(
+                "Usa la rueda del ratón o el gesto de pellizco para hacer zoom; "
+                "arrastra para girar.",
+                "Use the mouse wheel or pinch gesture to zoom; drag to rotate.",
+            ))
+        else:
+            st.caption(_t(
+                "El visor 3D se carga solo al pedirlo, para no bloquear la ficha.",
+                "The 3D viewer loads only on request, so the card stays fast.",
+            ))
+
+        # ------------------------------------------------------- pockets
+        if _is_sigma and gene.get("sigma_pockets"):
+            st.markdown(_t("**Bolsillos del factor sigma**",
+                           "**Sigma factor pockets**"))
+            _srows = list(gene.get("sigma_pockets") or [])[:20]
+            _cols = ("pocket_rank", "score", "probability", "local_class",
+                     "residues")
+            st.dataframe(
+                pd.DataFrame(_srows).reindex(columns=list(_cols)),
+                hide_index=True, width="stretch",
+            )
+            st.caption(_t(
+                "Pockets P2Rank del monómero sigma. No son el promotor ni el "
+                "complejo sigma–ADN; un bolsillo es geometría, no función.",
+                "P2Rank pockets of the sigma monomer. They are not the "
+                "promoter or the sigma–DNA complex; a pocket is geometry, "
+                "not function.",
+            ))
+        else:
+            st.markdown(_t("**Bolsillos P2Rank**", "**P2Rank pockets**"))
+            _show_pockets = st.button(
+                _t("🔍 Ver bolsillos", "🔍 Show pockets"),
+                key=_key(key_prefix, gene_id or name, "showpockets"),
+            )
+            if _show_pockets:
+                try:
+                    import pockets_view
+                except Exception as exc:  # noqa: BLE001
+                    st.info(_t(f"No se pudo cargar la vista de bolsillos: {exc}",
+                               f"Could not load the pocket view: {exc}"))
+                else:
+                    try:
+                        _pdf = pockets_view.load_pockets(data_root, genome=genome)
+                        _sub = pockets_view.filter_pockets(
+                            _pdf, accessions=[_acc] if _acc else None)
+                        if _sub is None or _sub.empty:
+                            st.info(_t(
+                                "No hay bolsillos P2Rank para esta proteína. "
+                                "No significa que no tenga cavidades: falta el "
+                                "cálculo o la estructura.",
+                                "No P2Rank pockets for this protein. It does not "
+                                "mean there are no cavities: the calculation or "
+                                "the structure is missing.",
+                            ))
+                        else:
+                            st.dataframe(
+                                pockets_view.table_view(_sub),
+                                hide_index=True, width="stretch",
+                            )
+                            st.caption(_t(
+                                "Un bolsillo es geometría, no función. El tipo "
+                                "(catálisis/metal/alostería) se declara en las "
+                                "columnas de evidencia.",
+                                "A pocket is geometry, not function. The type "
+                                "(catalysis/metal/allostery) is declared in the "
+                                "evidence columns.",
+                            ))
+                    except Exception as exc:  # noqa: BLE001
+                        st.info(_t(f"No se pudieron leer los bolsillos: {exc}",
+                                   f"Could not read pockets: {exc}"))
+            else:
+                st.caption(_t(
+                    "La tabla de bolsillos se carga bajo demanda.",
+                    "The pocket table loads on demand.",
+                ))
 
     # PAE local de AFDB, si se descargó junto al PDB.
     if pae_utils is not None:

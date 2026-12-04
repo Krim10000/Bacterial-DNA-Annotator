@@ -6,7 +6,7 @@
 > curado de un TSS? ¿En qué tipos falla? ¿La confianza del módulo ordena las
 > predicciones? ¿Qué cambia al pasar de TSS a operón?
 >
-> **Gold curado y evaluación por capas:** [`SIGMA_LAYERED_EVAL.md`](SIGMA_LAYERED_EVAL.md).
+> **Gold curado y evaluación por capas:** [`archivo/sigma/SIGMA_LAYERED_EVAL.md`](archivo/sigma/SIGMA_LAYERED_EVAL.md).
 > Con el gold nuevo, K-12 top-1 = 57,0 % (mayoría 62,6 %) y Subtilis 44,8 %
 > (mayoría 87,6 %); este documento conserva el benchmark anterior como
 > referencia del adaptador.
@@ -560,3 +560,7 @@ cd /home/camilo/Documentos/GitHub/DNA_TOKEN_BAC/dna_poc
 Salidas: `data/sigma/benchmark/` (predicciones TSV, confusión JSON, métricas JSON
 y `benchmark_summary.md`). Tiempo de la corrida completa en este equipo:
 ≈36 s.
+
+---
+
+_Última modificación: 2026-11-26._

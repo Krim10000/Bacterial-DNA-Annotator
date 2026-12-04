@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "default": "disabled",
+  "note": "Solo se activa family_rescue en filos con gold. El resto conserva el baseline y se marca not_calibrated.",
+  "phyla": {
+    "Pseudomonadota": {
+      "enabled": true,
+      "gold": "E. coli K-12 (RegulonDB)",
+      "n_positive": 228,
+      "n_negative": 348,
+      "base_f1": 0.9249,
+      "family_f1": 0.9346
+    },
+    "Bacillota": {
+      "enabled": true,
+      "gold": "B. subtilis 168 (PRODORIC)",
+      "n_positive": 60,
+      "n_negative": 80,
+      "base_f1": 0.8679,
+      "family_f1": 0.9381
+    }
+  }
+}

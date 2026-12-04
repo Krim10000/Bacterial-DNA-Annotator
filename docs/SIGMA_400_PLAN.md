@@ -112,3 +112,7 @@ Se reporta:
 4. Evidencia de promotor para las 400.
 5. Calibración solo donde hay gold.
 6. Held-out de especie.
+
+---
+
+_Última modificación: 2026-11-26._

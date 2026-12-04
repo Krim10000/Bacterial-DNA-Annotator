@@ -33,13 +33,12 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import copy
 import csv
 import gzip
 import json
 import sys
 import zlib
-from itertools import combinations, product
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -50,7 +49,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.sigma.sigma_annotator import (  # noqa: E402
-    SIGMA_SPACER, load_pwm_library, load_sequence, revcomp, score_sigma,
+    load_pwm_library, load_sequence, revcomp, score_sigma,
 )
 
 VERSION = "1.0.0"
@@ -1023,7 +1022,10 @@ def main(argv: list[str] | None = None) -> int:
                {"config": config, "rows": cal_rows})
     write_tsv(out / "two_feature_rules.tsv", two_rows, TWO_TSV_COLS)
     write_json(out / "two_feature_rules.json",
-               {"config": config, "selected": two_rows, "top_k12": top_two})
+               {"config": config,
+                "rows": two_rows,
+                "selected": [r for r in two_rows if r["selected"]],
+                "top_k12": top_two})
     summary = build_summary(core_rows, cal_rows, two_rows, baselines,
                             args.genomes, args.sigmas)
     summary["config"] = config

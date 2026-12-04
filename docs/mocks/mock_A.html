@@ -1,0 +1,53 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<style>
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f0f2f6;color:#262730;height:100vh;display:flex;overflow:hidden}
+ .side{width:290px;background:#fff;border-right:1px solid #e6e9ef;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+ .brand{font-size:19px;font-weight:700;margin-bottom:4px}
+ .sub{font-size:11.5px;color:#808495;line-height:1.45;margin-bottom:10px}
+ .gen{background:#f0f2f6;border:1px solid #dfe3ea;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+ .gen b{font-size:11px;color:#808495;font-weight:600;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px}
+ .item{padding:8px 10px;border-radius:8px;font-size:13.5px;color:#31333f;display:flex;gap:9px;align-items:center}
+ .item.on{background:#ffe8e8;color:#b30000;font-weight:600}
+ .item.soft{color:#5a5d6b}
+ .grp{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#a3a8b8;margin:12px 0 2px;font-weight:700}
+ .foot{margin-top:auto;padding-top:10px;border-top:1px solid #e6e9ef;font-size:12px;color:#808495}
+ .main{flex:1;padding:26px 30px;overflow:hidden}
+ h1{font-size:25px;margin-bottom:4px}
+ .lead{font-size:13.5px;color:#5a5d6b;margin-bottom:18px;max-width:760px;line-height:1.5}
+ .tabs{display:flex;gap:18px;border-bottom:1px solid #dfe3ea;padding-bottom:8px;margin-bottom:16px;font-size:13px;flex-wrap:wrap}
+ .tab{color:#5a5d6b;padding-bottom:6px}
+ .tab.on{color:#b30000;border-bottom:2px solid #ff4b4b;font-weight:600}
+ .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+ .card{background:#fff;border:1px solid #e6e9ef;border-radius:10px;padding:14px 16px}
+ .card h3{font-size:14px;margin-bottom:5px}
+ .card p{font-size:12px;color:#6b7080;line-height:1.45}
+ .metric{display:flex;gap:22px;margin:14px 0}
+ .metric div b{display:block;font-size:21px}
+ .metric div span{font-size:11px;color:#808495}
+ .crumb{font-size:12px;color:#808495;margin-bottom:10px}
+ .tag{display:inline-block;background:#eafaf1;color:#177245;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
+</style></head><body>
+<div class="side">
+<div class="brand">🧬 Anotador de ADN</div>
+<div class="sub">Lee el ADN de una bacteria y te dice qué genes tiene y qué le falta para vivir.</div>
+<div class="gen"><b>Genoma activo</b>E. coli K-12 ▾</div>
+<div class="grp">Modo</div>
+<div class="item">🧬 Anotar FASTA</div>
+<div class="item on">🧪 Explorar los 400</div>
+<div class="grp">Sección</div>
+<div class="item">🧪 Metabolismo y rutas</div>
+<div class="item">🧩 Genoma y elementos</div>
+<div class="item soft">🧭 Linaje y origen</div>
+<div class="foot">🙏 Créditos y herramientas</div></div>
+<div class="main">
+<div class="crumb">Explorar los 400 · Inicio</div>
+<h1>E. coli K-12</h1>
+<div class="lead">Genoma de referencia del proyecto. El selector de arriba es <b>global</b>: al cambiar de pestaña se mantiene.</div>
+<div class="metric"><div><b>4.641.652</b><span>pares de bases</span></div><div><b>2.605</b><span>operones</span></div><div><b>197</b><span>brechas</span></div><div><b>50,8%</b><span>GC</span></div></div>
+<div class="tabs"><span class="tab on">📚 Catálogo</span><span class="tab">🗺️ KEGG</span><span class="tab">🧬 Brechas</span><span class="tab">🔬 Cierres</span><span class="tab">🧭 Rutas curadas</span><span class="tab">🚚 Transporte</span><span class="tab">🔗 Cadenas</span><span class="tab">📊 Completitud</span></div>
+<div class="cards">
+ <div class="card"><h3>🧬 Brechas</h3><p>Moléculas que la bacteria debería poder fabricar pero para las que no aparece la enzima.</p></div>
+ <div class="card"><h3>🔬 Cierres</h3><p>Propuestas de solución: una proteína del genoma que podría ser la enzima que falta.</p></div>
+</div></div>
+</body></html>

@@ -278,3 +278,7 @@ coordenadas, ausentes/extra, ORFs pequeños, bordes, largo, multiparte,
 fragmentación, fusión, hebra, productos, ncRNA, pseudogenes, gzip,
 autodescubrimiento, `out_fl`, truncado de detalles, contigs incompatibles y el
 caso sin referencia (`not_evaluable`).
+
+---
+
+_Última modificación: 2026-11-25._
