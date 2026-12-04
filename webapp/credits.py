@@ -516,6 +516,152 @@ CREDITS: list[dict[str, str]] = [
         use="Candidato para detección geométrica alternativa; no integrado todavía.",
         license="Consultar repositorio.",
     ),
+    dict(
+        group="tools", name="LMetalSite",
+        what="Predice residuos de unión de metales (Zn²⁺, Ca²⁺, Mg²⁺ y Mn²⁺) "
+             "a partir de la secuencia, sin necesidad de estructura.",
+        author="Qianmu Yuan, Sheng Chen, Yu Wang, Huiying Zhao, Yuedong Yang — "
+               "Sun Yat-sen University, China",
+        url="https://github.com/biomed-AI/LMetalSite",
+        cite="Yuan Q., Chen S., Wang Y., Zhao H., Yang Y. Alignment-free metal "
+             "ion-binding site prediction from protein sequence through "
+             "pretrained language model and multi-task learning. Briefings in "
+             "Bioinformatics 2022;23(6):bbac444. doi:10.1093/bib/bbac444",
+        use="Capa de evidencia débil `metal_lmetalsite`: predicción por residuo "
+            "sobre las estructuras del proyecto, mapeada a los pockets de P2Rank. "
+            "No sube el score.",
+        license="CC BY-NC-ND 4.0: uso interno no comercial y sin redistribución; "
+                "el código se usa sin modificarlo.",
+    ),
+    dict(
+        group="tools", name="MIB2",
+        what="Predice y modela sitios de unión de 18 iones metálicos mediante "
+             "homología estructural.",
+        author="Chih-Hao Lu, Chih-Chieh Chen, Chin-Sheng Yu, Yen-Yi Liu, "
+               "Jia-Jun Liu, Sung-Tai Wei, Yu-Feng Lin — National Yang Ming "
+               "Chiao Tung University (NYCU), Taiwán",
+        url="https://combio.life.nctu.edu.tw/MIB2/",
+        cite="Lu C.H., Chen C.C., Yu C.S., Liu Y.Y., Liu J.J., Wei S.T., Lin Y.F. "
+             "MIB2: metal ion-binding site prediction and modeling server. "
+             "Bioinformatics 2022;38(18):4428-4429. "
+             "doi:10.1093/bioinformatics/btac534",
+        use="Contraste independiente de sitios metálicos en el set de validación. "
+            "Se usa como chequeo de recall, no de especificidad.",
+        license="Servicio web académico gratuito, sin licencia explícita. No se "
+                "redistribuye; los resultados se borran a los 30 días.",
+    ),
+    dict(
+        group="data", name="BacDive",
+        what="Rasgos fenotípicos, aislamiento, crecimiento, cultivo y "
+             "patogenicidad de cepas bacterianas.",
+        author="DSMZ — Leibniz Institute (BacDive)",
+        url="https://bacdive.dsmz.de/",
+        cite="BacDive, Bacterial Diversity Metadatabase (DSMZ). Referencia "
+             "bibliográfica por confirmar en el sitio.",
+        use="Curación de estilo de vida, cultivo y condiciones de los 400+ "
+            "genomas; cada fila guarda fuente y fecha.",
+        license="Acceso web/API con registro; uso académico. No redistribuir "
+                "el volcado completo sin permiso.",
+    ),
+    dict(
+        group="data", name="DSMZ",
+        what="Catálogo de cepas, medios, condiciones y referencia de "
+             "bioseguridad.",
+        author="Leibniz Institute DSMZ — German Collection of Microorganisms "
+               "and Cell Cultures",
+        url="https://www.dsmz.de/",
+        cite="DSMZ catalogue, https://www.dsmz.de/",
+        use="Verificación de cepas, medios y BSL cuando BacDive no basta.",
+        license="Catálogo público; consultar términos de uso.",
+    ),
+    dict(
+        group="data", name="ATCC",
+        what="Catálogo de cepas con biosafety level y condiciones de cultivo.",
+        author="American Type Culture Collection",
+        url="https://www.atcc.org/",
+        cite="ATCC catalogue, https://www.atcc.org/",
+        use="Verificación de cepas, medios y BSL.",
+        license="Catálogo público; consultar términos.",
+    ),
+    dict(
+        group="data", name="NCBI BioSample",
+        what="Metadatos de aislamiento, hospedador y ambiente por muestra.",
+        author="NCBI — National Library of Medicine (NIH)",
+        url="https://www.ncbi.nlm.nih.gov/biosample/",
+        cite="NCBI BioSample database, https://www.ncbi.nlm.nih.gov/biosample/",
+        use="Fuente de aislamiento y hospedador por genoma/cepa.",
+        license="Datos públicos de NCBI; atribución.",
+    ),
+    dict(
+        group="data", name="GOLD",
+        what="Ecosistema, hospedador y estado de cultivo de genomas.",
+        author="JGI — U.S. Department of Energy",
+        url="https://gold.jgi.doe.gov/",
+        cite="GOLD — Genomes OnLine Database, JGI.",
+        use="Contexto ecológico y estado de cultivo.",
+        license="Uso académico; consultar términos.",
+    ),
+    dict(
+        group="data", name="ABSA Risk Group Database",
+        what="Grupo de riesgo de organismos para evaluación de bioseguridad.",
+        author="ABSA International",
+        url="https://my.absa.org/Riskgroups",
+        cite="ABSA International Risk Group Database.",
+        use="Cruce de grupo de riesgo; nunca se infiere de la taxonomía.",
+        license="Consulta pública; no redistribuir en bloque.",
+    ),
+    dict(
+        group="data", name="PHAC Pathogen Safety Data Sheets",
+        what="Fichas de patógenos con grupo de riesgo y contención.",
+        author="Public Health Agency of Canada",
+        url="https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment.html",
+        cite="PHAC Pathogen Safety Data Sheets.",
+        use="Verificación de riesgo/BSL para patógenos conocidos.",
+        license="© Government of Canada; consulta pública.",
+    ),
+    dict(
+        group="data", name="Madin et al. 2020 (rasgos bacterianos)",
+        what="Síntesis de rasgos fenotípicos bacterianos y arqueanos.",
+        author="Madin J.S. et al.",
+        url="https://doi.org/10.1038/s41597-020-0496-5",
+        cite="Madin J.S. et al., A synthesis of bacterial and archaeal "
+             "phenotypic trait data. Scientific Data 2020;7:170. "
+             "doi:10.1038/s41597-020-0496-5",
+        use="Rasgos (oxígeno, temperatura, pH, salinidad, Gram, motilidad, "
+            "esporas) cuando BacDive no cubre la especie.",
+        license="CC BY 4.0 (verificar en el artículo).",
+    ),
+    dict(
+        group="data", name="GTDB",
+        what="Taxonomía genómica de bacterias y arqueas.",
+        author="GTDB consortium",
+        url="https://gtdb.ecogenomic.org/",
+        cite="Parks et al., GTDB: an ongoing census of bacterial and archaeal "
+             "diversity. Nucleic Acids Research 2022. "
+             "doi:10.1093/nar/gkab1049",
+        use="Linaje y filo de los genomas; no aporta ecología.",
+        license="Ver licencia del release (CC BY 4.0 en releases recientes).",
+    ),
+    dict(
+        group="data", name="LPSN",
+        what="Nomenclatura y taxonomía procariota.",
+        author="DSMZ — LPSN",
+        url="https://lpsn.dsmz.de/",
+        cite="LPSN — List of Prokaryotic names with Standing in Nomenclature, "
+             "https://lpsn.dsmz.de/",
+        use="Verificación de nombres y taxonomía.",
+        license="Consultar términos en el sitio.",
+    ),
+    dict(
+        group="data", name="Biosafety guidelines (BMBL, TRBA 466, WHO LBM)",
+        what="Marcos de referencia para niveles de bioseguridad y contención.",
+        author="CDC/NIH; BAuA; WHO",
+        url="https://www.cdc.gov/labs/BMBL.html",
+        cite="BMBL 6th ed. (CDC/NIH); TRBA 466 (BAuA); WHO Laboratory "
+             "Biosafety Manual 4th ed.",
+        use="Criterio de BSL; no sustituye la evaluación local de riesgo.",
+        license="Guías públicas; citar la edición consultada.",
+    ),
 ]
 
 LICENSES_NOTE = [
@@ -523,12 +669,14 @@ LICENSES_NOTE = [
                   "Infernal, pyrodigal, DIAMOND, tRNAscan-SE, barrnap, Biopython."),
     ("Uso abierto con condiciones", "ViennaRNA, Rhea, ChEBI, STRING, UniProt, Pfam, "
                                     "Rfam, eQuilibrator, Gene Ontology y GOA (CC BY 4.0)."),
-    ("Uso académico o no comercial", "RegulonDB, KEGG, DoriC, TECRDB y los pesos de "
+    ("Uso académico o no comercial", "RegulonDB, KEGG, DoriC, TECRDB, LMetalSite "
+                                     "(CC BY-NC-ND 4.0), MIB2 y los pesos de "
                                      "ESMFold."),
-    ("No se redistribuye en el repositorio", "RegulonDB, Pfam, STRING, DoriC y "
-                                             "DBTBS: se "
-                                             "descargan o se generan localmente y se "
-                                             "guardan fuera del control de versiones."),]
+    ("No se redistribuye en el repositorio", "RegulonDB, Pfam, STRING, DoriC, "
+                                             "DBTBS y LMetalSite (código/modelo): "
+                                             "se descargan o se generan localmente y "
+                                             "se guardan fuera del control de "
+                                             "versiones."),]
 
 
 def render() -> None:
@@ -638,6 +786,8 @@ SHORT: dict[str, str] = {
     "pocketmaster": "🧰 *Análisis de pockets con **PocketMaster** — [artículo](https://www.nature.com/articles/s41598-026-47960-2)*",
     "pocketmatch": "🧰 *Comparación de pockets con **PocketMatch** — [artículo](https://doi.org/10.1186/1471-2105-9-543)*",
     "fpocket": "🧰 *Detección geométrica con **fpocket** — [github.com/Discngine/fpocket](https://github.com/Discngine/fpocket)*",
+    "lmetalsite": "🧰 *Sitios metálicos predichos con **LMetalSite** (Yuan et al., 2022) — [github.com/biomed-AI/LMetalSite](https://github.com/biomed-AI/LMetalSite)*",
+    "mib2": "🧰 *Contraste de sitios metálicos con **MIB2** (Lu et al., 2022) — [combio.life.nctu.edu.tw/MIB2](https://combio.life.nctu.edu.tw/MIB2/)*",
     "streamlit": "🧱 *Interfaz construida con **Streamlit** — [streamlit.io](https://streamlit.io/)*",
 }
 

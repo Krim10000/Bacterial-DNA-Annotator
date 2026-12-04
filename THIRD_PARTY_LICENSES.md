@@ -28,7 +28,17 @@ Aquí está cada pieza, su licencia y lo que exige. **La licencia MIT de
 | **PyTorch** | Apache-2.0 + BSD/MIT | Modelo de ADN (opcional) | Conservar aviso |
 | **fair-esm / ESM-2** | MIT (código) | Puntuación de proteínas | Pesos: verificar términos antes de redistribuir |
 | **enzymm / PyJess** | MIT | Filtros estructurales | Conservar aviso |
+| **BacDive** | Acceso web/API con registro | Rasgos, aislamiento, cultivo | No redistribuir el volcado completo |
+| **DSMZ / ATCC** | Catálogo público | Cepas, medios, BSL | Consultar términos |
+| **NCBI BioSample** | Datos públicos NCBI | Aislamiento/hospedador | Atribución |
+| **GOLD** | Uso académico | Ecosistema/cultivo | Consultar términos |
+| **ABSA / PHAC PSDS** | Consulta pública | Riesgo/BSL | No redistribuir en bloque |
+| **Madin et al. 2020** | CC BY 4.0 | Rasgos bacterianos | Atribuir |
+| **GTDB / LPSN** | CC BY 4.0 / consultar | Taxonomía | Ver release |
+| **BMBL / TRBA 466 / WHO LBM** | Guías públicas | Bioseguridad | Citar edición |
 | **P2Rank** | MIT | Bolsillos | Se invoca por CLI |
+| **LMetalSite** | CC BY-NC-ND 4.0 | Sitios metálicos (secuencia) | Uso interno no comercial; no se redistribuye; código sin modificar |
+| **MIB2** | Servicio web académico (sin licencia explícita) | Sitios metálicos (web) | Se usa por HTTP; no se redistribuye; resultados se borran a los 30 días |
 | **cobra** | LGPL-2.0+ | **No se usa** (retirado de requirements) | — |
 | **vis-network** (`lib/vis-9.1.2`) | Apache-2.0 o MIT | Visualizaciones | Conservar cabecera; se distribuye bajo MIT |
 | **tom-select** (`lib/tom-select`) | Apache-2.0 | Selectores | Conservar aviso |

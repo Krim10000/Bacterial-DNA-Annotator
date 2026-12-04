@@ -323,7 +323,7 @@ datos y la validación son responsabilidad del autor.
 
 Este proyecto se apoya en programas y bases de datos de terceros: pyrodigal,
 DIAMOND, HMMER, Infernal, tRNAscan-SE, barrnap, ViennaRNA, Streamlit, Rhea,
-RegulonDB, UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, ESM-2 y
+RegulonDB, UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, LMetalSite, MIB2, ESM-2 y
 muchos más. Cada uno tiene su autoría, su cita y su licencia en la página
 **Créditos** y en [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 

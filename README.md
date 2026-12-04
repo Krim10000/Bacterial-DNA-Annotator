@@ -324,7 +324,7 @@ author's responsibility.
 
 This project builds on third-party programs and databases: pyrodigal, DIAMOND,
 HMMER, Infernal, tRNAscan-SE, barrnap, ViennaRNA, Streamlit, Rhea, RegulonDB,
-UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, ESM-2 and many more.
+UniProt, Pfam, Rfam, Foldseek, P2Rank, AlphaFill, M-CSA, LMetalSite, MIB2, ESM-2 and many more.
 Each one has its authorship, its citation and its license on the **Credits**
 page and in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
