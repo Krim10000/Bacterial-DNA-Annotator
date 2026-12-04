@@ -258,6 +258,52 @@ def test_opciones_estrictas(tmp_path: Path):
     assert cfg["allow_fold"] is False and cfg["max_fold"] == 3
 
 
+def test_load_protein_sequences_desde_annotations_gz(tmp_path):
+    import gzip
+    project = tmp_path / "proyecto"
+    data = project / "data"
+    (data / "annotations").mkdir(parents=True)
+    path = data / "annotations" / "g1.faa.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as fh:
+        fh.write(">P1\n" + "M" * 120 + "\n")
+    path_used, sequences = mcc._load_protein_sequences(data, "g1")
+    assert path_used == path
+    assert sequences["P1"] == "M" * 120
+
+
+def test_sin_proteinas_no_falla_en_el_resumen(tmp_path):
+    project = _fixture(tmp_path)
+    (project / "data" / "regulation" / GENOME / "proteins.faa").unlink()
+    result = _run(project)
+    assert result.ok, result.error
+    summary = json.loads(result.outputs["summary"].read_text(encoding="utf-8"))
+    assert summary["sources"]["proteins"] == ""
+    assert not any("NoneType" in warning for warning in result.warnings)
+
+
+def test_aliases_gene_id_a_proteina_del_gff(tmp_path):
+    import gzip
+    project = tmp_path / "proyecto"
+    data = project / "data"
+    (data / "annotations").mkdir(parents=True)
+    (data / "regulation" / GENOME).mkdir(parents=True)
+    with gzip.open(data / "annotations" / f"{GENOME}.faa.gz", "wt",
+                   encoding="utf-8") as fh:
+        fh.write(">WP_1\n" + "M" * 120 + "\n")
+    with gzip.open(data / "annotations" / f"{GENOME}.gff.gz", "wt",
+                   encoding="utf-8") as fh:
+        fh.write("##gff-version 3\n")
+        fh.write("ctg\tX\tCDS\t1\t360\t.\t+\t0\t"
+                 "ID=cds-WP_1;protein_id=WP_1;locus_tag=RS1\n")
+    _write(data / "regulation" / GENOME / "genes.tsv",
+           "contig\tstart\tgene_id\tlocus_tag\tacc\n"
+           "ctg\t1\tctg__ctg_1\tRS1\t\n")
+    path, seqs = mcc._load_protein_sequences(data, GENOME)
+    assert path is not None and "WP_1" in seqs
+    aliases = mcc._load_sequence_aliases(data, GENOME, seqs)
+    assert aliases["ctg__ctg_1"] == "M" * 120
+
+
 def test_foldable_razones_de_tamano():
     assert mcc._foldable(30, 50, 400)[0] is False
     assert "corta" in mcc._foldable(30, 50, 400)[1]

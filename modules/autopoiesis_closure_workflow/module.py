@@ -36,6 +36,7 @@ CLOSURE_MODULE = "metabolic_closure_cycle"
 
 OPTION_DEFAULTS: dict[str, Any] = {
     "auto_audit": True,
+    "auto_network": True,
     "auto_fold": True,
     "max_minutes": 30,
     "max_folds": 20,
@@ -192,6 +193,83 @@ def _preflight(data_root: Path) -> list[str]:
     if not (data_root / "kegg" / "pathway_reactions.tsv").is_file():
         missing.append("data/kegg/pathway_reactions.tsv")
     return missing
+
+
+def _ensure_network(data_root: Path, out_root: Path, genome: str,
+                    cfg: Mapping[str, Any], log: Any
+                    ) -> tuple[dict[str, Any], list[str]]:
+    """Construye la red reacción→metabolito si falta y hay genes anotados.
+
+    La auditoría metabólica necesita
+    ``out/metabolic_edges/<genoma>/reaction_metabolite.tsv``. Un genoma del
+    catálogo puede tener ``genes.tsv`` y aun así no tener esa tabla; el flujo
+    la construye automáticamente con ``metabolic_edges`` (sin DIAMOND), en vez
+    de fallar pidiendo al usuario que la ejecute a mano.
+    """
+    import time
+
+    phase = _phase("metabolic_edges")
+    warnings: list[str] = []
+    edges = _path(out_root, "metabolic_edges", genome,
+                  "reaction_metabolite.tsv")
+    if edges.is_file():
+        _finish_phase(phase, "cached", 0.0, str(edges))
+        return phase, warnings
+    fallback = _fallback_path(data_root, "metabolic_edges", genome,
+                              "reaction_metabolite.tsv")
+    if fallback.is_file():
+        _finish_phase(phase, "cached", 0.0, str(fallback))
+        return phase, warnings
+    if not bool(cfg.get("auto_network", True)):
+        _finish_phase(phase, "error", 0.0,
+                      "auto_network=false y falta reaction_metabolite.tsv")
+        return phase, [
+            "Falta out/metabolic_edges/<genoma>/reaction_metabolite.tsv y "
+            "auto_network=false. Ejecuta el módulo metabolic_edges."]
+    genes = Path(data_root) / "regulation" / genome / "genes.tsv"
+    if not genes.is_file():
+        _finish_phase(phase, "error", 0.0,
+                      "falta data/regulation/<genoma>/genes.tsv")
+        return phase, [
+            "No se puede construir la red metabólica: falta "
+            f"data/regulation/{genome}/genes.tsv. Anota el genoma primero."]
+    started = time.time()
+    try:
+        result = _run_module("metabolic_edges", data_root, out_root,
+                             {"mode": "species"}, genome, log)
+        if not result.ok:
+            raise RuntimeError(result.error or "metabolic_edges falló")
+        _finish_phase(phase, "ok", time.time() - started,
+                      f"{result.elapsed}s")
+        warnings.extend(str(item) for item in (result.warnings or []))
+    except Exception as exc:  # noqa: BLE001
+        _finish_phase(phase, "error", time.time() - started, str(exc))
+        warnings.append(
+            "No se pudo construir la red metabólica automáticamente: "
+            f"{exc}. Ejecuta el módulo metabolic_edges y reintenta.")
+        return phase, warnings
+    if not edges.is_file():
+        _finish_phase(phase, "error", time.time() - started,
+                      "la red no generó reaction_metabolite.tsv")
+        warnings.append("metabolic_edges no escribió reaction_metabolite.tsv.")
+        return phase, warnings
+    # Una red con 0 aristas no permite auditar con sentido: no se inventan
+    # reacciones. El flujo se detiene aquí con un mensaje accionable.
+    summary = _read_json(edges.parent / "summary.json")
+    counts = summary.get("counts") if isinstance(summary, dict) else {}
+    n_rows = 0
+    try:
+        n_rows = int((counts or {}).get("n_rows", 0) or 0)
+    except (TypeError, ValueError):
+        n_rows = 0
+    if n_rows <= 0:
+        _finish_phase(phase, "empty", time.time() - started,
+                      "red construida con 0 aristas; Rhea no cubrió EC/acc")
+        warnings.append(
+            "La red metabólica quedó vacía: el genoma no tiene EC/acciones "
+            "con reacción Rhea. No se inventan aristas; revisa la anotación "
+            "funcional del genoma o usa un genoma anotado del catálogo.")
+    return phase, warnings
 
 
 def _run_audits(data_root: Path, out_root: Path, genome: str,
@@ -405,10 +483,22 @@ def _report(genome: str, phases: Sequence[Mapping[str, Any]],
         lines.append("")
         lines.append("Plegar y caracterizar no demuestra catálisis ni cierra "
                      "una ruta.")
+    elif not stage2.get("allow_fold", False):
+        lines.append("No se ejecutó: el plegado local está desactivado "
+                     "(`auto_fold=false`). El flujo continúa con "
+                     "recomendaciones externas/experimentales.")
+    elif not stage2.get("fold_available", True):
+        lines.append("No se ejecutó: ESMFold local no está disponible"
+                     + (": " + str(stage2.get("fold_reason"))
+                        if stage2.get("fold_reason") else "")
+                     + ". El flujo continúa con recomendaciones externas/"
+                       "experimentales.")
     else:
-        lines.append("No se ejecutó: ESMFold local no está disponible o "
-                     "`auto_fold=false`. El flujo continúa con recomendaciones "
-                     "externas/experimentales.")
+        lines.append("No se ejecutó: ESMFold local estaba disponible y "
+                     "activado, pero no había candidatas con secuencia y "
+                     "longitud válidas sin analizar (candidatas mapeadas: "
+                     f"{stage2.get('n_selected', 0)} seleccionadas). El flujo "
+                     "continúa con recomendaciones externas/experimentales.")
     lines += [
         "",
         "## 5. Prioridades de la etapa 3",
@@ -472,8 +562,26 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    + ", ".join(missing)
                    + ". Descárgalos desde Sistema → Estado o ejecuta "
                      "install.sh --with-data."))
+    log(f"🦠 Flujo automático para {genome}: red metabólica…")
+    network_phase, network_warnings = _ensure_network(
+        data_root, out_root, genome, cfg, log)
+    phases: list[dict[str, Any]] = [network_phase]
+    warnings.extend(network_warnings)
+    if network_phase.get("status") in {"error", "empty"} and _input_path(
+            data_root, out_root, AUDIT_MODULE, genome,
+            "pathway_completeness.tsv") is None:
+        return ModuleResult(
+            module=MODULE_ID, ok=False,
+            error=("No se pudo preparar una red metabólica utilizable: "
+                   + str(network_phase.get("detail") or "")
+                   + ". No se inventan reacciones; revisa la anotación "
+                     "funcional del genoma (EC/UniProt) o usa un genoma "
+                     "anotado del catálogo."),
+            warnings=warnings, metrics={"phases": phases})
     log(f"🦠 Flujo automático para {genome}: auditorías…")
-    phases, audit_warnings = _run_audits(data_root, out_root, genome, cfg, log)
+    audit_phases, audit_warnings = _run_audits(
+        data_root, out_root, genome, cfg, log)
+    phases.extend(audit_phases)
     warnings.extend(audit_warnings)
     audit_ok = _input_path(data_root, out_root, AUDIT_MODULE, genome,
                            "pathway_completeness.tsv") is not None
@@ -592,7 +700,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
 
 
 def _selftest() -> str:
-    if len(OPTION_DEFAULTS) != 8:
+    if len(OPTION_DEFAULTS) != 9:
         raise AssertionError("opciones del flujo incompletas")
     return "OK: flujo automático autopoiesis→cierre→recomendaciones"
 
@@ -601,10 +709,11 @@ def _status(data_root: Path) -> ModuleStatus:
     missing = []
     if not (Path(data_root) / "kegg" / "pathway_reactions.tsv").is_file():
         missing.append("data/kegg/pathway_reactions.tsv")
+    fold_ok, fold_reason = _fold_available()
     return ModuleStatus(
         not missing,
         tuple(f"falta {item}" for item in missing),
-        detail={"fold": _fold_available()[1]},
+        detail={"fold": fold_reason, "fold_available": fold_ok},
     )
 
 
@@ -644,6 +753,10 @@ MODULE = Module(
                True,
                help="Si falta la auditoría metabólica o de autopoiesis, la "
                     "ejecuta antes del cierre."),
+        Option("auto_network", "Construir red metabólica si falta", "bool",
+               True,
+               help="Si falta reaction_metabolite.tsv y hay genes.tsv, "
+                    "ejecuta metabolic_edges automáticamente."),
         Option("auto_fold", "Plegar candidatas si ESMFold está disponible",
                "bool", True,
                help="Solo usa el backend local si está instalado; si no, "

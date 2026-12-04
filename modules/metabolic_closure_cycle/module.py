@@ -37,6 +37,7 @@ de ``data/metabolism/targets/refs.tsv`` + ``data/db/uniprot_sprot.fasta``.
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import re
 from collections import Counter, defaultdict
@@ -264,7 +265,10 @@ def _load_fasta(path: Path) -> dict[str, str]:
     name = ""
     chunks: list[str] = []
     try:
-        fh = path.open(encoding="utf-8", errors="replace")
+        if path.suffix == ".gz":
+            fh = gzip.open(path, "rt", encoding="utf-8", errors="replace")
+        else:
+            fh = path.open(encoding="utf-8", errors="replace")
     except OSError:
         return {}
     with fh:
@@ -282,6 +286,106 @@ def _load_fasta(path: Path) -> dict[str, str]:
     if name and chunks:
         sequences[name] = "".join(chunks)
     return sequences
+
+
+def _load_protein_sequences(data_root: Path,
+                            genome: str) -> tuple[Path | None,
+                                                  dict[str, str]]:
+    """Busca proteínas en la ubicación de especie o en anotaciones del catálogo.
+
+    Los genomas del catálogo suelen tener ``data/annotations/<g>.faa.gz`` en
+    lugar de ``data/regulation/<g>/proteins.faa``. Sin esta reserva, la etapa 2
+    no podría plegar candidatas aunque la secuencia exista.
+    """
+    candidates = [
+        data_root / "regulation" / genome / "proteins.faa",
+        data_root / "annotations" / f"{genome}.faa.gz",
+        data_root / "annotations" / f"{genome}.faa",
+        data_root / "annotations_ab_initio" / genome / "proteins.faa",
+    ]
+    for path in candidates:
+        if not path.is_file():
+            continue
+        sequences = _load_fasta(path)
+        if sequences:
+            return path, sequences
+    return None, {}
+
+
+def _open_text(path: Path):
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", encoding="utf-8", errors="replace")
+    return path.open(encoding="utf-8", errors="replace")
+
+
+def _load_sequence_aliases(data_root: Path, genome: str,
+                           sequences: Mapping[str, str]) -> dict[str, str]:
+    """Mapea ``gene_id`` de la auditoría a la proteína real del FASTA.
+
+    En genomas del catálogo, la auditoría usa ``gene_id`` (p. ej.
+    ``contig__contig_1203``) mientras que el FASTA anotado usa accesiones
+    ``WP_...``. Sin este puente, la etapa 2 no encuentra secuencias aunque
+    existan. Se mapea por coordenadas del GFF y por ``locus_tag``/``acc`` de
+    ``genes.tsv``; nunca se inventa una secuencia.
+    """
+    aliases: dict[str, str] = {}
+    gff_paths = [
+        data_root / "annotations" / f"{genome}.gff.gz",
+        data_root / "annotations" / f"{genome}.gff3",
+        data_root / "annotations" / f"{genome}.gff",
+        data_root / "annotations_ab_initio" / genome / "annotation.gff3",
+    ]
+    by_coord: dict[tuple[str, str], str] = {}
+    by_tag: dict[str, str] = {}
+    for path in gff_paths:
+        if not path.is_file():
+            continue
+        try:
+            with _open_text(path) as fh:
+                for line in fh:
+                    if not line or line.startswith("#"):
+                        continue
+                    cols = line.rstrip("\n").split("\t")
+                    if len(cols) < 9 or cols[2] != "CDS":
+                        continue
+                    attrs = cols[8]
+                    match = re.search(r"(?:^|;)protein_id=([^;]+)", attrs)
+                    if match is None:
+                        continue
+                    protein = match.group(1).strip()
+                    if protein not in sequences:
+                        continue
+                    by_coord[(cols[0], cols[3])] = protein
+                    tag = re.search(r"(?:^|;)locus_tag=([^;]+)", attrs)
+                    if tag:
+                        by_tag[tag.group(1).strip()] = protein
+        except OSError:
+            continue
+        if by_coord:
+            break
+    genes = data_root / "regulation" / genome / "genes.tsv"
+    if not genes.is_file():
+        return aliases
+    try:
+        with genes.open(encoding="utf-8", errors="replace", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                gene_id = _text(row.get("gene_id"))
+                if not gene_id or gene_id in sequences:
+                    continue
+                contig = _text(row.get("contig"))
+                start = _text(row.get("start"))
+                protein = by_coord.get((contig, start))
+                if protein is None:
+                    protein = by_tag.get(_text(row.get("locus_tag")))
+                if protein is None:
+                    acc = _text(row.get("acc"))
+                    if acc in sequences:
+                        protein = acc
+                if protein and protein in sequences:
+                    aliases[gene_id] = sequences[protein]
+    except OSError:
+        return aliases
+    return aliases
 
 
 def _load_analysis_registry(data_root: Path, out_root: Path
@@ -1022,12 +1126,20 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    f"{genome}. Ejecuta primero metabolic_completeness_audit "
                    "(en la GUI o con python -m modules)."),
         )
-    proteins_path = data_root / "regulation" / genome / "proteins.faa"
-    sequences = _load_fasta(proteins_path)
+    proteins_path, sequences = _load_protein_sequences(data_root, genome)
+    aliases = _load_sequence_aliases(data_root, genome, sequences) \
+        if sequences else {}
+    if aliases:
+        sequences = dict(sequences)
+        sequences.update(aliases)
+        warnings.append(
+            f"{len(aliases)} candidatas mapeadas a proteínas del catálogo por "
+            "coordenadas/locus_tag para permitir plegado local.")
     if not sequences:
         warnings.append(
-            "Sin proteins.faa: las candidatas tendrán longitud solo si la "
-            "auditoría la trae; no se puede plegar localmente.")
+            "Sin proteínas (ni proteins.faa ni annotations/<g>.faa.gz): las "
+            "candidatas tendrán longitud solo si la auditoría la trae; no se "
+            "puede plegar localmente.")
         proteins = {}
     else:
         proteins = sequences
@@ -1042,6 +1154,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         gaps, counts = _load_gaps(data_root, out_root, genome, cfg, candidates)
     except FileNotFoundError as exc:
         return ModuleResult(module=MODULE_ID, ok=False, error=str(exc))
+    fold_available, fold_reason = _fold_available()
     rounds, fold_warnings, _folded = _fold_stage(
         gaps, sequences, data_root, out_root, genome, cfg)
     warnings.extend(fold_warnings)
@@ -1074,7 +1187,9 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "genome": genome,
         "sources": {
             "audit": str(audit_path),
-            "proteins": str(proteins_path) if proteins_path.is_file() else "",
+            "proteins": (str(proteins_path)
+                         if proteins_path is not None and proteins_path.is_file()
+                         else ""),
             "autopoiesis": bool(autopoiesis),
             "analysis_registry": bool(analyses),
         },
@@ -1093,6 +1208,10 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "stage2": {
             "executed": bool(rounds),
             "allow_fold": bool(cfg.get("allow_fold")),
+            "fold_available": bool(fold_available),
+            "fold_reason": fold_reason,
+            "n_selected": sum(item["n_selected"] for item in rounds),
+            "n_folded": sum(item["n_folded"] for item in rounds),
             "rounds": [{"round": item["round"],
                         "n_selected": item["n_selected"],
                         "n_folded": item["n_folded"]} for item in rounds],

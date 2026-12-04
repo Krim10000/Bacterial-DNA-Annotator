@@ -40,6 +40,15 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path]:
     return data, out
 
 
+@pytest.fixture()
+def fake_network(monkeypatch):
+    def _fake(data_root, out_root, genome, cfg, log):
+        return ({"name": "metabolic_edges", "status": "cached", "elapsed": 0.0,
+                 "detail": "fake"}, [])
+    monkeypatch.setattr(wf, "_ensure_network", _fake)
+    yield
+
+
 def _fake_audits(data_root, out_root, genome, cfg, log):
     audit = Path(out_root) / "metabolic_completeness_audit" / genome
     _tsv(audit / "pathway_completeness.tsv",
@@ -145,7 +154,7 @@ def test_contrato_y_autoprueba():
     assert "OK" in module.selftest()
 
 
-def test_flujo_completo_degradado_sin_plegado(tmp_path, monkeypatch):
+def test_flujo_completo_degradado_sin_plegado(tmp_path, monkeypatch, fake_network):
     data, out = _fixture(tmp_path)
     monkeypatch.setattr(wf, "_run_audits", _fake_audits)
     monkeypatch.setattr(wf, "_run_closure", _fake_closure)
@@ -169,7 +178,7 @@ def test_flujo_completo_degradado_sin_plegado(tmp_path, monkeypatch):
     assert state["options"]["auto_fold"] is True
 
 
-def test_flujo_plegado_automatico_si_hay_backend(tmp_path, monkeypatch):
+def test_flujo_plegado_automatico_si_hay_backend(tmp_path, monkeypatch, fake_network):
     data, out = _fixture(tmp_path)
     monkeypatch.setattr(wf, "_run_audits", _fake_audits)
     monkeypatch.setattr(wf, "_run_closure", _fake_closure)
@@ -183,7 +192,37 @@ def test_flujo_plegado_automatico_si_hay_backend(tmp_path, monkeypatch):
     assert "Rondas ejecutadas" in text
 
 
-def test_auto_fold_false_no_pliega(tmp_path, monkeypatch):
+def test_reporte_distingue_backend_de_candidatas(tmp_path, monkeypatch, fake_network):
+    data, out = _fixture(tmp_path)
+    monkeypatch.setattr(wf, "_run_audits", _fake_audits)
+
+    def closure(data_root, out_root, genome, cfg, phase, log):
+        closure_dir = Path(out_root) / "metabolic_closure_cycle" / genome
+        closure_dir.mkdir(parents=True, exist_ok=True)
+        (closure_dir / "summary.json").write_text(json.dumps({
+            "network": {"n_steps": 1, "explained_without_new_protein": 0,
+                        "protein_gaps": 1, "counts_by_kind": {}},
+            "stage2": {"executed": False, "allow_fold": True,
+                        "fold_available": True,
+                        "fold_reason": "ESMFold local disponible",
+                        "n_selected": 0, "rounds": []},
+            "stage3": {"n_recommendations": 0, "n_not_foldable": 0},
+        }), encoding="utf-8")
+        phase.update({"status": "ok", "elapsed": 0.01, "detail": ""})
+        return ModuleResult(module="metabolic_closure_cycle", ok=True,
+                            outputs={"recommendations": closure_dir / "r.tsv",
+                                     "candidates": closure_dir / "c.tsv"},
+                            metrics={}), []
+
+    monkeypatch.setattr(wf, "_run_closure", closure)
+    result = _run(data, out, {"auto_fold": True, "max_folds": 1})
+    assert result.ok, result.error
+    report = result.outputs["report"].read_text(encoding="utf-8")
+    assert "ESMFold local estaba disponible y activado" in report
+    assert "no está disponible o" not in report
+
+
+def test_auto_fold_false_no_pliega(tmp_path, monkeypatch, fake_network):
     data, out = _fixture(tmp_path)
     monkeypatch.setattr(wf, "_run_audits", _fake_audits)
     monkeypatch.setattr(wf, "_run_closure", _fake_closure)
@@ -202,6 +241,62 @@ def test_faltan_datos_minimos(tmp_path: Path):
                                    log=lambda _m: None), GENOME)
     assert result.ok is False
     assert "kegg/pathway_reactions.tsv" in (result.error or "")
+
+
+def test_auto_network_construye_desde_genes(tmp_path, monkeypatch):
+    data, out = _fixture(tmp_path)
+    calls = []
+
+    def fake_module(module_id, data_root, out_root, config, genome, log):
+        calls.append((module_id, genome, config))
+        target = Path(out_root) / "metabolic_edges" / genome / \
+            "reaction_metabolite.tsv"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("genome\tgene\tprotein_id\tec\trhea_id\n"
+                          "g1\tgene1\tP1\t1.1.1.1\tRHEA:1\n",
+                          encoding="utf-8")
+        (target.parent / "summary.json").write_text(
+            '{"counts": {"n_rows": 1, "n_edges": 1}}', encoding="utf-8")
+        return ModuleResult(module=module_id, ok=True,
+                            metrics={"rows": 0}, elapsed=0.01)
+
+    monkeypatch.setattr(wf, "_run_module", fake_module)
+    phase, warnings = wf._ensure_network(
+        data, out, GENOME, {"auto_network": True},
+        lambda _message: None)
+    assert phase["status"] == "ok"
+    assert calls and calls[0][0] == "metabolic_edges"
+    assert not warnings
+
+
+def test_auto_network_vacia_se_detecta_sin_inventar(tmp_path, monkeypatch):
+    data, out = _fixture(tmp_path)
+
+    def fake_module(module_id, data_root, out_root, config, genome, log):
+        target = Path(out_root) / "metabolic_edges" / genome / \
+            "reaction_metabolite.tsv"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("genome\tgene\tprotein_id\tec\trhea_id\n",
+                          encoding="utf-8")
+        (target.parent / "summary.json").write_text(
+            '{"counts": {"n_rows": 0, "n_edges": 0}}', encoding="utf-8")
+        return ModuleResult(module=module_id, ok=True, elapsed=0.01)
+
+    monkeypatch.setattr(wf, "_run_module", fake_module)
+    phase, warnings = wf._ensure_network(
+        data, out, GENOME, {"auto_network": True}, lambda _message: None)
+    assert phase["status"] == "empty"
+    assert any("red metabólica quedó vacía" in w for w in warnings)
+
+
+def test_auto_network_sin_genes_da_mensaje_accionable(tmp_path):
+    data = tmp_path / "proyecto" / "data"
+    data.mkdir(parents=True)
+    phase, warnings = wf._ensure_network(
+        data, tmp_path / "proyecto" / "out", GENOME,
+        {"auto_network": True}, lambda _message: None)
+    assert phase["status"] == "error"
+    assert any("genes.tsv" in warning for warning in warnings)
 
 
 def test_opciones_estrictas(tmp_path: Path):

@@ -8,7 +8,9 @@
 
 Un solo botón para una persona ocupada:
 
-1. ejecuta las auditorías que falten (`metabolic_completeness_audit` y
+1. comprueba la red reacción→metabolito y, si falta y el genoma tiene
+   `genes.tsv`, la construye automáticamente con `metabolic_edges`; después
+   ejecuta las auditorías que falten (`metabolic_completeness_audit` y
    `autopoiesis_audit`);
 2. ejecuta el ciclo de cierre (`metabolic_closure_cycle`) con etapa 1 y, si
    ESMFold local está disponible, etapa 2 automática de plegado/
@@ -34,10 +36,23 @@ La GUI muestra el resumen y permite descargar el informe y las prioridades.
 
 ## Automatismo y degradación
 
+- **Red metabólica**: si falta `out/metabolic_edges/<genoma>/reaction_metabolite.tsv`
+  y hay `genes.tsv`, se construye sola con `metabolic_edges`; si no hay genes,
+  el aviso indica que hay que anotar el genoma primero. Si la red sale con
+  **0 aristas** (sin EC/UniProt mapeables a Rhea), el flujo se detiene y lo
+  explica: no se inventan reacciones.
 - **Auditorías**: si faltan, se ejecutan; si existen, se reutilizan. Con
   `force_audits` se recalculan.
 - **Plegado**: solo si `auto_fold` está activo **y** ESMFold local está
   instalado. Si no, el flujo continúa y lo declara; nunca falla por ello.
+- **Secuencias**: busca `proteins.faa` de especie y, si no existe,
+  `data/annotations/<genoma>.faa.gz` del catálogo. Si el `gene_id` de la
+  auditoría no coincide con la cabecera del FASTA, lo mapea por coordenadas
+  del GFF/`locus_tag`; así la etapa 2 puede funcionar con genomas
+  precalculados.
+- **Estado del plegado**: la GUI muestra si ESMFold local está disponible; el
+  informe distingue backend ausente, plegado desactivado y ausencia de
+  candidatas plegables.
 - **Presupuesto**: `max_minutes` es orientativo; `max_folds`/`fold_rounds`
   limitan el plegado. Si se agota, el resultado es parcial y reanudable.
 - **Estado**: `state.json` guarda fases, opciones y salidas para reanudar.
@@ -121,7 +136,7 @@ redistribuyen.
 ### GUI
 
 - Autodescubierto en la página **Módulos** (`modules/registry.py`); no hay registro central que editar.
-- **8 opciones**: `auto_audit`, `auto_fold`, `max_minutes`, `max_folds`, `fold_rounds`, `include_environment`, `force_audits`, `resume`.
+- **9 opciones**: `auto_audit`, `auto_network`, `auto_fold`, `max_minutes`, `max_folds`, `fold_rounds`, `include_environment`, `force_audits`, `resume`.
 - Botón de ejecución: «🦠 Analizar autopoiesis y cerrar brechas»; `input_kind=genome`.
 
 ### Enlaces

@@ -5,7 +5,7 @@
 [![CI](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml/badge.svg)](https://github.com/Krim10000/Bacterial-DNA-Annotator/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Krim10000/Bacterial-DNA-Annotator)](https://github.com/Krim10000/Bacterial-DNA-Annotator/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24469732.svg)](https://doi.org/10.5281/zenodo.24469732)
-[![Version](https://img.shields.io/badge/version-2.22.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.22.1-blue)](CHANGELOG.md)
 [![Modules](https://img.shields.io/badge/modules-90-blue)](docs/MODULE_REGISTRY.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](pyproject.toml)

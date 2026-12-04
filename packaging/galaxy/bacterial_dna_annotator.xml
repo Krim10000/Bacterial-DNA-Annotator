@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tool id="bacterial_dna_annotator" name="Bacterial DNA Annotator" version="2.22.0" profile="23.0">
+<tool id="bacterial_dna_annotator" name="Bacterial DNA Annotator" version="2.22.1" profile="23.0">
     <description>annotate a bacterial genome (GFF3, candidate TSV and JSON summary)</description>
 
     <requirements>
-        <requirement type="package" version="2.22.0">dna-poc-annotator</requirement>
+        <requirement type="package" version="2.22.1">dna-poc-annotator</requirement>
     </requirements>
 
     <command detect_errors="exit_code"><![CDATA[

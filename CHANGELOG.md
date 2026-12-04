@@ -3,6 +3,31 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 Versionado [SemVer](https://semver.org/lang/es/).
 
+## [2.22.1] — 2026-12-04
+
+### Corregido: el flujo automático no dependía de una red precalculada
+
+- Si falta `out/metabolic_edges/<genoma>/reaction_metabolite.tsv` y existe
+  `data/regulation/<genoma>/genes.tsv`, el flujo ejecuta automáticamente
+  `metabolic_edges` antes de la auditoría. Antes fallaba pidiendo una tabla
+  que el usuario no sabía cómo generar.
+- Para genomas del catálogo sin `proteins.faa`, el ciclo de cierre usa
+  `data/annotations/<genoma>.faa.gz` para longitudes y plegado; ya no avisa
+  falsamente de que no hay proteínas.
+- Si la red queda **vacía** (el genoma no tiene EC/accesiones con reacción
+  Rhea), el flujo se detiene con un mensaje accionable en lugar de encadenar
+  una auditoría y un cierre sin sentido.
+- Mapea los `gene_id` de la auditoría a las proteínas reales del FASTA del
+  catálogo mediante coordenadas GFF/`locus_tag`; la etapa 2 ya encuentra las
+  secuencias y puede plegar aunque los identificadores no coincidan.
+- El informe distingue «plegado desactivado», «ESMFold no disponible» y
+  «ESMFold disponible pero sin candidatas plegables»; la GUI muestra el
+  estado del backend.
+- Corrige el error `'NoneType' object has no attribute 'is_file'` cuando el
+  genoma no tiene proteínas locales.
+- Añade fases `metabolic_edges` y pruebas de regresión para la red automática,
+  la red vacía y las secuencias comprimidas.
+
 ## [2.22.0] — 2026-12-04
 
 ### Añadido (acumulado desde la v1.1.3 publicada)

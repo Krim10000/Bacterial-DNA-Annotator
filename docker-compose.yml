@@ -11,7 +11,7 @@ services:
     build:
       context: .
       dockerfile: webapp/Dockerfile
-    image: bacterial-dna-annotator:2.22.0
+    image: bacterial-dna-annotator:2.22.1
     ports:
       - "8501:8501"
     volumes:

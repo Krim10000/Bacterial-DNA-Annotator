@@ -14,7 +14,7 @@ reproducible para futuras versiones.
 1. Entra a https://zenodo.org/ e inicia sesión **con GitHub**.
 2. Menú superior → **Settings** → **GitHub**.
 3. Busca `Krim10000/Bacterial-DNA-Annotator` y activa el interruptor.
-4. Vuelve a GitHub y crea una **release nueva** (por ejemplo `v2.22.0`).
+4. Vuelve a GitHub y crea una **release nueva** (por ejemplo `v2.22.1`).
    - Zenodo solo archiva releases creadas **después** de activar el repo.
    - No sirve volver a editar `v1.1.2`; el webhook ya pasó.
 5. En Zenodo → **Upload** verás el depósito. Revisa autores, licencia y
@@ -25,7 +25,7 @@ reproducible para futuras versiones.
 Al publicar, Zenodo genera:
 
 - un DOI de **concepto** (siempre apunta a la última versión),
-- un DOI de **versión** (específico de `v2.22.0`).
+- un DOI de **versión** (específico de `v2.22.1`).
 
 Usa el DOI de concepto en el README y el de versión en `CITATION.cff` si quieres
 citar exactamente esta release.
@@ -68,7 +68,7 @@ Publish revisaré contigo título, autoría, licencia y versión.
 ## Nota sobre versiones
 
 `v1.0.0`, `v1.1.0`, `v1.1.1` y `v1.1.2` son releases históricas. Para el DOI
-público usa la última versión (`v2.22.0` o superior) y evita citar un asset
+público usa la última versión (`v2.22.1` o superior) y evita citar un asset
 antiguo con la afiliación previa.
 
 ---

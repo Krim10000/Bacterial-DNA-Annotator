@@ -8,7 +8,8 @@
 Una persona ocupada no debería tener que saber qué auditoría lanzar primero,
 dónde quedó el cierre ni si ESMFold está instalado. El flujo automático:
 
-1. comprueba datos mínimos;
+1. comprueba datos mínimos y construye la red metabólica si falta (con
+   `metabolic_edges`) y hay genes anotados;
 2. ejecuta las auditorías que falten;
 3. ejecuta el ciclo de cierre;
 4. si el backend local existe, pliega y caracteriza candidatas;
@@ -36,7 +37,15 @@ Etapa 3  recomendaciones
 
 ## Comportamiento automático
 
+- Construye `reaction_metabolite.tsv` automáticamente si falta y hay
+  `genes.tsv`; si no hay genes, pide anotar el genoma. Si la red resulta
+  vacía (0 aristas), se detiene y recomienda revisar la anotación funcional.
 - Reutiliza auditorías y plegados existentes; `force_audits` permite recargar.
+- Para genomas del catálogo usa `data/annotations/<genoma>.faa.gz` si no hay
+  `proteins.faa` de especie, y mapea los `gene_id` por coordenadas GFF o
+  `locus_tag` cuando la cabecera del FASTA usa accesiones.
+- La GUI muestra el estado de ESMFold local; el informe separa «desactivado»,
+  «no disponible» y «sin candidatas plegables» para no confundir al usuario.
 - `auto_fold=true` por defecto: si ESMFold no está, no falla, solo degrada.
 - `max_folds` (20) y `fold_rounds` (2) evitan ejecuciones eternas.
 - `max_minutes` (30) es un presupuesto orientativo y queda declarado.

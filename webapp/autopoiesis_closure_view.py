@@ -98,6 +98,16 @@ def render(data_root: Path, out_root: Path, genome: str | None = None,
         return
     st.markdown(f"**{tr('Genoma activo')}:** `{genome}`")
     st.caption(_status_line(module, data_root))
+    try:
+        _status = module.status(Path(data_root))
+        _fold_ok = (_status.detail or {}).get("fold_available")
+        if _fold_ok is True:
+            st.caption("🟢 " + tr("ESMFold local disponible"))
+        elif _fold_ok is False:
+            st.warning("⚠️ " + tr("ESMFold local no disponible: {r}").format(
+                r=(_status.detail or {}).get("fold", "")))
+    except Exception:  # noqa: BLE001 - no romper la página por el estado
+        pass
     defaults = module.defaults()
     with st.expander("⚙️ " + tr("Opciones avanzadas"), expanded=False):
         c1, c2 = st.columns(2)
