@@ -38,10 +38,12 @@ OPTION_DEFAULTS: dict[str, Any] = {
     "auto_audit": True,
     "auto_network": True,
     "auto_fold": True,
+    "analyze_pockets": True,
     "max_minutes": 30,
     "max_folds": 20,
     "fold_rounds": 2,
     "include_environment": True,
+    "include_regulatory_cycles": True,
     "force_audits": False,
     "resume": True,
 }
@@ -287,7 +289,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                              "pathway_completeness.tsv")
     if not auto:
         _finish_phase(phase, "skipped", 0.0, "auto_audit=false")
-        log("⏭️ [2/4] Auditoría metabólica: omitida (auto_audit=false)")
+        log("⏭️ [2/5] Auditoría metabólica: omitida (auto_audit=false)")
         phases.append(phase)
         if audit_file is None:
             warnings.append(
@@ -296,11 +298,11 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
             return phases, warnings
     elif audit_file is not None and not force:
         _finish_phase(phase, "cached", 0.0, str(audit_file))
-        log("✅ [2/4] Auditoría metabólica: reutilizada")
+        log("✅ [2/5] Auditoría metabólica: reutilizada")
         phases.append(phase)
     else:
         started = time.time()
-        log("🧩 [2/4] Auditoría de completitud metabólica: ejecutando…")
+        log("🧩 [2/5] Auditoría de completitud metabólica: ejecutando…")
         try:
             result = _run_module(
                 AUDIT_MODULE, data_root, out_root,
@@ -310,7 +312,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                 raise RuntimeError(result.error or "auditoría falló")
             _finish_phase(phase, "ok", time.time() - started,
                           f"{result.elapsed}s")
-            log("✅ [2/4] Auditoría metabólica terminada")
+            log("✅ [2/5] Auditoría metabólica terminada")
         except Exception as exc:  # noqa: BLE001
             _finish_phase(phase, "error", time.time() - started, str(exc))
             warnings.append(f"Auditoría metabólica falló: {exc}")
@@ -326,13 +328,13 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                             "autopoiesis_summary.tsv")
     if not auto:
         _finish_phase(phase, "skipped", 0.0, "auto_audit=false")
-        log("⏭️ [3/4] Autopoiesis: omitida (auto_audit=false)")
+        log("⏭️ [3/5] Autopoiesis: omitida (auto_audit=false)")
     elif auto_file is not None and not force:
         _finish_phase(phase, "cached", 0.0, str(auto_file))
-        log("✅ [3/4] Autopoiesis: reutilizada")
+        log("✅ [3/5] Autopoiesis: reutilizada")
     else:
         started = time.time()
-        log("🦠 [3/4] Auditoría de autopoiesis: ejecutando…")
+        log("🦠 [3/5] Auditoría de autopoiesis: ejecutando…")
         try:
             result = _run_module(AUTOPOIESIS_MODULE, data_root, out_root, {},
                                  genome, log)
@@ -340,7 +342,7 @@ def _run_audits(data_root: Path, out_root: Path, genome: str,
                 raise RuntimeError(result.error or "auditoría falló")
             _finish_phase(phase, "ok", time.time() - started,
                           f"{result.elapsed}s")
-            log("✅ [3/4] Autopoiesis terminada")
+            log("✅ [3/5] Autopoiesis terminada")
         except Exception as exc:  # noqa: BLE001
             _finish_phase(phase, "error", time.time() - started, str(exc))
             warnings.append(f"Auditoría de autopoiesis no disponible: {exc}")
@@ -353,6 +355,7 @@ def _closure_config(cfg: Mapping[str, Any]) -> dict[str, Any]:
     use_fold = bool(cfg.get("auto_fold", True)) and fold_ok
     return {
         "allow_fold": use_fold,
+        "analyze_pockets": bool(cfg.get("analyze_pockets", True)),
         "max_fold": int(cfg.get("max_folds") or 0),
         "fold_rounds": int(cfg.get("fold_rounds") or 0),
         "include_environment": bool(cfg.get("include_environment", True)),
@@ -413,10 +416,80 @@ def _load_autopoiesis(data_root: Path, out_root: Path,
     return _read_tsv(path) if path is not None else []
 
 
+def _run_regulatory_cycles(data_root: Path, out_root: Path, genome: str,
+                           log: Any) -> tuple[dict[str, Any],
+                                               dict[str, Any],
+                                               list[dict[str, str]],
+                                               list[str]]:
+    """Recalcula ciclos regulatorios y compara con la salida anterior.
+
+    Devuelve (fase, resumen, filas nuevas, avisos). Un ciclo topológico no es
+    un lazo demostrado; el resumen conserva esa etiqueta.
+    """
+    import time
+
+    phase = _phase("regulatory_cycles")
+    warnings: list[str] = []
+    cycles_path = _path(out_root, "regulatory_cycles", genome, "cycles.tsv")
+    baseline = _read_tsv(cycles_path) if cycles_path.is_file() else []
+    baseline_available = cycles_path.is_file()
+    started = time.time()
+    try:
+        result = _run_module("regulatory_cycles", data_root, out_root, {},
+                             genome, log)
+        if not result.ok:
+            raise RuntimeError(result.error or "regulatory_cycles falló")
+    except Exception as exc:  # noqa: BLE001
+        _finish_phase(phase, "error", time.time() - started, str(exc))
+        return phase, {"executed": False, "error": str(exc)}, [], [
+            f"Ciclos regulatorios no disponibles: {exc}"]
+    rows = _read_tsv(cycles_path)
+    before = {row.get("cycle_id", ""): row for row in baseline
+              if row.get("cycle_id")}
+    after = {row.get("cycle_id", ""): row for row in rows
+             if row.get("cycle_id")}
+    new_ids = sorted(set(after) - set(before))
+    removed_ids = sorted(set(before) - set(after))
+    changed = sum(1 for key in set(before) & set(after)
+                  if before[key] != after[key])
+    new_rows = [after[key] for key in new_ids]
+    # Archivo de trabajo para la GUI y el informe.
+    out_dir = out_root / MODULE_ID / genome
+    out_dir.mkdir(parents=True, exist_ok=True)
+    new_path = out_dir / "new_regulatory_cycles.tsv"
+    columns = sorted({key for row in new_rows for key in row}) or [
+        "cycle_id", "cycle_type", "tf", "operon", "enzyme", "metabolite",
+        "n_edges", "missing", "claim_level", "status"]
+    with new_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=columns, delimiter="\t",
+                                lineterminator="\n", extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(new_rows)
+    summary = {
+        "executed": True,
+        "baseline_available": baseline_available,
+        "n_before": len(before),
+        "n_after": len(after),
+        "n_new": len(new_ids),
+        "n_removed": len(removed_ids),
+        "n_changed": changed,
+        "new_cycle_ids": new_ids[:100],
+        "by_type": dict(sorted(__import__("collections").Counter(
+            row.get("cycle_type", "") for row in new_rows).items())),
+        "output": str(new_path),
+        "warnings": [str(item) for item in (result.warnings or [])],
+    }
+    warnings.extend(str(item) for item in (result.warnings or []))
+    _finish_phase(phase, "ok", time.time() - started,
+                  f"{len(after)} ciclos · nuevos={len(new_ids)}")
+    return phase, summary, new_rows, warnings
+
+
 def _report(genome: str, phases: Sequence[Mapping[str, Any]],
             closure_summary: Mapping[str, Any],
             autopoiesis: Sequence[Mapping[str, str]],
             recommendations: Sequence[Mapping[str, str]],
+            regulatory: Mapping[str, Any],
             warnings: Sequence[str], cfg: Mapping[str, Any],
             elapsed: float) -> str:
     network = closure_summary.get("network") or {}
@@ -533,7 +606,36 @@ def _report(genome: str, phases: Sequence[Mapping[str, Any]],
                      "`closure_recommendations.tsv`.")
     lines += [
         "",
-        "## 6. Límites",
+        "## 6. Ciclos regulatorios (hipótesis topológicas)",
+        "",
+    ]
+    if regulatory.get("executed"):
+        lines.append(
+            f"Se recalcularon **{regulatory.get('n_after', 0)}** ciclos "
+            f"topológicos. Nuevos respecto a la corrida anterior: "
+            f"**{regulatory.get('n_new', 0)}**; cambiados: "
+            f"**{regulatory.get('n_changed', 0)}**.")
+        lines.append("")
+        lines.append("Un ciclo topológico **no es un lazo demostrado**. "
+                     "Las candidatas plegadas no se incorporan como aristas "
+                     "de la red; esta sección solo refleja la red actual.")
+        if not regulatory.get("baseline_available"):
+            lines.append("")
+            lines.append("No había una corrida anterior de ciclos: se "
+                         "muestran los ciclos detectados, no una comparación.")
+        for row in (regulatory.get("new_rows") or [])[:10]:
+            lines.append("")
+            lines.append(
+                f"- **{row.get('cycle_type', '')}** · TF "
+                f"`{row.get('tf', '—')}` · operón "
+                f"`{row.get('operon', '—')}` · enzima "
+                f"`{row.get('enzyme', '—')}` · estado "
+                f"`{row.get('status', '')}`")
+    else:
+        lines.append("No se recalcularon ciclos en esta corrida.")
+    lines += [
+        "",
+        "## 7. Límites",
         "",
         "- Una candidata es una prioridad de validación, no una función.",
         "- Plegar no demuestra catálisis.",
@@ -570,10 +672,10 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    + ", ".join(missing)
                    + ". Descárgalos desde Sistema → Estado o ejecuta "
                      "install.sh --with-data."))
-    log(f"🔗 [1/4] Red metabólica: comprobando o construyendo…")
+    log(f"🔗 [1/5] Red metabólica: comprobando o construyendo…")
     network_phase, network_warnings = _ensure_network(
         data_root, out_root, genome, cfg, log)
-    log(f"✅ [1/4] Red metabólica: {network_phase.get('status')}")
+    log(f"✅ [1/5] Red metabólica: {network_phase.get('status')}")
     phases: list[dict[str, Any]] = [network_phase]
     warnings.extend(network_warnings)
     if network_phase.get("status") in {"error", "empty"} and _input_path(
@@ -587,7 +689,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                      "funcional del genoma (EC/UniProt) o usa un genoma "
                      "anotado del catálogo."),
             warnings=warnings, metrics={"phases": phases})
-    log(f"🧩 [2/4] Auditoría metabólica y autopoiesis…")
+    log(f"🧩 [2/5] Auditoría metabólica y autopoiesis…")
     audit_phases, audit_warnings = _run_audits(
         data_root, out_root, genome, cfg, log)
     phases.extend(audit_phases)
@@ -601,7 +703,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                    "generar. Revisa datos/regla de red o ejecuta "
                    "metabolic_completeness_audit."),
             warnings=warnings)
-    log("🔄 [4/4] Ciclo de cierre: vacíos, candidatas y recomendaciones…")
+    log("🔄 [4/5] Ciclo de cierre: vacíos, candidatas y recomendaciones…")
     closure_phase = _phase(CLOSURE_MODULE)
     closure_result, closure_warnings = _run_closure(
         data_root, out_root, genome, cfg, closure_phase, log)
@@ -616,6 +718,20 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         _path(out_root, CLOSURE_MODULE, genome, "summary.json")
         if _path(out_root, CLOSURE_MODULE, genome, "summary.json").is_file()
         else _fallback_path(data_root, CLOSURE_MODULE, genome, "summary.json"))
+    regulatory: dict[str, Any] = {"executed": False}
+    new_regulatory: list[dict[str, str]] = []
+    new_regulatory_path: Path | None = None
+    if cfg.get("include_regulatory_cycles", True):
+        log("🔗 [5/5] Ciclos regulatorios: recalculando y comparando…")
+        reg_phase, regulatory, new_regulatory, reg_warnings = \
+            _run_regulatory_cycles(data_root, out_root, genome, log)
+        phases.append(reg_phase)
+        warnings.extend(reg_warnings)
+        if regulatory.get("output"):
+            new_regulatory_path = Path(str(regulatory["output"]))
+    else:
+        log("⏭️ [5/5] Ciclos regulatorios: omitidos")
+        regulatory = {"executed": False, "skipped": True}
     autopoiesis = _load_autopoiesis(data_root, out_root, genome)
     recommendations = _load_recommendations(data_root, out_root, genome)
     if float(cfg.get("max_minutes") or 0) > 0 and \
@@ -624,8 +740,10 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
             f"Se superó el presupuesto orientativo de {cfg['max_minutes']} "
             "min; el resultado es parcial y se puede reanudar en otra corrida.")
     elapsed = time.time() - started
+    regulatory_report = dict(regulatory)
+    regulatory_report["new_rows"] = new_regulatory
     report = _report(genome, phases, closure_summary, autopoiesis,
-                     recommendations, warnings, cfg, elapsed)
+                     recommendations, regulatory_report, warnings, cfg, elapsed)
     state = {
         "schema": 1,
         "module": MODULE_ID,
@@ -634,6 +752,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "options": cfg,
         "phases": phases,
+        "regulatory_cycles": regulatory,
         "closure_outputs": {
             "gaps": str(_path(out_root, CLOSURE_MODULE, genome,
                               "closure_gaps.tsv")),
@@ -654,6 +773,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "network": closure_summary.get("network") or {},
         "stage2": closure_summary.get("stage2") or {},
         "stage3": closure_summary.get("stage3") or {},
+        "regulatory_cycles": regulatory,
         "autopoiesis": [
             {key: row.get(key, "") for key in
              ("subsystem", "status", "n_present", "n_missing")}
@@ -680,7 +800,22 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "candidates": closure_result.outputs.get(
             "candidates", _path(out_root, CLOSURE_MODULE, genome,
                                 "closure_candidates.tsv")),
+        "fold_changes": closure_result.outputs.get(
+            "fold_changes", _path(out_root, CLOSURE_MODULE, genome,
+                                  "closure_fold_changes.tsv")),
     }
+    auto_subsystems = _input_path(
+        data_root, out_root, AUTOPOIESIS_MODULE, genome,
+        "autopoiesis_subsystems.tsv")
+    auto_summary = _input_path(
+        data_root, out_root, AUTOPOIESIS_MODULE, genome,
+        "autopoiesis_summary.tsv")
+    if auto_subsystems is not None:
+        outputs["autopoiesis_subsystems"] = auto_subsystems
+    if auto_summary is not None:
+        outputs["autopoiesis_summary"] = auto_summary
+    if new_regulatory_path is not None:
+        outputs["new_regulatory_cycles"] = new_regulatory_path
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs["summary"].write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
@@ -699,7 +834,13 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
             "protein_gaps", 0) or 0),
         "n_candidates": int(closure_result.metrics.get("n_candidates", 0) or 0),
         "n_folded": int(closure_result.metrics.get("n_stage2_folded", 0) or 0),
+        "n_pockets": int(closure_result.metrics.get("n_pockets", 0) or 0),
         "n_recommendations": len(recommendations),
+        "n_cycles": int(regulatory.get("n_after", 0) or 0),
+        "n_new_cycles": int(regulatory.get("n_new", 0) or 0),
+        "n_changed_cycles": int(regulatory.get("n_changed", 0) or 0),
+        "cycles_baseline_available": bool(
+            regulatory.get("baseline_available", False)),
         "elapsed_seconds": round(elapsed, 1),
     }
     return ModuleResult(
@@ -709,7 +850,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
 
 
 def _selftest() -> str:
-    if len(OPTION_DEFAULTS) != 9:
+    if len(OPTION_DEFAULTS) != 11:
         raise AssertionError("opciones del flujo incompletas")
     return "OK: flujo automático autopoiesis→cierre→recomendaciones"
 
@@ -770,6 +911,10 @@ MODULE = Module(
                "bool", True,
                help="Solo usa el backend local si está instalado; si no, "
                     "continúa sin plegado."),
+        Option("analyze_pockets",
+               "Predecir bolsillos con P2Rank tras plegar", "bool", True,
+               help="Añade P2Rank sobre cada PDB; es barato frente a ESMFold "
+                    "pero suma segundos por candidata."),
         Option("max_minutes", "Presupuesto orientativo (min)", "int", 30,
                min=0, max=1440, advanced=True),
         Option("max_folds", "Máximo de pliegues", "int", 20,
@@ -778,6 +923,12 @@ MODULE = Module(
                min=0, max=5, advanced=True, depends_on="auto_fold"),
         Option("include_environment", "Incluir medio/transporte", "bool", True,
                advanced=True),
+        Option("include_regulatory_cycles",
+               "Recalcular ciclos regulatorios al final", "bool", True,
+               advanced=True,
+               help="Compara los ciclos topológicos con la corrida anterior y "
+                    "avisa solo de los nuevos; no incorpora candidatas "
+                    "plegadas como aristas."),
         Option("force_audits", "Recalcular auditorías aunque existan", "bool",
                False, advanced=True),
         Option("resume", "Reutilizar resultados de una corrida previa", "bool",

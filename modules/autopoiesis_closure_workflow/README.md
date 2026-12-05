@@ -16,7 +16,9 @@ Un solo botón para una persona ocupada:
    ESMFold local está disponible, etapa 2 automática de plegado/
    caracterización;
 3. reúne todo en un informe con la red, los vacíos explicados por el medio,
-   las proteínas candidatas y las prioridades de la etapa 3.
+   las proteínas candidatas y las prioridades de la etapa 3;
+4. recalcula los ciclos regulatorios y compara con la corrida anterior para
+   mostrar solo los nuevos (hipótesis topológicas, nunca cierres).
 
 No es una nueva capa científica: **no duplica umbrales ni estados**, solo
 ordena y ejecuta los módulos existentes y deja un resumen único.
@@ -53,8 +55,17 @@ La GUI muestra el resumen y permite descargar el informe y las prioridades.
 - **Estado del plegado**: la GUI muestra si ESMFold local está disponible; el
   informe distingue backend ausente, plegado desactivado y ausencia de
   candidatas plegables.
-- **Progreso en vivo**: la GUI marca los pasos 1–4 (red, auditoría,
-  autopoiesis, cierre) y cada pliegue de la etapa 2, sin esperar al final.
+- **P2Rank**: si se pliega, predice bolsillos en cada PDB (opción
+  `analyze_pockets`, activada por defecto) y los añade a la evidencia; un
+  bolsillo no asigna función ni cierra la ruta.
+- **Progreso en vivo**: la GUI marca los pasos 1–5 (red, auditoría,
+  autopoiesis, cierre y ciclos regulatorios) y cada pliegue de la etapa 2.
+- **Ventana de ciclos**: si hay ciclos nuevos, se abre un diálogo con la tabla
+  y queda un panel persistente con descarga; no son lazos demostrados.
+- **Diagrama de autopoiesis**: cajas verdes/amarillas/naranjas/rojas por
+  componente y subsistema, con leyenda; no hay veredicto global.
+- **Hallazgos del plegado**: por ronda y candidata, muestra qué cambió de rojo
+  a amarillo, qué función/evidencia apareció y cuántos bolsillos P2Rank hay.
 - **Presupuesto**: `max_minutes` es orientativo; `max_folds`/`fold_rounds`
   limitan el plegado. Si se agota, el resultado es parcial y reanudable.
 - **Estado**: `state.json` guarda fases, opciones y salidas para reanudar.
@@ -138,7 +149,7 @@ redistribuyen.
 ### GUI
 
 - Autodescubierto en la página **Módulos** (`modules/registry.py`); no hay registro central que editar.
-- **9 opciones**: `auto_audit`, `auto_network`, `auto_fold`, `max_minutes`, `max_folds`, `fold_rounds`, `include_environment`, `force_audits`, `resume`.
+- **11 opciones**: `auto_audit`, `auto_network`, `auto_fold`, `analyze_pockets`, `max_minutes`, `max_folds`, `fold_rounds`, `include_environment`, `include_regulatory_cycles`, `force_audits`, `resume`.
 - Botón de ejecución: «🦠 Analizar autopoiesis y cerrar brechas»; `input_kind=genome`.
 
 ### Enlaces

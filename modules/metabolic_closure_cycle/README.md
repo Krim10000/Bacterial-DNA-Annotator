@@ -46,6 +46,8 @@ Con `allow_fold=true`:
 
 1. selecciona candidatas sin analizar que estén en el rango del backend local
    (ESMFold CPU, 50–400 aa en esta instalación);
+   - tras plegar, si `analyze_pockets=true` y `p2rank` está instalado, predice
+     bolsillos sobre el PDB y los guarda como evidencia geométrica;
 2. las pliega con `webapp.folding_everywhere`;
 3. las caracteriza con el catálogo de funciones, DIAMOND/Pfam y las tablas
    locales disponibles;
@@ -171,6 +173,7 @@ equipo del usuario según [`docs/FULL_CAPACITY.md`](../../docs/FULL_CAPACITY.md)
 - **ESMFold** (`SRC:esmfold`) — plegado/caracterización local opt-in (decorador `@credit`) · [https://github.com/facebookresearch/esm](https://github.com/facebookresearch/esm)
 - **Foldseek** (`SRC:foldseek`) — plegado/caracterización local opt-in (decorador `@credit`) · [https://github.com/steineggerlab/foldseek](https://github.com/steineggerlab/foldseek)
 - **KEGG** (`SRC:kegg`) — rutas, reacciones, EC y nombres de metabolitos (decorador `@credit`) · [https://www.kegg.jp/](https://www.kegg.jp/)
+- **P2Rank** (`SRC:p2rank`) — bolsillos sobre modelos plegados (decorador `@credit`) · [https://github.com/rdk/p2rank](https://github.com/rdk/p2rank)
 - **Pfam / InterPro** (`SRC:pfam`) — plegado/caracterización local opt-in (decorador `@credit`) · [https://www.ebi.ac.uk/interpro/](https://www.ebi.ac.uk/interpro/)
 - **Rhea** (`SRC:rhea`) — rutas, reacciones, EC y nombres de metabolitos (decorador `@credit`) · [https://www.rhea-db.org/](https://www.rhea-db.org/)
 - **UniProt / Swiss-Prot** (`SRC:uniprot`) — rutas, reacciones, EC y nombres de metabolitos (decorador `@credit`) · [https://www.uniprot.org/](https://www.uniprot.org/)
@@ -184,7 +187,7 @@ equipo del usuario según [`docs/FULL_CAPACITY.md`](../../docs/FULL_CAPACITY.md)
 ### GUI
 
 - Autodescubierto en la página **Módulos** (`modules/registry.py`); no hay registro central que editar.
-- **10 opciones**: `include_environment`, `max_gaps`, `max_candidates_per_gap`, `allow_fold`, `fold_rounds`, `max_fold`, `analyze_folded`, `use_reference_lengths`, `max_report_recommendations`, `include_autopoiesis`.
+- **11 opciones**: `include_environment`, `max_gaps`, `max_candidates_per_gap`, `allow_fold`, `fold_rounds`, `max_fold`, `analyze_folded`, `analyze_pockets`, `use_reference_lengths`, `max_report_recommendations`, `include_autopoiesis`.
 - Botón de ejecución: «Ejecutar ciclo de cierre»; `input_kind=genome`.
 
 ### Enlaces

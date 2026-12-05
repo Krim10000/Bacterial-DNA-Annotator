@@ -3936,5 +3936,16 @@
   "Workers={n}: se procesarán varias proteínas a la vez. Si el equipo se congela, usa 1 (serie).": "Workers={n}：将同时处理多个蛋白质。如果计算机卡死，请使用 1（串行）。",
   "Hay un trabajo pesado en ejecución ({label}, PID {pid}). No se puede lanzar otro hasta que termine o lo detengas.": "有一个重型任务正在运行（{label}，PID {pid}）。在其完成或停止前无法启动另一个。",
   "1 = serie (recomendado). Más workers paralelizan P2Rank/EnzyMM/función y pueden saturar CPU/RAM; LMetalSite y el plegado ya son seriales.": "1 = 串行（推荐）。更多 worker 会并行 P2Rank/EnzyMM/功能并可能占满 CPU/RAM；LMetalSite 和折叠已是串行。",
-  "🦠 Autopoiesis y cierre": "🦠 自创生与闭合"
+  "🦠 Autopoiesis y cierre": "🦠 自创生与闭合",
+  "Ciclos regulatorios / hipótesis": "调控循环 / 假说",
+  "Nuevos ciclos regulatorios / hipótesis": "新调控循环 / 假说",
+  "Ciclos actuales": "当前循环",
+  "Nuevos": "新增",
+  "Detectados": "检测到",
+  "Comparación": "比较",
+  "sin línea base": "无基线",
+  "Descargar ciclos nuevos": "下载新循环",
+  "Cambiados": "已更改",
+  "Predecir bolsillos con P2Rank": "使用 P2Rank 预测口袋",
+  "P2Rank: {n} bolsillos en candidatas plegadas": "P2Rank：折叠候选中的 {n} 个口袋"
 }

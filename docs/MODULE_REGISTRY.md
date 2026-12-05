@@ -101,7 +101,7 @@
 | 92 | `curated_pathways` | catalog_species (species) | genome | `curated_pathways` | curated_pathways | — | 5 |
 | 93 | `metabolic_completeness_audit` | species (species) | genome | `pathway_completeness` | pathway_completeness, missing_enzyme_candidates | pathway_completeness, missing_enzyme_candidates | 7 |
 | 94 | `autopoiesis_audit` | species (species) | genome | `autopoiesis_subsystems` | autopoiesis_subsystems, autopoiesis_summary | autopoiesis_subsystems, autopoiesis_summary | 5 |
-| 95 | `metabolic_closure_cycle` | species (species) | genome | `closure_cycle_recommendations` | closure_cycle_gaps, closure_cycle_candidates, closure_cycle_recommendations, closure_cycle_summary | closure_cycle_gaps, closure_cycle_candidates, closure_cycle_recommendations, closure_cycle_summary | 8 |
+| 95 | `metabolic_closure_cycle` | species (species) | genome | `closure_cycle_recommendations` | closure_cycle_gaps, closure_cycle_candidates, closure_cycle_recommendations, closure_cycle_summary | closure_cycle_gaps, closure_cycle_candidates, closure_cycle_recommendations, closure_cycle_summary | 9 |
 | 96 | `autopoiesis_closure_workflow` | species (species) | genome | `autopoiesis_closure_report` | autopoiesis_closure_summary, autopoiesis_closure_report, autopoiesis_closure_state | autopoiesis_closure_summary, autopoiesis_closure_report, autopoiesis_closure_state | 10 |
 | 100 | `validation` | benchmark (benchmark) | — | `validation_summary` | validation_summary | validation_summary | 4 |
 

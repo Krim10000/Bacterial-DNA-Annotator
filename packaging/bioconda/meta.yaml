@@ -6,7 +6,7 @@
 # real de ese tarball (calculado con `sha256sum`). No se inventa ningún hash.
 package:
   name: dna-poc-annotator
-  version: "2.22.2"
+  version: "2.22.3"
 
 source:
   path: ../..

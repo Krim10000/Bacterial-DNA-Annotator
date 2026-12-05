@@ -3,13 +3,38 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 Versionado [SemVer](https://semver.org/lang/es/).
 
+## [2.22.3] — 2026-12-04
+
+### Añadido: ventana de nuevos ciclos regulatorios / hipótesis
+
+- El flujo añade una quinta fase: recalcula los ciclos regulatorios después
+  del cierre y los compara con la corrida anterior.
+- Si hay ciclos nuevos, la GUI abre una **ventana** con la tabla y deja un
+  panel persistente con descarga TSV; también muestra ciclos cambiados.
+- Si no había una corrida anterior, muestra los ciclos **detectados**, no una
+  comparación.
+- Los ciclos son **hipótesis topológicas**: no son lazos demostrados ni
+  incorporan candidatas plegadas como aristas de la red.
+- La barra de progreso pasa a cinco pasos (red, auditoría, autopoiesis,
+  cierre y ciclos regulatorios).
+- **P2Rank** se ejecuta sobre cada PDB plegado (opción `analyze_pockets`),
+  guarda bolsillos/score y los muestra en el informe y en
+  `closure_candidates.tsv`. Un bolsillo no asigna función.
+- **Diagrama de autopoiesis** en la GUI: cajas verdes para componentes
+  presentes/demostrados, amarillas para parciales, naranjas para dependencia
+  del medio y rojas para ausencia no demostrada; agrupadas por subsistema.
+- **Hallazgos del plegado**: cada candidata muestra el cambio
+  `rojo→amarillo` cuando el plegado/caracterización aporta posible función o
+  bolsillos, con producto/accesión, P2Rank y descarga TSV
+  (`closure_fold_changes.tsv`). Un amarillo no es función demostrada.
+
 ## [2.22.2] — 2026-12-04
 
 ### Añadido: progreso en vivo del flujo automático en la GUI
 
 - La página **Mi genoma → 🦠 Autopoiesis y cierre** muestra una lista de los
-  cuatro pasos (red metabólica, auditoría, autopoiesis, ciclo de cierre), una
-  barra de avance y el paso actual mientras se ejecuta.
+  cuatro pasos (red, auditoría, autopoiesis y cierre), una barra de avance y
+  el paso actual mientras se ejecuta.
 - Las auditorías reutilizadas u omitidas también actualizan el paso; el cierre
   registra la etapa 2 y cada pliegue (`pliegue i/n`).
 - Sin cambios en las reglas científicas ni en el formato del informe.
@@ -34,9 +59,6 @@ Versionado [SemVer](https://semver.org/lang/es/).
 - El informe distingue «plegado desactivado», «ESMFold no disponible» y
   «ESMFold disponible pero sin candidatas plegables»; la GUI muestra el
   estado del backend.
-- La GUI del flujo muestra **progreso en vivo** con los cuatro pasos (red,
-  auditoría, autopoiesis, cierre), barra de avance y cada pliegue de la
-  etapa 2.
 - Corrige el error `'NoneType' object has no attribute 'is_file'` cuando el
   genoma no tiene proteínas locales.
 - Añade fases `metabolic_edges` y pruebas de regresión para la red automática,

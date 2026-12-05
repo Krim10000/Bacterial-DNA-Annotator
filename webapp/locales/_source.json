@@ -3579,5 +3579,16 @@
   "Ejemplo ilustrativo del esquema; no proviene de una ejecución real. Los `null` significan «no medido» y la lista de créditos está recortada. Cada corrida escribe el archivo real en `out/<módulo>/<genoma>/run_manifest.json` (`modules/store.py`), que añade `schema`, `ok`, `elapsed_s`, `started_at`/`finished_at`, `warnings`, `error` y `contract`; aquí `options` es la configuración (`config` en el archivo real) y `created_at` resume `started_at`/`finished_at`.",
   "- **Gen**: fragmento de ADN que se traduce a una proteína.\n- **ORF candidato**: posible gen en una zona sin anotar; aún no está confirmado.\n- **Operón**: grupo de genes que probablemente se transcriben juntos; aquí es una hipótesis por distancia.\n- **Brecha metabólica**: reacción que parece faltar; puede ser anotación incompleta, transporte o una ruta ausente.\n\nCon un FASTA nuevo **no** puedes concluir función confirmada ni regulación demostrada. Sí puedes describir qué contiene el genoma y qué hipótesis merecen revisarse.",
   "- **Anotación incompleta**: hay ORF/dominio, pero la enzima no está nombrada.\n- **Dominio divergente**: homología débil o dominio parcial.\n- **Transporte/importación**: el metabolito puede entrar; no se sintetiza.\n- **Espontánea**: la reacción ocurre sin enzima.\n- **Multifuncional/promiscua**: otra enzima cubre la reacción.\n- **Ruta alternativa**: se llega por otro camino.\n- **Pérdida génica/auxotrofía**: el gen no está; depende del medio/huésped.\n- **Definición KEGG/Rhea**: reacción mal asignada o incompleta.\n- **Sin referencia bacteriana**: Rhea solo tiene productor eucariota; no es ausencia.\n- **Falso positivo**: el hueco no es real.",
-  "🦠 Autopoiesis y cierre"
+  "🦠 Autopoiesis y cierre",
+  "Ciclos regulatorios / hipótesis",
+  "Nuevos ciclos regulatorios / hipótesis",
+  "Ciclos actuales",
+  "Nuevos",
+  "Detectados",
+  "Comparación",
+  "sin línea base",
+  "Descargar ciclos nuevos",
+  "Cambiados",
+  "Predecir bolsillos con P2Rank",
+  "P2Rank: {n} bolsillos en candidatas plegadas"
 ]

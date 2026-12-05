@@ -13,7 +13,9 @@ dónde quedó el cierre ni si ESMFold está instalado. El flujo automático:
 2. ejecuta las auditorías que falten;
 3. ejecuta el ciclo de cierre;
 4. si el backend local existe, pliega y caracteriza candidatas;
-5. entrega un informe y prioridades, o un aviso accionable si falta algo.
+5. recalcula ciclos regulatorios y avisa de los nuevos (hipótesis
+   topológicas);
+6. entrega un informe y prioridades, o un aviso accionable si falta algo.
 
 No sustituye a los módulos: los orquesta. La decisión científica sigue siendo
 la misma: **candidata ≠ función demostrada**, y **ningún informe cierra una
@@ -44,9 +46,20 @@ Etapa 3  recomendaciones
 - Para genomas del catálogo usa `data/annotations/<genoma>.faa.gz` si no hay
   `proteins.faa` de especie, y mapea los `gene_id` por coordenadas GFF o
   `locus_tag` cuando la cabecera del FASTA usa accesiones.
-- La GUI muestra el estado de ESMFold local y **progreso en vivo**: pasos 1–4
+- La GUI muestra el estado de ESMFold local y **progreso en vivo**: pasos 1–5
   y cada pliegue de la etapa 2. El informe separa «desactivado», «no
   disponible» y «sin candidatas plegables» para no confundir al usuario.
+- Al final se abre una **ventana de ciclos nuevos** (si los hay) y queda un
+  panel persistente con tabla y TSV. Son hipótesis topológicas; no incorporan
+  candidatas plegadas como aristas.
+- Si se pliega, **P2Rank** analiza cada PDB y añade bolsillos/score a la
+  evidencia de las candidatas (`closure_candidates.tsv`). Un bolsillo no es
+  función ni cierre.
+- La sección de autopoiesis se muestra como **diagrama de cajas** por
+  subsistema: verde presente, amarillo parcial, naranja dependencia del medio,
+  rojo ausencia no demostrada.
+- Cada ronda de plegado muestra una tabla de **hallazgos**: candidata, cambio
+  rojo→amarillo, posible función, accesión y bolsillos P2Rank.
 - `auto_fold=true` por defecto: si ESMFold no está, no falla, solo degrada.
 - `max_folds` (20) y `fold_rounds` (2) evitan ejecuciones eternas.
 - `max_minutes` (30) es un presupuesto orientativo y queda declarado.

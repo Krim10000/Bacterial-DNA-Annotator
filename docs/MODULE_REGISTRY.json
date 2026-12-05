@@ -3064,13 +3064,14 @@
       ],
       "undeclared_artifacts": [],
       "credits": {
-        "n_sources": 8,
+        "n_sources": 9,
         "sources": [
           "SRC:chebi",
           "SRC:diamond",
           "SRC:esmfold",
           "SRC:foldseek",
           "SRC:kegg",
+          "SRC:p2rank",
           "SRC:pfam",
           "SRC:rhea",
           "SRC:uniprot"

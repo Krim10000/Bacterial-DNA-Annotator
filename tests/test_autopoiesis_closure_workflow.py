@@ -314,6 +314,51 @@ def test_opciones_estrictas(tmp_path: Path):
     assert cfg["auto_fold"] is False and cfg["max_folds"] == 3
 
 
+def test_ciclos_nuevos_se_detectan_por_id(tmp_path, monkeypatch):
+    data, out = _fixture(tmp_path)
+    old = Path(out) / "regulatory_cycles" / GENOME
+    old.mkdir(parents=True)
+    columns = ["genome", "cycle_id", "cycle_type", "tf", "operon",
+               "enzyme", "metabolite", "n_edges", "status", "claim_level"]
+    with (old / "cycles.tsv").open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=columns, delimiter="\t",
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerow({"genome": GENOME, "cycle_id": "old",
+                         "cycle_type": "autoregulation", "tf": "LexA",
+                         "status": "topological_candidate",
+                         "claim_level": "documented"})
+
+    def fake_module(module_id, data_root, out_root, config, genome, log):
+        outdir = Path(out_root) / "regulatory_cycles" / genome
+        outdir.mkdir(parents=True, exist_ok=True)
+        with (outdir / "cycles.tsv").open("w", encoding="utf-8",
+                                          newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=columns, delimiter="\t",
+                                    lineterminator="\n")
+            writer.writeheader()
+            writer.writerow({"genome": GENOME, "cycle_id": "old",
+                             "cycle_type": "autoregulation", "tf": "LexA",
+                             "status": "topological_candidate",
+                             "claim_level": "documented"})
+            writer.writerow({"genome": GENOME, "cycle_id": "new",
+                             "cycle_type": "feedback_metabolic",
+                             "tf": "X", "status": "topological_candidate",
+                             "claim_level": "candidate"})
+        return ModuleResult(module=module_id, ok=True, elapsed=0.01)
+
+    monkeypatch.setattr(wf, "_run_module", fake_module)
+    phase, summary, rows, warnings = wf._run_regulatory_cycles(
+        data, out, GENOME, lambda _message: None)
+    assert phase["status"] == "ok"
+    assert summary["n_before"] == 1
+    assert summary["n_after"] == 2
+    assert summary["n_new"] == 1
+    assert [row["cycle_id"] for row in rows] == ["new"]
+    assert Path(summary["output"]).is_file()
+    assert not warnings
+
+
 def test_configuracion_de_cierre_usa_max_fold_y_allow_fold(monkeypatch):
     monkeypatch.setattr(wf, "_fold_available", lambda: (True, "ok"))
     cfg = wf._closure_config({"auto_fold": True, "max_folds": 7,
@@ -321,6 +366,7 @@ def test_configuracion_de_cierre_usa_max_fold_y_allow_fold(monkeypatch):
     assert cfg["max_fold"] == 7
     assert "max_folds" not in cfg
     assert cfg["allow_fold"] is True
+    assert cfg["analyze_pockets"] is True
 
 
 def test_genoma_invalido(tmp_path: Path):

@@ -55,6 +55,7 @@ AUDIT_MODULE = "metabolic_completeness_audit"
 OUTPUT_GAPS = "closure_gaps.tsv"
 OUTPUT_CANDIDATES = "closure_candidates.tsv"
 OUTPUT_RECOMMENDATIONS = "closure_recommendations.tsv"
+OUTPUT_FOLD_CHANGES = "closure_fold_changes.tsv"
 OUTPUT_SUMMARY = "summary.json"
 OUTPUT_REPORT = "closure_report.md"
 
@@ -71,7 +72,8 @@ CANDIDATE_COLUMNS: tuple[str, ...] = (
     "sequence_length", "strong_channels", "weak_channels",
     "evidence_channels", "analyzed", "folded", "fold_status",
     "function_match", "function_product", "function_accession",
-    "foldable_local", "fold_reason",
+    "foldable_local", "fold_reason", "n_pockets", "pocket_top_rank",
+    "pocket_top_score",
 )
 RECOMMENDATION_COLUMNS: tuple[str, ...] = (
     "genome", "pathway_id", "pathway_name", "step", "ec", "missing_enzyme",
@@ -79,6 +81,13 @@ RECOMMENDATION_COLUMNS: tuple[str, ...] = (
     "candidate_protein", "candidate_gene", "candidate_length",
     "suspicion", "foldable_local", "fold_reason", "recommendation",
     "status",
+)
+FOLD_CHANGE_COLUMNS: tuple[str, ...] = (
+    "genome", "round", "pathway_id", "step", "ec", "candidate_protein",
+    "length", "before_color", "after_color", "change", "folded",
+    "fold_status", "function_match", "function_product",
+    "function_accession", "n_pockets", "pocket_top_score",
+    "pocket_top_rank", "evidence",
 )
 
 #: Explicaciones de un vacío. La clave es el ``gap_type`` de la auditoría.
@@ -206,6 +215,7 @@ OPTION_DEFAULTS: dict[str, Any] = {
     "fold_rounds": 2,
     "max_fold": 10,
     "analyze_folded": True,
+    "analyze_pockets": True,
     "use_reference_lengths": True,
     "max_report_recommendations": 80,
     "include_autopoiesis": True,
@@ -509,6 +519,10 @@ class Candidate:
     function_product: str = ""
     function_accession: str = ""
     analyzed_product: str = ""
+    n_pockets: int = 0
+    pocket_top_rank: int | None = None
+    pocket_top_score: float | None = None
+    pocket_top_residues: str = ""
 
 
 @dataclass
@@ -767,6 +781,16 @@ def _fold_candidate(candidate: Candidate, sequence: str, data_root: Path,
     if not fold.get("ok"):
         result["fold_status"] = result["error"] or "error_plegado"
         return result
+    if cfg.get("analyze_pockets", True):
+        try:
+            p2 = FC.run_p2rank(result.get("pdb", ""), out_root)
+            result["p2rank"] = p2
+            result["pockets"] = p2.get("pockets") or []
+            if not p2.get("ok"):
+                result["p2rank_error"] = p2.get("error", "P2Rank falló")
+        except Exception as exc:  # noqa: BLE001
+            result["pockets"] = []
+            result["p2rank_error"] = f"{type(exc).__name__}: {exc}"
     match = product = accession = ""
     try:
         lookup = FC.lookup_sequence(sequence, data_root, fold_root)
@@ -799,11 +823,44 @@ def _fold_candidate(candidate: Candidate, sequence: str, data_root: Path,
     return result
 
 
+def _color_before(candidate: Candidate, gap: Gap) -> str:
+    """Color didáctico antes de analizar: rojo=sin evidencia, amarillo=parcial."""
+    if gap.gap_type != "missing_enzyme":
+        return "verde"
+    if candidate.analyzed:
+        return "amarillo"
+    return "rojo"
+
+
+def _color_after(candidate: Candidate, folded: bool) -> str:
+    """Tras plegar: amarillo si hay evidencia funcional/bolsillos; si no, rojo."""
+    if folded and (candidate.function_match or candidate.function_product
+                   or candidate.function_accession or candidate.n_pockets):
+        return "amarillo"
+    return "rojo"
+
+
+def _fold_evidence(candidate: Candidate, folded: bool) -> str:
+    parts = []
+    if folded:
+        parts.append("plegada")
+    if candidate.function_match:
+        parts.append("match=" + candidate.function_match)
+    if candidate.function_product:
+        parts.append("producto=" + candidate.function_product)
+    if candidate.function_accession:
+        parts.append("accesión=" + candidate.function_accession)
+    if candidate.n_pockets:
+        parts.append(f"P2Rank={candidate.n_pockets} bolsillos")
+    return ";".join(parts) or "sin función ni bolsillos"
+
+
 def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
                 data_root: Path, out_root: Path, genome: str,
                 cfg: Mapping[str, Any],
                 log: Any = None) -> tuple[list[dict[str, Any]],
-                                          list[str], bool]:
+                                          list[str], bool,
+                                          list[dict[str, Any]]]:
     """Ejecuta 0..N rondas de plegado/characterización de candidatas.
 
     Devuelve (rondas, warnings, ejecutada). Nunca inventa un cierre: solo
@@ -816,15 +873,16 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
         warnings.append(
             "allow_fold=false: la etapa 2 no se ejecuta. Actívala solo si "
             "ESMFold local está instalado y aceptas el coste.")
-        return rounds, warnings, False
+        return rounds, warnings, False, []
     available, reason = _fold_available()
     if not available:
         warnings.append("Etapa 2 no ejecutada: " + reason)
-        return rounds, warnings, False
+        return rounds, warnings, False, []
     min_len, max_len = _fold_limits()
     max_rounds = int(cfg.get("fold_rounds") or 0)
     max_fold = int(cfg.get("max_fold") or 0)
     seen: set[str] = set()
+    changes: list[dict[str, Any]] = []
     for round_number in range(1, max_rounds + 1):
         selected: list[tuple[Gap, Candidate]] = []
         for gap in gaps:
@@ -853,6 +911,8 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
         for index, (gap, candidate) in enumerate(selected, start=1):
             log(f"🧬 Cierre: pliegue {index}/{len(selected)} "
                 f"({candidate.protein}, {candidate.sequence_length or '?'} aa)")
+            before_status = gap.stage1_status
+            before_color = _color_before(candidate, gap)
             fold = _fold_candidate(candidate, sequences[candidate.protein],
                                    data_root, out_root, genome, cfg)
             candidate.folded = bool(fold.get("folded"))
@@ -865,6 +925,40 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
             candidate.function_accession = _text(fold.get("accession"))
             if fold.get("pdb"):
                 candidate.analyzed_product = _text(fold.get("product"))
+            pockets = fold.get("pockets") or []
+            candidate.n_pockets = len(pockets)
+            if pockets:
+                top = min(pockets, key=lambda item: _int(
+                    str(item.get("rank", "999")), 999) or 999)
+                candidate.pocket_top_rank = _int(top.get("rank"), None)
+                candidate.pocket_top_score = _float(top.get("score"), None)
+                candidate.pocket_top_residues = _text(top.get("residues"))
+            if fold.get("p2rank_error"):
+                warnings.append(
+                    f"P2Rank no disponible para {candidate.protein}: "
+                    f"{_text(fold.get('p2rank_error'))}")
+            after_color = _color_after(candidate, candidate.folded)
+            after_status = _stage1_status(gap)
+            change = f"{before_color}→{after_color}"
+            evidence = _fold_evidence(candidate, candidate.folded)
+            changes.append({
+                "genome": genome, "round": round_number,
+                "pathway_id": gap.pathway_id, "step": gap.step,
+                "ec": gap.ec, "candidate_protein": candidate.protein,
+                "length": candidate.sequence_length,
+                "before_color": before_color, "after_color": after_color,
+                "change": change, "folded": "sí" if candidate.folded else "no",
+                "fold_status": candidate.fold_status,
+                "function_match": candidate.function_match,
+                "function_product": candidate.function_product,
+                "function_accession": candidate.function_accession,
+                "n_pockets": candidate.n_pockets,
+                "pocket_top_score": candidate.pocket_top_score,
+                "pocket_top_rank": candidate.pocket_top_rank,
+                "evidence": evidence,
+                "before_status": before_status,
+                "after_status": after_status,
+            })
             results.append({
                 "round": round_number, "pathway_id": gap.pathway_id,
                 "step": gap.step, "protein": candidate.protein,
@@ -873,6 +967,9 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
                 "fold_status": candidate.fold_status,
                 "match": candidate.function_match,
                 "product": candidate.function_product,
+                "n_pockets": candidate.n_pockets,
+                "pocket_top_score": candidate.pocket_top_score,
+                "pocket_top_rank": candidate.pocket_top_rank,
                 "error": _text(fold.get("error")),
             })
             gap.stage1_status = _stage1_status(gap)
@@ -883,7 +980,7 @@ def _fold_stage(gaps: list[Gap], sequences: Mapping[str, str],
         warnings.append(
             "Etapa 2: no había candidatas plegables sin analizar (o no hay "
             "secuencias/proteínas dentro del rango local).")
-    return rounds, warnings, bool(rounds)
+    return rounds, warnings, bool(rounds), changes
 
 
 def _stage3_recommendations(gaps: list[Gap],
@@ -973,7 +1070,8 @@ def _stage3_recommendations(gaps: list[Gap],
 def _report(genome: str, gaps: list[Gap], counts: Mapping[str, int],
             rounds: Sequence[Mapping[str, Any]], recommendations: Sequence[Mapping[str, str]],
             autopoiesis: Sequence[Mapping[str, str]], warnings: Sequence[str],
-            cfg: Mapping[str, Any]) -> str:
+            cfg: Mapping[str, Any],
+            fold_changes: Sequence[Mapping[str, Any]] = ()) -> str:
     total = sum(counts.values())
     explained = sum(counts.get(kind, 0) for kind in EXPLAINED_KINDS)
     protein_gaps = sum(counts.get(kind, 0) for kind in PROTEIN_GAP_KINDS)
@@ -1048,6 +1146,36 @@ def _report(genome: str, gaps: list[Gap], counts: Mapping[str, int],
                          "mejora la evidencia de una candidata. Plegar y "
                          "caracterizar no es un cierre; no es un cierre "
                          "experimental.")
+            if fold_changes:
+                lines += ["", "### Qué se encontró en cada ronda", "",
+                          "| ronda | candidata | antes → después | función/evidencia |",
+                          "|---:|---|---|---|"]
+                for row in fold_changes:  # type: ignore[union-attr]
+                    evidence = str(row.get("evidence", "") or "—")
+                    if len(evidence) > 180:
+                        evidence = evidence[:177] + "…"
+                    lines.append(
+                        f"| {row.get('round', '')} | "
+                        f"`{row.get('candidate_protein', '')}` | "
+                        f"{row.get('change', '')} | {evidence} |")
+                lines.append("")
+                lines.append("🟢 presente · 🟡 posible función/evidencia nueva · "
+                             "🔴 sin evidencia. Un amarillo **no** es una "
+                             "enzima demostrada ni cierra la ruta.")
+            pocket_rows = [
+                candidate for gap in gaps for candidate in gap.candidates
+                if candidate.folded and candidate.n_pockets]
+            if pocket_rows:
+                lines += ["", "| candidata | bolsillos P2Rank | top rank | "
+                              "top score |", "|---|---:|---:|---:|"]
+                for candidate in pocket_rows[:15]:
+                    lines.append(
+                        f"| `{candidate.protein}` | {candidate.n_pockets} | "
+                        f"{candidate.pocket_top_rank or '—'} | "
+                        f"{candidate.pocket_top_score if candidate.pocket_top_score is not None else '—'} |")
+                lines.append("")
+                lines.append("P2Rank detecta cavidades, no función: un "
+                             "bolsillo es evidencia geométrica a validar.")
         else:
             lines.append("")
             lines.append("La etapa 2 no se ejecutó (ver avisos).")
@@ -1165,7 +1293,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         log("🧬 Cierre: etapa 2 (plegado/characterization local)…")
     else:
         log("🧬 Cierre: etapa 2 desactivada (allow_fold=false)")
-    rounds, fold_warnings, _folded = _fold_stage(
+    rounds, fold_warnings, _folded, fold_changes = _fold_stage(
         gaps, sequences, data_root, out_root, genome, cfg, log)
     warnings.extend(fold_warnings)
     autopoiesis = _load_autopoiesis(data_root, out_root, genome) \
@@ -1191,7 +1319,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
     recommendations = _stage3_recommendations(gaps, cfg)
     out_dir = out_root / MODULE_ID / genome
     report = _report(genome, gaps, counts, rounds, recommendations,
-                     autopoiesis, warnings, cfg)
+                     autopoiesis, warnings, cfg, fold_changes)
     summary = {
         "module": MODULE_ID,
         "version": VERSION,
@@ -1223,6 +1351,15 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
             "fold_reason": fold_reason,
             "n_selected": sum(item["n_selected"] for item in rounds),
             "n_folded": sum(item["n_folded"] for item in rounds),
+            "n_pockets": sum(candidate.n_pockets
+                             for gap in gaps for candidate in gap.candidates
+                             if candidate.folded),
+            "n_folded_with_pockets": sum(
+                1 for gap in gaps for candidate in gap.candidates
+                if candidate.folded and candidate.n_pockets),
+            "n_fold_changes": len(fold_changes),
+            "n_to_yellow": sum(1 for row in fold_changes
+                               if row.get("after_color") == "amarillo"),
             "rounds": [{"round": item["round"],
                         "n_selected": item["n_selected"],
                         "n_folded": item["n_folded"]} for item in rounds],
@@ -1247,6 +1384,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "gaps": out_dir / OUTPUT_GAPS,
         "candidates": out_dir / OUTPUT_CANDIDATES,
         "recommendations": out_dir / OUTPUT_RECOMMENDATIONS,
+        "fold_changes": out_dir / OUTPUT_FOLD_CHANGES,
         "summary": out_dir / OUTPUT_SUMMARY,
         "report": out_dir / OUTPUT_REPORT,
     }
@@ -1255,6 +1393,7 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
                _candidate_rows(genome, gaps))
     _write_tsv(outputs["recommendations"], RECOMMENDATION_COLUMNS,
                [{**row, "genome": genome} for row in recommendations])
+    _write_tsv(outputs["fold_changes"], FOLD_CHANGE_COLUMNS, fold_changes)
     outputs["summary"].write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
@@ -1268,6 +1407,8 @@ def _run(ctx: RunContext, inputs: Any = None) -> ModuleResult:
         "n_stage2_folded": sum(item["n_folded"] for item in rounds),
         "n_recommendations": len(recommendations),
         "n_not_foldable": summary["stage3"]["n_not_foldable"],
+        "n_pockets": summary["stage2"].get("n_pockets", 0),
+        "n_fold_changes": len(fold_changes),
     }
     return ModuleResult(
         module=MODULE_ID, ok=True, outputs=outputs, metrics=metrics,
@@ -1348,6 +1489,12 @@ def _candidate_rows(genome: str, gaps: Sequence[Gap]) -> list[dict[str, Any]]:
                 "function_accession": candidate.function_accession,
                 "foldable_local": "sí" if foldable else "no",
                 "fold_reason": reason,
+                "n_pockets": str(candidate.n_pockets),
+                "pocket_top_rank": (str(candidate.pocket_top_rank)
+                                    if candidate.pocket_top_rank else ""),
+                "pocket_top_score": (str(candidate.pocket_top_score)
+                                     if candidate.pocket_top_score is not None
+                                     else ""),
             })
     return sorted(rows, key=lambda row: (
         row["pathway_id"], _int(row["step"], 0) or 0,
@@ -1411,6 +1558,7 @@ _run = credit("SRC:kegg", "SRC:rhea", "SRC:uniprot", "SRC:chebi",
               role="rutas, reacciones, EC y nombres de metabolitos")(_run)
 _run = credit("SRC:esmfold", "SRC:foldseek", "SRC:pfam", "SRC:diamond",
               role="plegado/caracterización local opt-in")(_run)
+_run = credit("SRC:p2rank", role="bolsillos sobre modelos plegados")(_run)
 
 MODULE = Module(
     id=MODULE_ID,
@@ -1446,6 +1594,10 @@ MODULE = Module(
                min=0, max=100, advanced=True, depends_on="allow_fold"),
         Option("analyze_folded", "Caracterizar tras plegar", "bool", True,
                advanced=True, depends_on="allow_fold"),
+        Option("analyze_pockets", "Predecir bolsillos con P2Rank", "bool", True,
+               advanced=True, depends_on="allow_fold",
+               help="P2Rank sobre cada PDB plegado; añade segundos por "
+                    "candidata y se puede desactivar."),
         Option("use_reference_lengths", "Mostrar tamaño de referencia",
                "bool", True,
                help="Cruza refs.tsv y UniProt para el tamaño esperado de la "

@@ -2693,7 +2693,7 @@
       "name": "Ciclo de cierre metabólico",
       "category": "metabolismo",
       "scope": "species",
-      "n_sources": 8,
+      "n_sources": 9,
       "sources": [
         {
           "source_id": "SRC:chebi",
@@ -2739,6 +2739,15 @@
           "url": "https://www.kegg.jp/",
           "license": "subscription",
           "source_type": "curated_db"
+        },
+        {
+          "source_id": "SRC:p2rank",
+          "name": "P2Rank",
+          "role": "bolsillos sobre modelos plegados",
+          "origin": "decorator",
+          "url": "https://github.com/rdk/p2rank",
+          "license": "mit",
+          "source_type": "automatic_tool"
         },
         {
           "source_id": "SRC:pfam",

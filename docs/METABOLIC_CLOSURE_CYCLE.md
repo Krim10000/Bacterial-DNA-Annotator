@@ -52,6 +52,10 @@ Si el usuario activa `allow_fold` y ESMFold local está instalado:
 2. se pliegan y se caracterizan con catálogo/DIAMOND/Pfam;
 3. se repite la evaluación (`fold_rounds`).
 
+Si `analyze_pockets=true` y `p2rank` está instalado, la etapa 2 también predice
+bolsillos sobre cada PDB y los publica como evidencia geométrica; un bolsillo
+no asigna función ni cierra la ruta.
+
 La etapa 2 **no modifica la red** y no convierte un hueco en cerrado. Si no hay
 backend, el informe dice que no se ejecutó y que la decisión queda pendiente.
 

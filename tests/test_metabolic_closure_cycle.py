@@ -281,6 +281,56 @@ def test_sin_proteinas_no_falla_en_el_resumen(tmp_path):
     assert not any("NoneType" in warning for warning in result.warnings)
 
 
+def test_p2rank_se_ejecuta_tras_plegar(tmp_path, monkeypatch):
+    import webapp.folding_everywhere as FE
+    import webapp.function_catalog as FC
+
+    monkeypatch.setattr(
+        FE, "fold_sequence",
+        lambda *args, **kwargs: {"ok": True, "pdb": str(tmp_path / "m.pdb"),
+                                 "plddt": 80})
+    monkeypatch.setattr(FC, "lookup_sequence", lambda *a, **k: {})
+    monkeypatch.setattr(
+        FC, "sequence_function",
+        lambda *a, **k: {"ok": True, "row": {}})
+    calls = []
+
+    def fake_p2rank(pdb, out_root, **kwargs):
+        calls.append((pdb, out_root))
+        return {"ok": True, "pockets": [
+            {"rank": "1", "score": "0.91", "probability": "0.88",
+             "residues": "1,2,3"}]}
+
+    monkeypatch.setattr(FC, "run_p2rank", fake_p2rank)
+    candidate = mcc.Candidate(protein="P1", sequence_length=120)
+    result = mcc._fold_candidate(
+        candidate, "M" * 120, tmp_path, tmp_path, GENOME,
+        {"analyze_folded": True, "analyze_pockets": True})
+    assert result["ok"] is True
+    assert calls
+    assert result["pockets"][0]["rank"] == "1"
+
+
+def test_p2rank_desactivable(tmp_path, monkeypatch):
+    import webapp.folding_everywhere as FE
+    import webapp.function_catalog as FC
+
+    monkeypatch.setattr(
+        FE, "fold_sequence",
+        lambda *args, **kwargs: {"ok": True, "pdb": str(tmp_path / "m.pdb")})
+    monkeypatch.setattr(FC, "lookup_sequence", lambda *a, **k: {})
+    monkeypatch.setattr(FC, "sequence_function", lambda *a, **k: {"ok": True})
+    calls = []
+    monkeypatch.setattr(FC, "run_p2rank",
+                        lambda *a, **k: calls.append(1) or {"ok": True,
+                                                            "pockets": []})
+    result = mcc._fold_candidate(
+        mcc.Candidate(protein="P1"), "M" * 120, tmp_path, tmp_path, GENOME,
+        {"analyze_folded": True, "analyze_pockets": False})
+    assert result["ok"] is True
+    assert not calls
+
+
 def test_aliases_gene_id_a_proteina_del_gff(tmp_path):
     import gzip
     project = tmp_path / "proyecto"

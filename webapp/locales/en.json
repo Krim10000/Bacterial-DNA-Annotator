@@ -3936,5 +3936,16 @@
   "Workers={n}: se procesarán varias proteínas a la vez. Si el equipo se congela, usa 1 (serie).": "Workers={n}: several proteins will run at once. If the computer freezes, use 1 (serial).",
   "Hay un trabajo pesado en ejecución ({label}, PID {pid}). No se puede lanzar otro hasta que termine o lo detengas.": "A heavy job is running ({label}, PID {pid}). You cannot launch another until it finishes or you stop it.",
   "1 = serie (recomendado). Más workers paralelizan P2Rank/EnzyMM/función y pueden saturar CPU/RAM; LMetalSite y el plegado ya son seriales.": "1 = serial (recommended). More workers parallelise P2Rank/EnzyMM/function and can saturate CPU/RAM; LMetalSite and folding are already serial.",
-  "🦠 Autopoiesis y cierre": "🦠 Autopoiesis and closure"
+  "🦠 Autopoiesis y cierre": "🦠 Autopoiesis and closure",
+  "Ciclos regulatorios / hipótesis": "Regulatory cycles / hypotheses",
+  "Nuevos ciclos regulatorios / hipótesis": "New regulatory cycles / hypotheses",
+  "Ciclos actuales": "Current cycles",
+  "Nuevos": "New",
+  "Detectados": "Detected",
+  "Comparación": "Comparison",
+  "sin línea base": "no baseline",
+  "Descargar ciclos nuevos": "Download new cycles",
+  "Cambiados": "Changed",
+  "Predecir bolsillos con P2Rank": "Predict pockets with P2Rank",
+  "P2Rank: {n} bolsillos en candidatas plegadas": "P2Rank: {n} pockets in folded candidates"
 }
